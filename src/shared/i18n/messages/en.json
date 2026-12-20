@@ -1,0 +1,55 @@
+{
+  "common": {
+    "language": "Language",
+    "loading": "Loading…",
+    "close": "Close",
+    "retry": "Try again",
+    "home": "Back to home",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "shop": {
+    "home": {
+      "title": "Flowers",
+      "description": "Online flower shop and bouquet delivery."
+    }
+  },
+  "crm": {
+    "title": "Flowers CRM",
+    "languages": "Language settings",
+    "languageSettings": {
+      "title": "Translations",
+      "back": "Back to CRM",
+      "locale": "Translation language",
+      "file": "Import JSON file",
+      "messages": "Translation JSON",
+      "export": "Export current dictionary",
+      "validate": "Validate",
+      "publish": "Save translations",
+      "valid": "The translation file is valid.",
+      "saved": "Translations saved.",
+      "localMode": "Local mode. Connect Supabase to publish language packs.",
+      "unauthorized": "Sign in as an owner or administrator to publish translations.",
+      "invalidFile": "Select a JSON file up to 128 KiB.",
+      "fileReadFailed": "The file could not be read."
+    }
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "description": "Try again or return to the home page.",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "The requested page is unavailable.",
+    "configuration": "The service has not been configured.",
+    "forbidden": "You do not have permission to do this.",
+    "validation": "Check the information you entered.",
+    "unexpected": "Unable to complete the request. Try again."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "invalidEmail": "Enter a valid email address.",
+    "invalidPhone": "Enter a valid phone number.",
+    "invalidLocale": "Select a supported language.",
+    "invalidLanguagePack": "Enter valid translation JSON with supported keys.",
+    "languagePackTooLarge": "The translation file is too large."
+  }
+}

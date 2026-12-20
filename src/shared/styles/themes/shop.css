@@ -1,0 +1,5 @@
+[data-theme='shop'] {
+  --color-background: var(--palette-neutral-50);
+  --color-surface: var(--palette-white);
+  --font-family-display: Georgia, 'Times New Roman', serif;
+}

@@ -1,0 +1,21 @@
+.page {
+  display: grid;
+  min-block-size: 65dvh;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--layout-gutter);
+  text-align: center;
+}
+
+.description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+}
+
+.title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+}

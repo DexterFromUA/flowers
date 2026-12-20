@@ -1,0 +1,38 @@
+:root {
+  /* Base palette */
+  --palette-white: #ffffff;
+  --palette-neutral-50: #fafaf9;
+  --palette-neutral-100: #f5f5f4;
+  --palette-neutral-200: #e7e5e4;
+  --palette-neutral-300: #d6d3d1;
+  --palette-neutral-500: #78716c;
+  --palette-neutral-600: #57534e;
+  --palette-neutral-800: #292524;
+  --palette-neutral-950: #1c1917;
+  --palette-green-50: #f0f7ef;
+  --palette-green-600: #3e6c4c;
+  --palette-green-700: #30563c;
+  --palette-crimson-700: #b42318;
+  --palette-amber-800: #92400e;
+  --palette-blue-700: #1d4ed8;
+
+  /* Semantic colors */
+  --color-background: var(--palette-white);
+  --color-surface: var(--palette-white);
+  --color-surface-muted: var(--palette-neutral-100);
+  --color-text-primary: var(--palette-neutral-950);
+  --color-text-secondary: var(--palette-neutral-600);
+  --color-text-inverse: var(--palette-white);
+  --color-border: var(--palette-neutral-200);
+  --color-border-strong: var(--palette-neutral-300);
+  --color-accent: var(--palette-green-600);
+  --color-accent-hover: var(--palette-green-700);
+  --color-accent-subtle: var(--palette-green-50);
+  --color-on-accent: var(--palette-white);
+  --color-success: var(--palette-green-700);
+  --color-warning: var(--palette-amber-800);
+  --color-danger: var(--palette-crimson-700);
+  --color-info: var(--palette-blue-700);
+  --color-focus-ring: var(--color-accent);
+  --color-overlay: rgb(28 25 23 / 45%);
+}

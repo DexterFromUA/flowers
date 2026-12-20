@@ -1,0 +1,9 @@
+:root {
+  --layer-base: 0;
+  --layer-sticky: 10;
+  --layer-dropdown: 20;
+  --layer-overlay: 30;
+  --layer-modal: 40;
+  --layer-toast: 50;
+  --layer-tooltip: 60;
+}

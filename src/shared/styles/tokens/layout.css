@@ -1,0 +1,12 @@
+:root {
+  --layout-shop-max-width: 80rem;
+  --layout-crm-max-width: 100rem;
+  --layout-gutter: clamp(var(--space-4), 4vw, var(--space-12));
+  --layout-control-height: 2.75rem;
+  --layout-control-height-sm: 2.25rem;
+  --layout-control-height-lg: 3.25rem;
+  --layout-dialog-width: 32rem;
+  --layout-drawer-width: 30rem;
+  --layout-toast-width: 22rem;
+  --layout-icon-size: 1.25rem;
+}

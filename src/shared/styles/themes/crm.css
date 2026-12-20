@@ -1,0 +1,5 @@
+[data-theme='crm'] {
+  --color-background: var(--palette-neutral-100);
+  --color-surface: var(--palette-white);
+  --font-family-display: var(--font-family-body);
+}

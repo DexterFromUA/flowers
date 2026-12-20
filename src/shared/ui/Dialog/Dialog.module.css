@@ -1,0 +1,57 @@
+.dialog {
+  inline-size: min(var(--layout-dialog-width), calc(100% - 2 * var(--space-4)));
+  max-block-size: calc(100dvh - 2 * var(--space-4));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.dialog::backdrop {
+  background: var(--color-overlay);
+}
+
+.dialog[data-placement='end'] {
+  inline-size: min(var(--layout-drawer-width), 100%);
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0 0 0 auto;
+  border-radius: 0;
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.header,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.header {
+  border-block-end: 1px solid var(--color-border);
+}
+
+.footer {
+  justify-content: flex-end;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.content {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-4);
+}
