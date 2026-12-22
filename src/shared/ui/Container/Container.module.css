@@ -1,0 +1,15 @@
+.container {
+  --container-width: var(--layout-shop-max-width);
+  inline-size: 100%;
+  max-inline-size: calc(var(--container-width) + 2 * var(--layout-gutter));
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+  min-inline-size: 0;
+}
+
+.container[data-width='crm'] {
+  --container-width: var(--layout-crm-max-width);
+}
+.container[data-width='narrow'] {
+  --container-width: var(--layout-text-max-width);
+}

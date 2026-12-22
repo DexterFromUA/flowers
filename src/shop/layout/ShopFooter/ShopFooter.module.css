@@ -1,0 +1,98 @@
+.footer {
+  background: var(--color-footer);
+  color: var(--color-footer-text);
+  padding-block: var(--layout-section-gap);
+  scroll-margin-block-start: var(--layout-header-height);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+  gap: var(--space-8);
+  padding-block-end: var(--space-8);
+  border-block-end: var(--border-width) solid var(--color-footer-border);
+}
+.columns[data-contact='true'] {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr);
+}
+.brandColumn {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+.brandColumn p {
+  max-inline-size: 38ch;
+  color: var(--color-footer-secondary);
+  line-height: var(--line-height-normal);
+}
+.contactColumn,
+.linkColumn {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+.heading {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-metadata);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-footer-accent);
+}
+.contactColumn address {
+  font-style: normal;
+}
+.contactColumn p {
+  color: var(--color-footer-secondary);
+}
+.linkColumn a {
+  color: var(--color-footer-text);
+  text-decoration: none;
+  line-height: var(--line-height-normal);
+  transition: color var(--duration-fast) var(--easing-standard);
+}
+.linkColumn a:hover {
+  color: var(--color-footer-accent);
+}
+.footer :focus-visible {
+  outline-color: var(--color-footer-accent);
+}
+.bottom {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-block-start: var(--space-6);
+  color: var(--color-footer-secondary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-metadata);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+@media (max-width: 56rem) {
+  .columns,
+  .columns[data-contact='true'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brandColumn {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 36rem) {
+  .columns,
+  .columns[data-contact='true'] {
+    gap: var(--space-6);
+  }
+  .contactColumn {
+    grid-column: 1 / -1;
+  }
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+}

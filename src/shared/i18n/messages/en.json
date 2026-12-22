@@ -6,12 +6,52 @@
     "retry": "Try again",
     "home": "Back to home",
     "save": "Save",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "quantity": "Quantity",
+    "decreaseQuantity": "Decrease quantity",
+    "increaseQuantity": "Increase quantity"
   },
   "shop": {
     "home": {
-      "title": "Flowers",
       "description": "Online flower shop and bouquet delivery."
+    },
+    "layout": {
+      "navigationLabel": "Store navigation",
+      "navigation": {
+        "bouquets": "Bouquets",
+        "stems": "Our stems",
+        "subscriptions": "Subscriptions",
+        "shop": "Studio",
+        "sameDayDelivery": "Same-day delivery",
+        "events": "Events"
+      },
+      "openMenu": "Open menu",
+      "orderSameDay": "Order same-day",
+      "footer": {
+        "description": "Thoughtful flowers for everyday rituals and meaningful moments.",
+        "contactTitle": "Visit us",
+        "shopTitle": "Shop",
+        "servicesTitle": "Services",
+        "rights": "All rights reserved.",
+        "tagline": "Made with care, from stem to soul."
+      },
+      "checkout": {
+        "back": "Back to bag",
+        "secure": "Secure checkout"
+      },
+      "cart": {
+        "accessibleLabel": "Shopping bag, {count, plural, one {# item} other {# items}}",
+        "title": "Your floral bag",
+        "itemCount": "{count, plural, one {# item} other {# items}}",
+        "emptyTitle": "Your bag is empty",
+        "emptyDescription": "Discover seasonal flowers and find something you love.",
+        "continueShopping": "Continue shopping",
+        "subtotal": "Subtotal",
+        "delivery": "Delivery",
+        "total": "Total",
+        "proceed": "Proceed to checkout",
+        "remove": "Remove"
+      }
     }
   },
   "crm": {
@@ -30,7 +70,8 @@
       "palette": "Color",
       "typography": "Typography",
       "measurements": "Scales & layout",
-      "components": "Components"
+      "components": "Components",
+      "layout": "Layout"
     },
     "palette": {
       "description": "Five brand colors and the semantic roles that connect them to the interface.",
@@ -54,7 +95,12 @@
         "alternateSoft": "Botanical surface",
         "accentHover": "Primary hover",
         "highlightSoft": "Blush surface",
-        "borderStrong": "Strong outline"
+        "borderStrong": "Strong outline",
+        "footer": "Footer background",
+        "footerText": "Footer text",
+        "footerSecondary": "Footer secondary text",
+        "footerAccent": "Footer accent",
+        "footerBorder": "Footer border"
       }
     },
     "typography": {
@@ -214,6 +260,28 @@
         "title": "Seasonal botanicals",
         "description": "A soft blush feature area with espresso typography, fine borders and generous spacing."
       }
+    },
+    "layout": {
+      "title": "Layout components",
+      "description": "Storefront structure, responsive navigation and interactive overlays.",
+      "shopHeader": "Storefront header",
+      "checkoutHeader": "Checkout header",
+      "footer": "Storefront footer",
+      "overlays": "Drawers & dialogs",
+      "openMenu": "Open menu drawer",
+      "openCart": "Open cart drawer",
+      "openDialog": "Open dialog",
+      "columns": "Responsive columns",
+      "primaryColumn": "Main content",
+      "secondaryColumn": "Side content",
+      "deliveryNotice": "Same-day delivery available on seasonal bouquets.",
+      "deliveryWindow": "Delivery window",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "dialogTitle": "Delivery preferences",
+      "dialogDescription": "Choose an arrival time for your flowers.",
+      "previewAddress": "Example studio address",
+      "previewHours": "Tue – Sun · 10:00–18:00"
     }
   },
   "errors": {

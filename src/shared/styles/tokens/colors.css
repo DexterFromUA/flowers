@@ -67,4 +67,9 @@
   --color-focus-ring: var(--color-accent);
   --color-overlay: rgb(66 43 35 / 38%);
   --opacity-disabled: 0.55;
+  --color-footer: var(--palette-tobago);
+  --color-footer-text: var(--palette-fantasy);
+  --color-footer-secondary: var(--palette-cream-on-espresso);
+  --color-footer-accent: var(--palette-rose);
+  --color-footer-border: var(--palette-neutral-800);
 }

@@ -6,7 +6,10 @@ import { localeNames, locales } from '@/shared/config/region';
 import { Link, usePathname } from './navigation';
 import styles from './LanguageSwitcher.module.css';
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({
+  compact = false,
+  onNavigate,
+}: { compact?: boolean; onNavigate?: () => void } = {}) {
   const locale = useLocale();
   const t = useTranslations('common');
   const pathname = usePathname();
@@ -14,7 +17,11 @@ export function LanguageSwitcher() {
   const query = searchParams.toString();
 
   return (
-    <nav className={styles.languages} aria-label={t('language')}>
+    <nav
+      className={styles.languages}
+      data-compact={compact || undefined}
+      aria-label={t('language')}
+    >
       {locales.map((option) => (
         <Link
           key={option}
@@ -22,9 +29,11 @@ export function LanguageSwitcher() {
           locale={option}
           lang={option}
           aria-current={locale === option ? 'page' : undefined}
+          aria-label={localeNames[option]}
+          onClick={onNavigate}
           className={styles.link}
         >
-          {localeNames[option]}
+          {compact ? option.toUpperCase() : localeNames[option]}
         </Link>
       ))}
     </nav>

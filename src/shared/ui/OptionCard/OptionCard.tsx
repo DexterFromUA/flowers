@@ -7,6 +7,7 @@ export type OptionCardProps = Omit<ComponentPropsWithRef<'input'>, 'type'> & {
   label: ReactNode;
   description?: ReactNode;
   leading?: ReactNode;
+  compact?: boolean;
 };
 
 export function OptionCard({
@@ -15,13 +16,18 @@ export function OptionCard({
   description,
   leading,
   className,
+  compact = false,
   ...props
 }: OptionCardProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
 
   return (
-    <label className={[styles.option, className].filter(Boolean).join(' ')} htmlFor={inputId}>
+    <label
+      className={[styles.option, className].filter(Boolean).join(' ')}
+      htmlFor={inputId}
+      data-compact={compact || undefined}
+    >
       <input
         {...props}
         className={styles.input}

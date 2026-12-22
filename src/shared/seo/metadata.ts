@@ -1,4 +1,5 @@
 import 'server-only';
+import { shopBrand } from '@/shared/config/brand';
 import type { Metadata } from 'next';
 import { getPublicEnv } from '@/shared/config/env';
 import { locales, openGraphLocales, region, type Locale } from '@/shared/config/region';
@@ -44,7 +45,7 @@ export function createLocalizedMetadata({
       type: 'website',
       title,
       description,
-      siteName: 'Flowers',
+      siteName: shopBrand.name,
       locale: openGraphLocales[locale],
       alternateLocale: locales
         .filter((value) => value !== locale)

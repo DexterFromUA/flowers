@@ -14,6 +14,8 @@
   --layout-card-padding: clamp(var(--space-4), 3vw, var(--space-6));
   --layout-grid-gutter: var(--space-6);
   --layout-header-height: 5rem;
+  --layout-thumbnail-size: 5rem;
+  --layout-stepper-button-size: 1.75rem;
   --border-width: 1px;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;

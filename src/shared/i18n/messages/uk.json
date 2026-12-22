@@ -6,12 +6,52 @@
     "retry": "Спробувати ще раз",
     "home": "На головну",
     "save": "Зберегти",
-    "cancel": "Скасувати"
+    "cancel": "Скасувати",
+    "quantity": "Кількість",
+    "decreaseQuantity": "Зменшити кількість",
+    "increaseQuantity": "Збільшити кількість"
   },
   "shop": {
     "home": {
-      "title": "Flowers",
       "description": "Інтернет-магазин квітів та доставка букетів."
+    },
+    "layout": {
+      "navigationLabel": "Навігація магазину",
+      "navigation": {
+        "bouquets": "Букети",
+        "stems": "Наші квіти",
+        "subscriptions": "Підписки",
+        "shop": "Студія",
+        "sameDayDelivery": "Доставка сьогодні",
+        "events": "Події"
+      },
+      "openMenu": "Відкрити меню",
+      "orderSameDay": "Замовити сьогодні",
+      "footer": {
+        "description": "Квіти для щоденних ритуалів та особливих моментів.",
+        "contactTitle": "Завітайте до нас",
+        "shopTitle": "Магазин",
+        "servicesTitle": "Послуги",
+        "rights": "Усі права захищено.",
+        "tagline": "З турботою про кожну квітку."
+      },
+      "checkout": {
+        "back": "До кошика",
+        "secure": "Безпечне оформлення"
+      },
+      "cart": {
+        "accessibleLabel": "Кошик, {count, plural, one {# товар} few {# товари} many {# товарів} other {# товару}}",
+        "title": "Ваш квітковий кошик",
+        "itemCount": "{count, plural, one {# товар} few {# товари} many {# товарів} other {# товару}}",
+        "emptyTitle": "Ваш кошик порожній",
+        "emptyDescription": "Відкрийте для себе сезонні квіти та знайдіть саме ті, що до душі.",
+        "continueShopping": "Продовжити покупки",
+        "subtotal": "Підсумок",
+        "delivery": "Доставка",
+        "total": "Разом",
+        "proceed": "Оформити замовлення",
+        "remove": "Видалити"
+      }
     }
   },
   "crm": {
@@ -30,7 +70,8 @@
       "palette": "Палітра",
       "typography": "Типографіка",
       "measurements": "Розміри та сітка",
-      "components": "Компоненти"
+      "components": "Компоненти",
+      "layout": "Лейаут"
     },
     "palette": {
       "description": "П’ять кольорів бренду та семантичні ролі, що поєднують їх з інтерфейсом.",
@@ -54,7 +95,12 @@
         "alternateSoft": "Ботанічна поверхня",
         "accentHover": "Наведення на основну дію",
         "highlightSoft": "Пудрова поверхня",
-        "borderStrong": "Виразна межа"
+        "borderStrong": "Виразна межа",
+        "footer": "Тло футера",
+        "footerText": "Текст футера",
+        "footerSecondary": "Другорядний текст футера",
+        "footerAccent": "Акцент футера",
+        "footerBorder": "Межа футера"
       }
     },
     "typography": {
@@ -214,6 +260,28 @@
         "title": "Сезонні рослини",
         "description": "Пудрова поверхня, тепла темна типографіка, тонкі межі та вільний простір."
       }
+    },
+    "layout": {
+      "title": "Компоненти лейауту",
+      "description": "Каркас вітрини, адаптивна навігація та інтерактивні оверлеї.",
+      "shopHeader": "Шапка вітрини",
+      "checkoutHeader": "Шапка оформлення замовлення",
+      "footer": "Футер вітрини",
+      "overlays": "Дровери та діалоги",
+      "openMenu": "Відкрити меню",
+      "openCart": "Відкрити кошик",
+      "openDialog": "Відкрити діалог",
+      "columns": "Адаптивні колонки",
+      "primaryColumn": "Основний вміст",
+      "secondaryColumn": "Бічний вміст",
+      "deliveryNotice": "Доставка сезонних букетів доступна сьогодні.",
+      "deliveryWindow": "Час доставки",
+      "today": "Сьогодні",
+      "tomorrow": "Завтра",
+      "dialogTitle": "Налаштування доставки",
+      "dialogDescription": "Виберіть зручний час для отримання квітів.",
+      "previewAddress": "Приклад адреси студії",
+      "previewHours": "Вт – Нд · 10:00–18:00"
     }
   },
   "errors": {

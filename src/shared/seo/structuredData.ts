@@ -1,4 +1,5 @@
 import 'server-only';
+import { shopBrand } from '@/shared/config/brand';
 import { getLocalizedUrls } from './metadata';
 import { region } from '@/shared/config/region';
 
@@ -9,7 +10,7 @@ export function floristStructuredData(): Record<string, unknown> | null {
   return {
     '@context': 'https://schema.org',
     '@type': 'Florist',
-    name: 'Flowers',
+    name: shopBrand.name,
     url: urls[region.defaultLocale],
   };
 }

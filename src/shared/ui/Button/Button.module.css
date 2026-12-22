@@ -13,6 +13,7 @@
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-label);
   letter-spacing: var(--letter-spacing-label);
+  text-decoration: none;
   cursor: pointer;
   transition:
     background var(--duration-fast) var(--easing-standard),

@@ -1,3 +1,4 @@
+import { shopBrand } from '@/shared/config/brand';
 import HomePage from '@/shop/home/HomePage';
 import { getTranslations } from 'next-intl/server';
 import { hasLocale } from 'next-intl';
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return createLocalizedMetadata({
     locale,
     path: '/',
-    title: t('title'),
+    title: shopBrand.name,
     description: t('description'),
   });
 }

@@ -18,3 +18,12 @@
   color: var(--color-text-primary);
   font-weight: var(--font-weight-semibold);
 }
+
+.languages[data-compact] {
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+}
+.languages[data-compact] .link {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+}

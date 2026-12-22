@@ -1,0 +1,8 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+}
+.body {
+  flex: 1;
+  min-inline-size: 0;
+}

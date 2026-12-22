@@ -9,10 +9,11 @@ import { Badge } from '@/shared/ui/Badge';
 import { LanguageSwitcher } from '@/shared/i18n/LanguageSwitcher';
 import { ToastProvider } from '@/shared/ui/Toast';
 import { TokenShowcase } from './TokenShowcase';
+import { LayoutShowcase } from './LayoutShowcase';
 import { ComponentShowcase } from './ComponentShowcase';
 import styles from './Playbook.module.css';
 
-const sections = ['palette', 'typography', 'measurements', 'components'] as const;
+const sections = ['palette', 'typography', 'measurements', 'layout', 'components'] as const;
 
 export type PlaybookTheme = 'shop' | 'crm';
 
@@ -75,6 +76,7 @@ export function Playbook() {
             </div>
           </div>
           <TokenShowcase theme={theme} />
+          <LayoutShowcase />
           <ComponentShowcase />
         </main>
       </ToastProvider>

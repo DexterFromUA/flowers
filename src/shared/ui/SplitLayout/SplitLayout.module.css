@@ -1,0 +1,23 @@
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--layout-grid-gutter);
+  min-inline-size: 0;
+}
+
+.split[data-ratio='primary-wide'] {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.split[data-ratio='secondary-wide'] {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.column {
+  min-inline-size: 0;
+}
+
+@media (max-width: 48rem) {
+  .split[data-ratio] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,8 @@
+.footer {
+  display: grid;
+  gap: var(--space-4);
+}
+.icon {
+  inline-size: var(--layout-icon-size);
+  block-size: var(--layout-icon-size);
+}

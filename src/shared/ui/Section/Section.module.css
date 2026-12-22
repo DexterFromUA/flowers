@@ -1,0 +1,15 @@
+.section {
+  padding-block: var(--layout-section-gap);
+  background: var(--color-background);
+  scroll-margin-block-start: var(--layout-header-height);
+}
+
+.section[data-tone='muted'] {
+  background: var(--color-surface-muted);
+}
+.section[data-tone='highlight'] {
+  background: var(--color-highlight-soft);
+}
+.section[data-divided] {
+  border-block-start: var(--border-width) solid var(--color-border);
+}
