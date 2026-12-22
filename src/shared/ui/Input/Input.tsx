@@ -1,28 +1,52 @@
 'use client';
 
-import { useId, type ComponentPropsWithRef } from 'react';
+import { useId, type ComponentPropsWithRef, type ReactNode } from 'react';
 import { Field, fieldDescriptionIds, type FieldLabels } from '../Field/Field';
 import styles from '../Field/Control.module.css';
+import inputStyles from './Input.module.css';
 
-export type InputProps = ComponentPropsWithRef<'input'> & FieldLabels;
+export type InputProps = ComponentPropsWithRef<'input'> & FieldLabels & { leadingIcon?: ReactNode };
 
-export function Input({ id, label, description, error, className, ...props }: InputProps) {
+export function Input({
+  id,
+  label,
+  description,
+  error,
+  className,
+  leadingIcon,
+  ...props
+}: InputProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
 
+  const control = (
+    <input
+      {...props}
+      id={inputId}
+      className={[styles.control, leadingIcon && inputStyles.withIcon, className]
+        .filter(Boolean)
+        .join(' ')}
+      aria-invalid={error ? true : props['aria-invalid']}
+      aria-describedby={fieldDescriptionIds(
+        inputId,
+        { description, error },
+        props['aria-describedby'],
+      )}
+    />
+  );
+
   return (
     <Field id={inputId} label={label} description={description} error={error}>
-      <input
-        {...props}
-        id={inputId}
-        className={[styles.control, className].filter(Boolean).join(' ')}
-        aria-invalid={error ? true : props['aria-invalid']}
-        aria-describedby={fieldDescriptionIds(
-          inputId,
-          { description, error },
-          props['aria-describedby'],
-        )}
-      />
+      {leadingIcon ? (
+        <div className={inputStyles.wrapper}>
+          <span className={inputStyles.icon} aria-hidden="true">
+            {leadingIcon}
+          </span>
+          {control}
+        </div>
+      ) : (
+        control
+      )}
     </Field>
   );
 }

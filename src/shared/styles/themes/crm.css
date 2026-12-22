@@ -1,5 +1,12 @@
 [data-theme='crm'] {
-  --color-background: var(--palette-neutral-100);
+  --color-background: var(--palette-neutral-50);
   --color-surface: var(--palette-white);
+  --color-surface-muted: var(--palette-neutral-100);
+  --color-text-primary: var(--palette-neutral-950);
   --font-family-display: var(--font-family-body);
+  --radius-button: var(--radius-base);
+  --radius-control: var(--radius-base);
+  --layout-control-height: 2.75rem;
+  --layout-control-height-sm: 2.25rem;
+  --layout-control-height-lg: 3rem;
 }

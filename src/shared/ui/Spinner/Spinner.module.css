@@ -1,0 +1,22 @@
+.spinner {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--layout-icon-size);
+  block-size: var(--layout-icon-size);
+  border: var(--focus-ring-width) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--radius-full);
+  animation: spin var(--duration-spinner) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

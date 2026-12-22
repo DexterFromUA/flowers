@@ -1,38 +1,70 @@
 :root {
-  /* Base palette */
+  /* Flowers brand palette */
+  --palette-fantasy: #f7f3ed;
+  --palette-rose: #dba1a2;
+  --palette-vanilla-ice: #efd8d6;
+  --palette-silver-sand: #c2c6b9;
+  --palette-tobago: #422b23;
+
+  /* Supporting neutrals and interaction contrast */
   --palette-white: #ffffff;
-  --palette-neutral-50: #fafaf9;
-  --palette-neutral-100: #f5f5f4;
-  --palette-neutral-200: #e7e5e4;
-  --palette-neutral-300: #d6d3d1;
-  --palette-neutral-500: #78716c;
-  --palette-neutral-600: #57534e;
-  --palette-neutral-800: #292524;
-  --palette-neutral-950: #1c1917;
-  --palette-green-50: #f0f7ef;
-  --palette-green-600: #3e6c4c;
-  --palette-green-700: #30563c;
-  --palette-crimson-700: #b42318;
-  --palette-amber-800: #92400e;
-  --palette-blue-700: #1d4ed8;
+  --palette-neutral-50: #fefcf9;
+  --palette-neutral-100: #f4f0ea;
+  --palette-neutral-200: #e6e2dc;
+  --palette-neutral-300: #d3c3be;
+  --palette-neutral-500: #827470;
+  --palette-neutral-600: #685c58;
+  --palette-neutral-800: #5a4138;
+  --palette-neutral-950: #2a160f;
+  --palette-tobago-hover: var(--palette-neutral-800);
+  --palette-cream-on-espresso: #ffede8;
+  --palette-sage-soft: #e0e4d6;
+  --palette-sage-ink: #2d3229;
+
+  /* Functional palette */
+  --palette-green-50: #e8f0e9;
+  --palette-green-700: #315b3f;
+  --palette-crimson-50: #f7e2e2;
+  --palette-crimson-700: #ba1a1a;
+  --palette-crimson-800: #7c2424;
+  --palette-amber-50: #fbefd9;
+  --palette-amber-800: #80501b;
+  --palette-blue-50: #e7eff3;
+  --palette-blue-700: #365a70;
 
   /* Semantic colors */
-  --color-background: var(--palette-white);
-  --color-surface: var(--palette-white);
+  --color-background: var(--palette-fantasy);
+  --color-surface: var(--palette-neutral-50);
   --color-surface-muted: var(--palette-neutral-100);
-  --color-text-primary: var(--palette-neutral-950);
+  --color-surface-raised: var(--palette-neutral-200);
+  --color-surface-alternate: var(--palette-silver-sand);
+  --color-surface-alternate-soft: var(--palette-sage-soft);
+  --color-control-surface: var(--color-surface);
+  --color-on-alternate: var(--palette-sage-ink);
+  --color-text-primary: var(--palette-tobago);
   --color-text-secondary: var(--palette-neutral-600);
-  --color-text-inverse: var(--palette-white);
-  --color-border: var(--palette-neutral-200);
-  --color-border-strong: var(--palette-neutral-300);
-  --color-accent: var(--palette-green-600);
-  --color-accent-hover: var(--palette-green-700);
-  --color-accent-subtle: var(--palette-green-50);
-  --color-on-accent: var(--palette-white);
+  --color-text-inverse: var(--palette-fantasy);
+  --color-border: var(--palette-neutral-300);
+  --color-border-strong: var(--palette-neutral-500);
+  --color-accent: var(--palette-tobago);
+  --color-accent-hover: var(--palette-tobago-hover);
+  --color-on-accent-hover: var(--palette-cream-on-espresso);
+  --color-accent-subtle: var(--palette-vanilla-ice);
+  --color-on-accent: var(--palette-fantasy);
+  --color-highlight: var(--palette-rose);
+  --color-highlight-soft: var(--palette-vanilla-ice);
+  --color-on-highlight: var(--palette-tobago);
   --color-success: var(--palette-green-700);
+  --color-success-subtle: var(--palette-green-50);
   --color-warning: var(--palette-amber-800);
+  --color-warning-subtle: var(--palette-amber-50);
   --color-danger: var(--palette-crimson-700);
+  --color-on-danger: var(--palette-white);
+  --color-danger-hover: var(--palette-crimson-800);
+  --color-danger-subtle: var(--palette-crimson-50);
   --color-info: var(--palette-blue-700);
+  --color-info-subtle: var(--palette-blue-50);
   --color-focus-ring: var(--color-accent);
-  --color-overlay: rgb(28 25 23 / 45%);
+  --color-overlay: rgb(66 43 35 / 38%);
+  --opacity-disabled: 0.55;
 }

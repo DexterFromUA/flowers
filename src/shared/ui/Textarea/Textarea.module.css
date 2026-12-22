@@ -1,0 +1,5 @@
+.textarea {
+  min-block-size: var(--space-24);
+  border-radius: var(--radius-card);
+  resize: vertical;
+}

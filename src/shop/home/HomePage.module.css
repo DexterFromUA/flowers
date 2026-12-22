@@ -15,7 +15,8 @@
 
 .title {
   font-family: var(--font-family-display);
-  font-size: var(--font-size-5xl);
+  font-size: var(--font-size-display);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-tight);
+  line-height: var(--line-height-display);
+  letter-spacing: var(--letter-spacing-display);
 }

@@ -1,6 +1,8 @@
 :root {
   --shadow-none: none;
-  --shadow-sm: 0 1px 2px rgb(28 25 23 / 8%);
-  --shadow-md: 0 4px 12px rgb(28 25 23 / 10%);
-  --shadow-lg: 0 12px 32px rgb(28 25 23 / 12%);
+  --shadow-sm: 0 1px 2px rgb(66 43 35 / 5%);
+  --shadow-md: 0 4px 12px rgb(66 43 35 / 7%);
+  --shadow-lg: 0 12px 28px rgb(66 43 35 / 9%);
+  --shadow-card: var(--shadow-none);
+  --shadow-overlay: var(--shadow-lg);
 }

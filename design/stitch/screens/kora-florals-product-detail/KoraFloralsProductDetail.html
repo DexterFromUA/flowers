@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blush Peony Hand-Tied — Kōra Florals</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Site Navigation (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-5 md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../kora-atelier-home/KoraAtelierHome.html" class="flex items-center gap-gutter-sm">
+          <span class="w-3 h-3 rounded-full bg-light-secondary border border-light-primary inline-block" aria-hidden="true"></span>
+          <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">Kōra Florals</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../kora-atelier-home/KoraAtelierHome.html#collection" class="font-label text-label-lg text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Bouquets</a>
+          <a href="../kora-atelier-home/KoraAtelierHome.html#materials" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Our Stems</a>
+          <a href="../kora-atelier-home/KoraAtelierHome.html#journal" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Subscriptions</a>
+          <a href="../kora-atelier-home/KoraAtelierHome.html#studio" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Shop</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <a
+            href="#order-panel"
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline bg-light-surface text-light-on-surface px-gutter-md md:px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_florist</span>
+            <span data-design-text-token="label-lg">Order same-day</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Breadcrumb / Back Link -->
+      <div class="max-w-7xl mx-auto px-5 md:px-page-margin pt-gutter-lg">
+        <a href="../kora-atelier-home/KoraAtelierHome.html#collection" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to bouquets</span>
+        </a>
+      </div>
+
+      <!-- Product Detail Split -->
+      <section class="max-w-7xl mx-auto px-5 md:px-page-margin pt-gutter-lg pb-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-start">
+
+          <!-- Left Column: Product Gallery -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <div class="rounded-xl bg-light-secondary-container p-gutter-md border border-light-outline-variant">
+              <div class="overflow-hidden rounded-lg bg-light-surface-container-low">
+                <img
+                  id="main-product-image"
+                  src="../../images/bouquet_blush_peony.jpg"
+                  alt="Dusty rose and blush peony hand-tied bouquet wrapped in ivory paper and linen ribbon"
+                  class="w-full aspect-square object-cover"
+                >
+              </div>
+            </div>
+
+            <!-- Thumbnails -->
+            <div class="grid grid-cols-3 gap-gutter-md">
+              <button
+                type="button"
+                data-img="../../images/bouquet_blush_peony.jpg"
+                data-alt="Dusty rose and blush peony hand-tied bouquet wrapped in ivory paper and linen ribbon"
+                aria-pressed="true"
+                class="gallery-thumb overflow-hidden rounded-md border-2 border-light-primary bg-light-surface-container-low p-1 transition-colors duration-state-change ease-state-change"
+              >
+                <img src="../../images/bouquet_blush_peony.jpg" alt="Wrapped bouquet view" class="w-full aspect-square object-cover rounded-sm">
+              </button>
+
+              <button
+                type="button"
+                data-img="../../images/hero_floral_bouquet.jpg"
+                data-alt="Blush garden roses and ranunculus styled in a ceramic vase"
+                aria-pressed="false"
+                class="gallery-thumb overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-low p-1 hover:border-light-primary transition-colors duration-state-change ease-state-change"
+              >
+                <img src="../../images/hero_floral_bouquet.jpg" alt="Styled in ceramic vase view" class="w-full aspect-square object-cover rounded-sm">
+              </button>
+
+              <button
+                type="button"
+                data-img="../../images/feature_floral_bench.jpg"
+                data-alt="Fresh garden roses and eucalyptus stems conditioned on the florist bench"
+                aria-pressed="false"
+                class="gallery-thumb overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-low p-1 hover:border-light-primary transition-colors duration-state-change ease-state-change"
+              >
+                <img src="../../images/feature_floral_bench.jpg" alt="Stems on florist bench view" class="w-full aspect-square object-cover rounded-sm">
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Details & Order Configuration -->
+          <div id="order-panel" class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="inline-flex items-center gap-gutter-sm self-start rounded-full bg-light-tertiary-container px-gutter-md py-1 border border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-tertiary-container uppercase" data-design-text-token="label-sm">Fresh · Same-Day Available</span>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Blush Peony Hand-Tied</h1>
+                <span id="product-price" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">$95</span>
+              </div>
+
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                Fragrant dusty rose peonies, pale blush sweet pea, and heirloom garden roses gathered with silver eucalyptus and tied with raw Belgian linen ribbon.
+              </p>
+            </div>
+
+            <!-- Size Selector -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Bouquet Size</span>
+                <span id="stem-count-label" class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">18 Stems</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-sm" role="radiogroup" aria-label="Bouquet size">
+                <button
+                  type="button"
+                  data-size-price="75"
+                  data-stems="12 Stems"
+                  aria-checked="false"
+                  class="size-option rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-3 flex flex-col items-start gap-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container"
+                >
+                  <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Petite</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">$75 · 12 stems</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-size-price="95"
+                  data-stems="18 Stems"
+                  aria-checked="true"
+                  class="size-option rounded-md border-2 border-light-primary bg-light-secondary-container px-gutter-md py-3 flex flex-col items-start gap-gutter-xs transition-colors duration-state-change ease-state-change"
+                >
+                  <span class="font-title text-title-lg text-light-on-secondary-container" data-design-text-token="title-lg">Standard</span>
+                  <span class="font-label text-label-sm text-light-on-secondary-container tabular-nums" data-design-text-token="label-sm">$95 · 18 stems</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-size-price="135"
+                  data-stems="26 Stems"
+                  aria-checked="false"
+                  class="size-option rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-3 flex flex-col items-start gap-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container"
+                >
+                  <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Grand</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">$135 · 26 stems</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Presentation / Vessel Option -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Presentation</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" role="radiogroup" aria-label="Presentation style">
+                <button
+                  type="button"
+                  data-vessel-price="0"
+                  aria-checked="true"
+                  class="vessel-option rounded-md border-2 border-light-primary bg-light-secondary-container px-gutter-md py-3 flex items-center justify-between transition-colors duration-state-change ease-state-change"
+                >
+                  <span class="font-body text-body-md text-light-on-secondary-container" data-design-text-token="body-md">Linen Wrap</span>
+                  <span class="font-label text-label-sm text-light-on-secondary-container uppercase" data-design-text-token="label-sm">Included</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-vessel-price="35"
+                  aria-checked="false"
+                  class="vessel-option rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-3 flex items-center justify-between transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container"
+                >
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Matte Ceramic Vase</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">+$35</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Gift Note Input -->
+            <form id="order-form" class="flex flex-col gap-gutter-md pt-gutter-xs">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Complimentary card message</span>
+                <input
+                  id="gift-note"
+                  type="text"
+                  placeholder="Write a short note for the recipient (optional)"
+                  class="w-full rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                >
+              </label>
+
+              <!-- COMPONENT: button-primary -->
+              <button
+                id="add-to-bag-btn"
+                type="submit"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-4 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              >
+                <span data-design-text-token="label-lg">Add to bag — <span id="cta-price" class="tabular-nums">$95</span></span>
+              </button>
+
+              <p id="bag-status" class="rounded-md bg-light-tertiary-container border border-light-outline-variant px-gutter-md py-3 font-body text-body-md text-light-on-tertiary-container" hidden>
+                Added to your bag. Same-day courier delivery is available for orders placed before 2:00 PM.
+              </p>
+            </form>
+
+            <!-- Key Attributes -->
+            <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Key Stems</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Peony, Garden Rose, Eucalyptus</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Vase Life</span>
+                <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">7–10 days with fresh water</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Wrapping</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Foam-free &amp; compostable</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Pair With / More Bouquets -->
+      <section class="bg-light-surface-container border-t border-light-outline-variant py-section">
+        <div class="max-w-7xl mx-auto px-5 md:px-page-margin">
+          <div class="flex items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">From Today's Bench</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Complete the arrangement</h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <a href="../kora-atelier-home/KoraAtelierHome.html#collection" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-DEFAULT bg-light-surface-container">
+                  <img src="../../images/bouquet_sage_meadow.jpg" alt="White cosmos and sage eucalyptus arrangement in a matte espresso ceramic vase" class="w-full aspect-square object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]">
+                </div>
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sage Meadow Vase</h3>
+                    <p class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Fresh · With Ceramic Vase</p>
+                  </div>
+                  <span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">$130</span>
+                </header>
+              </div>
+            </a>
+
+            <a href="../kora-atelier-home/KoraAtelierHome.html#collection" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-DEFAULT bg-light-surface-container">
+                  <img src="../../images/bouquet_dried_wreath.jpg" alt="Sculptural dried strawflower and eucalyptus bouquet tied with linen twine" class="w-full aspect-square object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]">
+                </div>
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Everlasting Dried Bundle</h3>
+                    <p class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Dried · Long-Lasting</p>
+                  </div>
+                  <span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">$85</span>
+                </header>
+              </div>
+            </a>
+
+            <a href="../kora-atelier-home/KoraAtelierHome.html#collection" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-DEFAULT bg-light-surface-container">
+                  <img src="../../images/hero_floral_bouquet.jpg" alt="Blush garden roses and ranunculus in a ceramic vase" class="w-full aspect-square object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]">
+                </div>
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Blush Garden Rose Vase</h3>
+                    <p class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Fresh · Statement Vessel</p>
+                  </div>
+                  <span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">$145</span>
+                </header>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Espresso Footer (Shell Parity) -->
+    <footer class="bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-5 md:px-page-margin py-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-primary-container">
+
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-light-secondary inline-block" aria-hidden="true"></span>
+              <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Kōra Florals</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-primary-container max-w-sm text-pretty" data-design-text-token="body-md">
+              A modern neighborhood flower shop offering seasonal bouquets, ceramic vessels, and bespoke event floristry.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Flower Shop</span>
+            <p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">412 Mercer St, Suite B</p>
+            <p class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">Tue – Sun, 09:00 – 18:30</p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Shop</span>
+            <a href="../kora-atelier-home/KoraAtelierHome.html#collection" class="font-body text-body-md text-light-on-primary hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Bouquets</a>
+            <a href="../kora-atelier-home/KoraAtelierHome.html#materials" class="font-body text-body-md text-light-on-primary hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Our Stems</a>
+            <a href="../kora-atelier-home/KoraAtelierHome.html#journal" class="font-body text-body-md text-light-on-primary hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Subscriptions</a>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Services</span>
+            <a href="../kora-atelier-home/KoraAtelierHome.html#collection" class="font-body text-body-md text-light-on-primary hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Same-Day Delivery</a>
+            <a href="../kora-atelier-home/KoraAtelierHome.html#journal" class="font-body text-body-md text-light-on-primary hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Weddings &amp; Events</a>
+          </div>
+
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-primary-container uppercase" data-design-text-token="label-sm">© 2026 Kōra Florals. All rights reserved.</span>
+          <span class="font-label text-label-sm text-light-on-primary-container uppercase" data-design-text-token="label-sm">Fresh Stems · Foam-Free Floristry</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var mainImg = document.getElementById('main-product-image');
+      var thumbs = document.querySelectorAll('.gallery-thumb');
+
+      thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          if (mainImg) {
+            mainImg.src = thumb.getAttribute('data-img');
+            mainImg.alt = thumb.getAttribute('data-alt');
+          }
+          thumbs.forEach(function (t) {
+            var active = t === thumb;
+            t.setAttribute('aria-pressed', active ? 'true' : 'false');
+            t.classList.toggle('border-2', active);
+            t.classList.toggle('border-light-primary', active);
+            t.classList.toggle('border', !active);
+            t.classList.toggle('border-light-outline-variant', !active);
+          });
+        });
+      });
+
+      var basePrice = 95;
+      var vesselPrice = 0;
+      var priceEl = document.getElementById('product-price');
+      var ctaPriceEl = document.getElementById('cta-price');
+      var stemCountEl = document.getElementById('stem-count-label');
+
+      function updatePrices() {
+        var total = basePrice + vesselPrice;
+        if (priceEl) priceEl.textContent = '$' + total;
+        if (ctaPriceEl) ctaPriceEl.textContent = '$' + total;
+      }
+
+      var sizeOptions = document.querySelectorAll('.size-option');
+      sizeOptions.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          basePrice = parseInt(btn.getAttribute('data-size-price'), 10);
+          if (stemCountEl) stemCountEl.textContent = btn.getAttribute('data-stems');
+          updatePrices();
+
+          sizeOptions.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            b.classList.toggle('border-2', active);
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('bg-light-secondary-container', active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-light-outline-variant', !active);
+            b.classList.toggle('bg-light-surface-container-low', !active);
+          });
+        });
+      });
+
+      var vesselOptions = document.querySelectorAll('.vessel-option');
+      vesselOptions.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          vesselPrice = parseInt(btn.getAttribute('data-vessel-price'), 10);
+          updatePrices();
+
+          vesselOptions.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            b.classList.toggle('border-2', active);
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('bg-light-secondary-container', active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-light-outline-variant', !active);
+            b.classList.toggle('bg-light-surface-container-low', !active);
+          });
+        });
+      });
+
+      var orderForm = document.getElementById('order-form');
+      var bagStatus = document.getElementById('bag-status');
+      if (orderForm && bagStatus) {
+        orderForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          bagStatus.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

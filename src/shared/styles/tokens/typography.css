@@ -1,24 +1,54 @@
 :root {
-  --font-family-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-family-display: Georgia, 'Times New Roman', serif;
-  --font-family-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-family-body:
+    'DM Sans Variable', 'Inter Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  --font-family-brand:
+    'Fraunces Variable', 'Cormorant Garamond Variable', Georgia, 'Times New Roman', serif;
+  --font-family-display: var(--font-family-brand);
+  --font-family-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.25rem;
+  --font-size-md: 0.9375rem;
+  --font-size-lg: 1.0625rem;
+  --font-size-xl: 1.125rem;
   --font-size-2xl: 1.5rem;
   --font-size-3xl: 2rem;
-  --font-size-4xl: 2.5rem;
+  --font-size-4xl: 2.25rem;
   --font-size-5xl: 3.5rem;
+  --font-size-display: var(--font-size-3xl);
+  --font-size-headline: 1.75rem;
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  --line-height-tight: 1.15;
-  --line-height-normal: 1.5;
-  --line-height-relaxed: 1.7;
+  --line-height-display: 2.375rem;
+  --line-height-headline: 2.125rem;
+  --line-height-headline-md: 2rem;
+  --line-height-title: 1.625rem;
+  --line-height-label: 1.25rem;
+  --line-height-metadata: 1rem;
+  --line-height-tight: 1.22;
+  --line-height-normal: 1.5333;
+  --line-height-relaxed: 1.5882;
+
+  --letter-spacing-display: -0.0375rem;
+  --letter-spacing-headline: -0.01875rem;
+  --letter-spacing-tight: -0.0125rem;
+  --letter-spacing-normal: 0;
+  --letter-spacing-label: 0.0125rem;
+  --letter-spacing-wide: 0.0375rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --font-size-display: var(--font-size-5xl);
+    --font-size-headline: var(--font-size-4xl);
+    --line-height-display: 3.875rem;
+    --line-height-headline: 2.75rem;
+    --letter-spacing-display: -0.075rem;
+    --letter-spacing-headline: -0.03125rem;
+  }
 }

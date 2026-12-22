@@ -1,12 +1,20 @@
 :root {
-  --layout-shop-max-width: 80rem;
+  --layout-shop-max-width: 75rem;
   --layout-crm-max-width: 100rem;
-  --layout-gutter: clamp(var(--space-4), 4vw, var(--space-12));
-  --layout-control-height: 2.75rem;
-  --layout-control-height-sm: 2.25rem;
+  --layout-gutter: clamp(var(--space-5), 4vw, var(--space-12));
+  --layout-control-height: 3rem;
+  --layout-control-height-sm: 2.5rem;
   --layout-control-height-lg: 3.25rem;
   --layout-dialog-width: 32rem;
-  --layout-drawer-width: 30rem;
+  --layout-drawer-width: 28rem;
   --layout-toast-width: 22rem;
   --layout-icon-size: 1.25rem;
+  --layout-text-max-width: 64ch;
+  --layout-section-gap: clamp(var(--space-8), 5vw, var(--space-16));
+  --layout-card-padding: clamp(var(--space-4), 3vw, var(--space-6));
+  --layout-grid-gutter: var(--space-6);
+  --layout-header-height: 5rem;
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
 }

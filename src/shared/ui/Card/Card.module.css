@@ -1,0 +1,23 @@
+.card {
+  --color-control-surface: var(--color-background);
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  padding: var(--layout-card-padding);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-card);
+  transition: background-color var(--duration-fast) var(--easing-standard);
+}
+
+.card[data-variant='muted'] {
+  background: var(--color-surface-muted);
+}
+.card[data-variant='highlight'] {
+  background: var(--color-highlight-soft);
+}
+.card[data-interactive]:hover {
+  background: var(--color-highlight-soft);
+}

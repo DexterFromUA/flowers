@@ -5,7 +5,7 @@
   cursor: pointer;
 }
 
-.checkbox {
+.control {
   inline-size: var(--layout-icon-size);
   block-size: var(--layout-icon-size);
   margin: 0;

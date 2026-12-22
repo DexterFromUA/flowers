@@ -9,7 +9,12 @@ export function formatMoney(
   if (!Number.isSafeInteger(minorUnits))
     throw new RangeError('Money must use integer minor units.');
 
-  const formatter = new Intl.NumberFormat(locale, { style: 'currency', currency });
+  const formatter = new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    // Keep the hryvnia symbol identical between server and browser ICU data.
+    currencyDisplay: currency.toUpperCase() === 'UAH' ? 'narrowSymbol' : 'symbol',
+  });
   const digits = formatter.resolvedOptions().maximumFractionDigits;
   return formatter.format(minorUnits / 10 ** (digits ?? 0));
 }

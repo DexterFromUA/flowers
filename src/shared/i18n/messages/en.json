@@ -17,6 +17,205 @@
   "crm": {
     "title": "Flowers CRM"
   },
+  "playbook": {
+    "title": "Design playbook",
+    "description": "The shared visual language, design tokens and components for the Flowers storefront and CRM.",
+    "navigation": "Playbook sections",
+    "theme": {
+      "label": "Preview theme",
+      "shop": "Storefront",
+      "crm": "CRM"
+    },
+    "sections": {
+      "palette": "Color",
+      "typography": "Typography",
+      "measurements": "Scales & layout",
+      "components": "Components"
+    },
+    "palette": {
+      "description": "Five brand colors and the semantic roles that connect them to the interface.",
+      "semantic": "Semantic colors",
+      "colors": {
+        "background": "Page background",
+        "surface": "Surface",
+        "muted": "Muted surface",
+        "alternate": "Alternative surface",
+        "text": "Primary text",
+        "secondaryText": "Secondary text",
+        "accent": "Primary action",
+        "highlight": "Brand highlight",
+        "border": "Border",
+        "focus": "Focus ring",
+        "success": "Success",
+        "warning": "Warning",
+        "danger": "Danger",
+        "info": "Information",
+        "raised": "Tonal surface",
+        "alternateSoft": "Botanical surface",
+        "accentHover": "Primary hover",
+        "highlightSoft": "Blush surface",
+        "borderStrong": "Strong outline"
+      }
+    },
+    "typography": {
+      "description": "Fraunces for display, DM Sans for the interface and IBM Plex Mono for metadata. Cyrillic glyphs use Cormorant Garamond and Inter.",
+      "display": "Display type",
+      "body": "Body type",
+      "displaySample": "Flowers for every feeling.",
+      "bodySample": "Fresh seasonal flowers, carefully arranged and delivered with attention to every detail.",
+      "scaleSample": "Fresh flowers",
+      "weights": "Weights, line heights & letter spacing"
+    },
+    "measurements": {
+      "description": "A 4 px spacing rhythm, shared layout sizes, corners, shadows and motion.",
+      "spacing": "Spacing",
+      "radius": "Corner radius",
+      "shadows": "Shadows",
+      "layout": "Layout & controls",
+      "motion": "Motion",
+      "layers": "Layer order"
+    },
+    "components": {
+      "title": "Components",
+      "description": "Interactive previews of the real shared components. All actions are local demonstrations.",
+      "variants": "Variants",
+      "sizes": "Sizes",
+      "states": "States",
+      "primary": "Add to cart",
+      "secondary": "Secondary",
+      "ghost": "Details",
+      "danger": "Delete",
+      "disabled": "Disabled",
+      "loading": "Loading state",
+      "badges": {
+        "draft": "Draft",
+        "confirmed": "Confirmed",
+        "pending": "Pending",
+        "delivery": "In delivery",
+        "cancelled": "Cancelled",
+        "fresh": "Fresh · Same-day available",
+        "items": "2 items"
+      },
+      "notifications": {
+        "successLabel": "Success",
+        "infoLabel": "Information",
+        "errorLabel": "Error",
+        "success": "The demo action was successful.",
+        "info": "This is an informational notification.",
+        "error": "This is an example error notification."
+      },
+      "form": {
+        "title": "Form controls",
+        "name": "Recipient name",
+        "namePlaceholder": "Olena",
+        "email": "Email",
+        "bouquet": "Bouquet",
+        "seasonal": "Seasonal bouquet",
+        "roses": "Rose bouquet",
+        "composition": "Arrangement",
+        "delivery": "Delivery",
+        "courier": "Courier",
+        "pickup": "Pickup",
+        "note": "Order note",
+        "notePlaceholder": "Add a greeting…",
+        "card": "Include a greeting card",
+        "reset": "Reset",
+        "fieldStates": "Field states",
+        "valid": "Default input",
+        "error": "Input with error",
+        "disabledSelect": "Disabled select",
+        "checked": "Selected checkbox",
+        "disabledCheckbox": "Disabled checkbox"
+      },
+      "overlays": {
+        "openDialog": "Open dialog",
+        "openDrawer": "Open drawer",
+        "dialogTitle": "Confirm the order",
+        "dialogText": "Confirm the details of the demo order to preview a confirmation dialog.",
+        "confirm": "Confirm",
+        "drawerTitle": "Order summary",
+        "total": "Total"
+      },
+      "outline": "Outline",
+      "icons": {
+        "minus": "Decrease",
+        "plus": "Increase",
+        "favorite": "Favorite"
+      }
+    },
+    "reference": "Kōra Florals · Design reference",
+    "heroImageAlt": "An arrangement of dusty rose and ivory flowers in a ceramic vase",
+    "referenceComponents": {
+      "cardsTitle": "Editorial product cards",
+      "products": {
+        "blush": {
+          "title": "Blush peony hand-tied",
+          "meta": "Fresh · Wrapped bouquet",
+          "description": "Soft peonies and garden roses gathered in a natural linen wrap."
+        },
+        "sage": {
+          "title": "Sage meadow vase",
+          "meta": "Fresh · Ceramic vase",
+          "description": "Airy white blooms with botanical foliage in a warm ceramic vessel."
+        },
+        "dried": {
+          "title": "Everlasting dried bouquet",
+          "meta": "Dried · Long-lasting",
+          "description": "Dusty rose blooms, silver eucalyptus and ivory grasses."
+        }
+      },
+      "optionsTitle": "Selection cards",
+      "moods": "Color mood",
+      "mood": {
+        "rose": {
+          "title": "Blush & peony",
+          "description": "Soft rose and warm ivory"
+        },
+        "sage": {
+          "title": "Sage & meadow",
+          "description": "White cosmos and eucalyptus"
+        },
+        "tobago": {
+          "title": "Rosewood & clay",
+          "description": "Dusty mauve and terracotta"
+        },
+        "ivory": {
+          "title": "Dried ivory",
+          "description": "Oat, ivory and sage"
+        }
+      },
+      "sizes": "Bouquet size",
+      "size": {
+        "petite": {
+          "title": "Petite",
+          "description": "12 stems"
+        },
+        "standard": {
+          "title": "Standard",
+          "description": "18 stems"
+        },
+        "grand": {
+          "title": "Grand",
+          "description": "26 stems"
+        }
+      },
+      "chipsTitle": "Choice chips & tonal surfaces",
+      "flowers": "Flowers and foliage",
+      "flower": {
+        "peony": "Peonies",
+        "rose": "Garden roses",
+        "ranunculus": "Ranunculus",
+        "cosmos": "White cosmos",
+        "eucalyptus": "Eucalyptus",
+        "olive": "Olive branches"
+      },
+      "callout": {
+        "label": "Floral studio",
+        "title": "Seasonal botanicals",
+        "description": "A soft blush feature area with espresso typography, fine borders and generous spacing."
+      }
+    }
+  },
   "errors": {
     "title": "Something went wrong",
     "description": "Try again or return to the home page.",

@@ -4,6 +4,12 @@ import { notFound } from 'next/navigation';
 import { getPublicEnv } from '@/shared/config/env';
 import { routing } from '@/shared/i18n/routing';
 import { ToastProvider } from '@/shared/ui/Toast';
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces/standard.css';
+import '@fontsource-variable/dm-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import '@/shared/styles/globals.css';
 
 export function generateStaticParams() {

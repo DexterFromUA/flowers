@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
-import { Button } from '../Button';
+import { IconButton } from '../IconButton';
 import styles from './Dialog.module.css';
 
 export interface DialogProps {
@@ -52,14 +52,14 @@ export function Dialog({
         <h2 id={titleId} className={styles.title}>
           {title}
         </h2>
-        <Button
-          variant="ghost"
+        <IconButton
+          variant="outline"
           size="sm"
           aria-label={t('close')}
           onClick={() => onOpenChange(false)}
         >
           <X size={20} aria-hidden="true" />
-        </Button>
+        </IconButton>
       </header>
       <div className={styles.content}>{children}</div>
       {footer && <footer className={styles.footer}>{footer}</footer>}

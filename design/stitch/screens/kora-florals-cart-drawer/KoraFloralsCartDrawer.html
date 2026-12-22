@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart Drawer — Kōra Florals</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+
+  <div class="relative min-h-screen w-full flex justify-end bg-light-surface-container">
+
+    <!-- Dimmed Background Context (Product Detail Preview) -->
+    <div class="hidden md:block flex-1 relative overflow-hidden" aria-hidden="true">
+      <div class="max-w-4xl mx-auto px-page-margin py-12 opacity-40 pointer-events-none select-none">
+        <div class="flex items-center justify-between pb-gutter-lg border-b border-light-outline-variant mb-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-3 h-3 rounded-full bg-light-secondary border border-light-primary inline-block"></span>
+            <span class="font-headline text-title-lg text-light-on-surface">Kōra Florals</span>
+          </div>
+          <span class="font-label text-label-lg text-light-on-surface-variant">Bouquets · Our Stems · Subscriptions</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-xl items-start">
+          <div class="col-span-6 rounded-xl bg-light-secondary-container p-gutter-md border border-light-outline-variant">
+            <img src="../../images/bouquet_blush_peony.jpg" alt="" class="w-full aspect-square object-cover rounded-lg">
+          </div>
+          <div class="col-span-6 flex flex-col gap-gutter-md pt-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Fresh · Same-Day Available</span>
+            <p class="font-display text-headline-lg text-light-on-surface">Blush Peony Hand-Tied</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">Fragrant dusty rose peonies, pale blush sweet pea, and heirloom garden roses gathered with silver eucalyptus.</p>
+          </div>
+        </div>
+      </div>
+      <div class="absolute inset-0 bg-light-primary/35"></div>
+    </div>
+
+    <!-- Shopping Cart Slide-Over Drawer -->
+    <aside
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-drawer-title"
+      class="relative z-40 w-full max-w-md min-h-screen bg-light-surface border-l border-light-outline-variant flex flex-col justify-between"
+    >
+      <!-- Top Drawer Content -->
+      <div class="flex flex-col">
+
+        <!-- Drawer Header -->
+        <header class="px-gutter-lg py-gutter-lg border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 id="cart-drawer-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Your Flower Bag</h1>
+            <span id="cart-count-badge" class="rounded-full bg-light-secondary-container border border-light-outline-variant px-2.5 py-0.5 font-label text-label-sm text-light-on-secondary-container tabular-nums" data-design-text-token="label-sm">2 items</span>
+          </div>
+
+          <!-- COMPONENT: button-icon -->
+          <a
+            href="../kora-florals-product-detail/KoraFloralsProductDetail.html"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            aria-label="Close flower bag"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </a>
+        </header>
+
+        <!-- Courier Progress Notice -->
+        <div class="px-gutter-lg pt-gutter-md">
+          <div class="rounded-md bg-light-tertiary-container border border-light-outline-variant px-gutter-md py-2.5 flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-on-tertiary-container" aria-hidden="true">local_shipping</span>
+            <span id="courier-status" class="font-body text-body-md text-light-on-tertiary-container" data-design-text-token="body-md">Complimentary local courier unlocked ($150+)</span>
+          </div>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-list" class="px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+
+          <!-- Cart Item 1 -->
+          <article class="cart-item rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex gap-gutter-md" data-unit-price="95">
+            <img
+              src="../../images/bouquet_blush_peony.jpg"
+              alt="Blush Peony Hand-Tied bouquet"
+              class="w-20 h-20 rounded-DEFAULT object-cover shrink-0 border border-light-outline-variant"
+            >
+            <div class="flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Blush Peony Hand-Tied</h2>
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Standard · Linen Wrap</span>
+                </div>
+                <span class="item-line-price font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">$95</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface px-1 py-0.5 gap-gutter-xs">
+                  <button type="button" class="qty-dec w-7 h-7 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change" aria-label="Decrease quantity">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span class="qty-value font-label text-label-lg text-light-on-surface px-2 tabular-nums" data-design-text-token="label-lg">1</span>
+                  <button type="button" class="qty-inc w-7 h-7 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change" aria-label="Increase quantity">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+
+                <button type="button" class="remove-item font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface underline transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Remove</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cart Item 2 -->
+          <article class="cart-item rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex gap-gutter-md" data-unit-price="85">
+            <img
+              src="../../images/bouquet_dried_wreath.jpg"
+              alt="Everlasting Dried Bundle"
+              class="w-20 h-20 rounded-DEFAULT object-cover shrink-0 border border-light-outline-variant"
+            >
+            <div class="flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Everlasting Dried Bundle</h2>
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Dried · Linen Twine</span>
+                </div>
+                <span class="item-line-price font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">$85</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface px-1 py-0.5 gap-gutter-xs">
+                  <button type="button" class="qty-dec w-7 h-7 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change" aria-label="Decrease quantity">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span class="qty-value font-label text-label-lg text-light-on-surface px-2 tabular-nums" data-design-text-token="label-lg">1</span>
+                  <button type="button" class="qty-inc w-7 h-7 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change" aria-label="Increase quantity">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+
+                <button type="button" class="remove-item font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface underline transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Remove</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Empty State (Hidden by default) -->
+        <div id="empty-bag-state" class="px-gutter-lg py-12 flex flex-col items-center text-center gap-gutter-md" hidden>
+          <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">local_florist</span>
+          <p class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Your flower bag is empty</p>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-xs" data-design-text-token="body-md">Explore today's seasonal bouquets and dried arrangements.</p>
+          <a href="../kora-atelier-home/KoraAtelierHome.html#collection" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg">
+            <span data-design-text-token="label-lg">Browse bouquets</span>
+          </a>
+        </div>
+
+        <!-- Delivery Window Selector -->
+        <div class="px-gutter-lg pb-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Delivery window</span>
+          <div class="grid grid-cols-2 gap-gutter-sm" role="radiogroup" aria-label="Delivery window">
+            <button type="button" aria-checked="true" class="delivery-slot rounded-md border-2 border-light-primary bg-light-secondary-container px-gutter-md py-2.5 flex flex-col items-start gap-gutter-xs transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg text-light-on-secondary-container" data-design-text-token="label-lg">Today</span>
+              <span class="font-label text-label-sm text-light-on-secondary-container tabular-nums" data-design-text-token="label-sm">3:00 – 6:00 PM</span>
+            </button>
+            <button type="button" aria-checked="false" class="delivery-slot rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-2.5 flex flex-col items-start gap-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Tomorrow</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">10:00 AM – 1:00 PM</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Drawer Footer: Summary & Checkout CTA -->
+      <footer id="cart-footer" class="bg-light-surface-container border-t border-light-outline-variant px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+            <span id="cart-subtotal" class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">$180</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Local hand-delivery</span>
+            <span id="cart-shipping" class="font-label text-label-sm text-light-on-surface uppercase" data-design-text-token="label-sm">Complimentary</span>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Total</span>
+            <span id="cart-total" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">$180</span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button
+          id="checkout-btn"
+          type="button"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-4 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        >
+          <span data-design-text-token="label-lg">Proceed to checkout — <span id="checkout-total" class="tabular-nums">$180</span></span>
+        </button>
+
+        <p id="checkout-status" class="text-center font-body text-body-md text-light-on-surface-variant" hidden>
+          Preparing your courier checkout...
+        </p>
+
+        <a href="../kora-florals-product-detail/KoraFloralsProductDetail.html" class="text-center font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+          Continue shopping
+        </a>
+      </footer>
+
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      var listEl = document.getElementById('cart-items-list');
+      var emptyEl = document.getElementById('empty-bag-state');
+      var footerEl = document.getElementById('cart-footer');
+      var countBadge = document.getElementById('cart-count-badge');
+      var subtotalEl = document.getElementById('cart-subtotal');
+      var shippingEl = document.getElementById('cart-shipping');
+      var totalEl = document.getElementById('cart-total');
+      var checkoutTotalEl = document.getElementById('checkout-total');
+      var courierStatusEl = document.getElementById('courier-status');
+
+      function recalc() {
+        var items = document.querySelectorAll('.cart-item');
+        var totalQty = 0;
+        var subtotal = 0;
+
+        items.forEach(function (item) {
+          var unit = parseInt(item.getAttribute('data-unit-price'), 10);
+          var qty = parseInt(item.querySelector('.qty-value').textContent, 10);
+          var line = unit * qty;
+          item.querySelector('.item-line-price').textContent = '$' + line;
+          totalQty += qty;
+          subtotal += line;
+        });
+
+        if (countBadge) {
+          countBadge.textContent = totalQty + (totalQty === 1 ? ' item' : ' items');
+        }
+
+        if (totalQty === 0) {
+          if (listEl) listEl.setAttribute('hidden', '');
+          if (footerEl) footerEl.setAttribute('hidden', '');
+          if (emptyEl) emptyEl.removeAttribute('hidden');
+          return;
+        }
+
+        var shipping = subtotal >= 150 ? 0 : 15;
+        var total = subtotal + shipping;
+
+        if (subtotalEl) subtotalEl.textContent = '$' + subtotal;
+        if (shippingEl) shippingEl.textContent = shipping === 0 ? 'Complimentary' : '$' + shipping;
+        if (totalEl) totalEl.textContent = '$' + total;
+        if (checkoutTotalEl) checkoutTotalEl.textContent = '$' + total;
+        if (courierStatusEl) {
+          courierStatusEl.textContent = shipping === 0
+            ? 'Complimentary local courier unlocked ($150+)'
+            : 'Add $' + (150 - subtotal) + ' more for complimentary local courier';
+        }
+      }
+
+      document.querySelectorAll('.cart-item').forEach(function (item) {
+        var dec = item.querySelector('.qty-dec');
+        var inc = item.querySelector('.qty-inc');
+        var rem = item.querySelector('.remove-item');
+        var qtyEl = item.querySelector('.qty-value');
+
+        if (dec) {
+          dec.addEventListener('click', function () {
+            var q = parseInt(qtyEl.textContent, 10);
+            if (q > 1) {
+              qtyEl.textContent = q - 1;
+              recalc();
+            }
+          });
+        }
+        if (inc) {
+          inc.addEventListener('click', function () {
+            var q = parseInt(qtyEl.textContent, 10);
+            qtyEl.textContent = q + 1;
+            recalc();
+          });
+        }
+        if (rem) {
+          rem.addEventListener('click', function () {
+            item.remove();
+            recalc();
+          });
+        }
+      });
+
+      var slots = document.querySelectorAll('.delivery-slot');
+      slots.forEach(function (slot) {
+        slot.addEventListener('click', function () {
+          slots.forEach(function (s) {
+            var active = s === slot;
+            s.setAttribute('aria-checked', active ? 'true' : 'false');
+            s.classList.toggle('border-2', active);
+            s.classList.toggle('border-light-primary', active);
+            s.classList.toggle('bg-light-secondary-container', active);
+            s.classList.toggle('border', !active);
+            s.classList.toggle('border-light-outline-variant', !active);
+            s.classList.toggle('bg-light-surface-container-low', !active);
+          });
+        });
+      });
+
+      var checkoutBtn = document.getElementById('checkout-btn');
+      var checkoutStatus = document.getElementById('checkout-status');
+      if (checkoutBtn && checkoutStatus) {
+        checkoutBtn.addEventListener('click', function () {
+          checkoutStatus.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

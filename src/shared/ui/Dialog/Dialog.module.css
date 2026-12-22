@@ -3,11 +3,11 @@
   max-block-size: calc(100dvh - 2 * var(--space-4));
   margin: auto;
   padding: 0;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-dialog);
   background: var(--color-surface);
   color: var(--color-text-primary);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-overlay);
 }
 
 .dialog::backdrop {
@@ -20,6 +20,8 @@
   max-block-size: none;
   margin: 0 0 0 auto;
   border-radius: 0;
+  background: var(--color-background);
+  box-shadow: var(--shadow-none);
 }
 
 .dialog[open] {
@@ -43,11 +45,14 @@
 .footer {
   justify-content: flex-end;
   border-block-start: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
 }
 
 .title {
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-headline-md);
 }
 
 .content {

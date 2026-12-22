@@ -1,5 +1,7 @@
 [data-theme='shop'] {
-  --color-background: var(--palette-neutral-50);
-  --color-surface: var(--palette-white);
-  --font-family-display: Georgia, 'Times New Roman', serif;
+  --color-background: var(--palette-fantasy);
+  --color-surface: var(--palette-neutral-50);
+  --color-surface-muted: var(--palette-neutral-100);
+  --radius-button: var(--radius-full);
+  --radius-control: var(--radius-full);
 }

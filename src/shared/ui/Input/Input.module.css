@@ -1,0 +1,23 @@
+.wrapper {
+  position: relative;
+  min-inline-size: 0;
+}
+.icon {
+  position: absolute;
+  inset-inline-start: var(--space-4);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  inline-size: var(--layout-icon-size);
+  block-size: var(--layout-icon-size);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+.icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+.withIcon {
+  padding-inline-start: calc(var(--space-4) + var(--layout-icon-size) + var(--space-2));
+}

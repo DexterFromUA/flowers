@@ -8,6 +8,10 @@ describe('regional formatting', () => {
     expect(() => formatMoney(1.5)).toThrow(RangeError);
   });
 
+  it('uses the hryvnia symbol for Ukrainian monetary values', () => {
+    expect(formatMoney(125000, 'uk', 'UAH')).toBe('1\u00a0250,00\u00a0₴');
+  });
+
   it('uses the store time zone for instants and preserves calendar dates', () => {
     expect(
       formatDateTime('2026-01-01T00:30:00Z', 'en', {

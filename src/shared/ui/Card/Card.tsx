@@ -1,0 +1,26 @@
+import type { ComponentPropsWithRef } from 'react';
+import styles from './Card.module.css';
+
+export type CardProps = ComponentPropsWithRef<'div'> & {
+  variant?: 'surface' | 'muted' | 'highlight';
+  interactive?: boolean;
+};
+
+export function Card({
+  variant = 'surface',
+  interactive = false,
+  className,
+  children,
+  ...props
+}: CardProps) {
+  return (
+    <div
+      {...props}
+      data-variant={variant}
+      data-interactive={interactive || undefined}
+      className={[styles.card, className].filter(Boolean).join(' ')}
+    >
+      {children}
+    </div>
+  );
+}

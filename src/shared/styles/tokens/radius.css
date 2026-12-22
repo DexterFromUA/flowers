@@ -1,8 +1,13 @@
 :root {
   --radius-none: 0;
   --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
+  --radius-base: 0.5rem;
+  --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
   --radius-full: 9999px;
+  --radius-button: var(--radius-full);
+  --radius-control: var(--radius-full);
+  --radius-card: var(--radius-md);
+  --radius-dialog: var(--radius-lg);
 }
