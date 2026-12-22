@@ -15,24 +15,7 @@
     }
   },
   "crm": {
-    "title": "Flowers CRM",
-    "languages": "Language settings",
-    "languageSettings": {
-      "title": "Translations",
-      "back": "Back to CRM",
-      "locale": "Translation language",
-      "file": "Import JSON file",
-      "messages": "Translation JSON",
-      "export": "Export current dictionary",
-      "validate": "Validate",
-      "publish": "Save translations",
-      "valid": "The translation file is valid.",
-      "saved": "Translations saved.",
-      "localMode": "Local mode. Connect Supabase to publish language packs.",
-      "unauthorized": "Sign in as an owner or administrator to publish translations.",
-      "invalidFile": "Select a JSON file up to 128 KiB.",
-      "fileReadFailed": "The file could not be read."
-    }
+    "title": "Flowers CRM"
   },
   "errors": {
     "title": "Something went wrong",
@@ -48,8 +31,6 @@
     "required": "This field is required.",
     "invalidEmail": "Enter a valid email address.",
     "invalidPhone": "Enter a valid phone number.",
-    "invalidLocale": "Select a supported language.",
-    "invalidLanguagePack": "Enter valid translation JSON with supported keys.",
-    "languagePackTooLarge": "The translation file is too large."
+    "invalidLocale": "Select a supported language."
   }
 }

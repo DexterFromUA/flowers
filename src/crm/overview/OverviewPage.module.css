@@ -1,6 +1,4 @@
 .page {
-  display: grid;
-  gap: var(--space-4);
   max-inline-size: var(--layout-crm-max-width);
   margin-inline: auto;
   padding: var(--layout-gutter);

@@ -2,7 +2,7 @@ import { hasLocale } from 'next-intl';
 import { getRequestConfig } from 'next-intl/server';
 import * as rootParams from 'next/root-params';
 import { region } from '@/shared/config/region';
-import { getLocalizedMessages } from './messages.server';
+import { localMessages } from './dictionaries';
 import { routing } from './routing';
 
 export default getRequestConfig(async ({ locale }) => {
@@ -11,7 +11,7 @@ export default getRequestConfig(async ({ locale }) => {
 
   return {
     locale: validLocale,
-    messages: await getLocalizedMessages(validLocale),
+    messages: localMessages[validLocale],
     timeZone: region.timeZone,
   };
 });

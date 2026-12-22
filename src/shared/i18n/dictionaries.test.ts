@@ -1,28 +1,59 @@
 import { describe, expect, it } from 'vitest';
-import { localMessages, mergeLanguagePack, parseLanguagePack } from './dictionaries';
+import { parse, TYPE, type MessageFormatElement } from '@formatjs/icu-messageformat-parser';
+import { localMessages } from './dictionaries';
 import { routing } from './routing';
 
-describe('language packs', () => {
-  it('uses Ukrainian as the default and validates the bundled dictionaries', () => {
+type MessageTree = { [key: string]: string | MessageTree };
+
+function flattenMessages(tree: MessageTree, prefix = ''): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(tree).flatMap(([key, value]) => {
+      const path = prefix ? `${prefix}.${key}` : key;
+      return typeof value === 'string'
+        ? [[path, value]]
+        : Object.entries(flattenMessages(value, path));
+    }),
+  );
+}
+
+function messageSignature(elements: MessageFormatElement[]): string[] {
+  const argumentsFound = new Set<string>();
+
+  function visit(items: MessageFormatElement[]) {
+    for (const item of items) {
+      if (item.type === TYPE.literal || item.type === TYPE.pound) continue;
+      argumentsFound.add(`${item.type}:${item.value}`);
+      if (item.type === TYPE.plural || item.type === TYPE.select) {
+        for (const option of Object.values(item.options)) visit(option.value);
+      } else if (item.type === TYPE.tag) {
+        visit(item.children);
+      }
+    }
+  }
+
+  visit(elements);
+  return [...argumentsFound].sort();
+}
+
+describe('local dictionaries', () => {
+  it('uses Ukrainian as the default and supports English', () => {
     expect(routing.defaultLocale).toBe('uk');
-    expect(parseLanguagePack(JSON.stringify(localMessages.uk))).toEqual(localMessages.uk);
-    expect(parseLanguagePack(JSON.stringify(localMessages.en))).toEqual(localMessages.en);
+    expect(routing.locales).toEqual(['uk', 'en']);
   });
 
-  it('overlays a partial dictionary and retains missing translations', () => {
-    const messages = mergeLanguagePack('uk', { common: { close: 'Готово' } });
-    expect(messages.common.close).toBe('Готово');
-    expect(messages.common.retry).toBe(localMessages.uk.common.retry);
-  });
+  it('keeps identical translation keys and ICU parameters in both languages', () => {
+    const english = flattenMessages(localMessages.en);
+    const ukrainian = flattenMessages(localMessages.uk);
 
-  it('rejects unknown keys, broken ICU syntax and unexpected interpolation arguments', () => {
-    expect(parseLanguagePack('{"common":{"unknown":"abc"}}')).toBeNull();
-    expect(parseLanguagePack('{"common":{"close":"{broken"}}')).toBeNull();
-    expect(parseLanguagePack('{"common":{"close":"{name}"}}')).toBeNull();
-  });
+    expect(Object.keys(ukrainian).sort()).toEqual(Object.keys(english).sort());
 
-  it('falls back if a stored translation is invalid after a schema change', () => {
-    const messages = mergeLanguagePack('en', { common: { close: '{name}', unknown: 'old' } });
-    expect(messages).toEqual(localMessages.en);
+    for (const [key, message] of Object.entries(english)) {
+      const translation = ukrainian[key];
+      expect(message.trim(), key).not.toBe('');
+      expect(translation?.trim(), key).toBeTruthy();
+      expect(messageSignature(parse(translation ?? '')), key).toEqual(
+        messageSignature(parse(message)),
+      );
+    }
   });
 });
