@@ -18,6 +18,7 @@
   --layout-card-padding: clamp(var(--space-4), 3vw, var(--space-6));
   --layout-grid-gutter: var(--space-6);
   --layout-header-height: 5rem;
+  --layout-navigation-dropdown-width: 16rem;
   --layout-brand-logo-width: clamp(9rem, 14vw, 11rem);
   --layout-thumbnail-size: 5rem;
   --layout-stepper-button-size: 1.75rem;

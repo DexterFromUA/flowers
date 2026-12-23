@@ -64,7 +64,7 @@ export function LayoutShowcase() {
       </div>
       <div className={styles.layoutGroup}>
         <h3 className={styles.subheading}>{t('shopHeader')}</h3>
-        <div className={styles.layoutPreview}>
+        <div className={`${styles.layoutPreview} ${styles.headerPreview}`}>
           <ShopHeader
             sticky={false}
             cartCount={count}

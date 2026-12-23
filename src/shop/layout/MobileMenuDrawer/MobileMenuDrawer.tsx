@@ -43,7 +43,7 @@ export function MobileMenuDrawer({
         </div>
       }
     >
-      <ShopNavigation direction="vertical" onNavigate={close} />
+      <ShopNavigation key={open ? 'open' : 'closed'} direction="vertical" onNavigate={close} />
     </Drawer>
   );
 }

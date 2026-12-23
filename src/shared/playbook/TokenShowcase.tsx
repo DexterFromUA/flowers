@@ -94,6 +94,7 @@ const layoutTokens = [
   '--layout-card-padding',
   '--layout-grid-gutter',
   '--layout-header-height',
+  '--layout-navigation-dropdown-width',
   '--layout-brand-logo-width',
   '--layout-control-height-sm',
   '--layout-control-height',

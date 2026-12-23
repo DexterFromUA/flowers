@@ -625,6 +625,14 @@
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
 }
+.headerPreview {
+  position: relative;
+  z-index: var(--layer-dropdown);
+  overflow: visible;
+}
+.headerPreview > header {
+  border-radius: inherit;
+}
 .layoutColumn {
   display: grid;
   place-items: center;

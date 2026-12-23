@@ -26,7 +26,8 @@ export function ShopHeader({
   sticky = true,
 }: ShopHeaderProps) {
   const t = useTranslations('shop.layout');
-  const profileActive = usePathname() === '/profile';
+  const pathname = usePathname();
+  const profileActive = pathname === '/profile';
 
   return (
     <header className={styles.header} data-sticky={sticky || undefined}>
@@ -43,7 +44,7 @@ export function ShopHeader({
         </IconButton>
         <BrandMark />
         <div className={styles.desktopNavigation}>
-          <ShopNavigation />
+          <ShopNavigation key={pathname} />
         </div>
         <div className={styles.actions}>
           <div className={styles.desktopLanguage}>

@@ -3,7 +3,7 @@ import { Container } from '@/shared/ui/Container';
 import { Link } from '@/shared/i18n/navigation';
 import { shopBrand } from '@/shared/config/brand';
 import { BrandMark } from '../BrandMark';
-import { shopNavigation, shopServiceNavigation } from '../navigation';
+import { shopFooterNavigation, shopServiceNavigation } from '../navigation';
 import styles from './ShopFooter.module.css';
 
 export interface ShopFooterProps {
@@ -31,7 +31,7 @@ export function ShopFooter({ contact, id }: ShopFooterProps = {}) {
           )}
           <nav className={styles.linkColumn} aria-label={t('footer.shopTitle')}>
             <h2 className={styles.heading}>{t('footer.shopTitle')}</h2>
-            {shopNavigation.slice(0, 3).map(({ label, href }) => (
+            {shopFooterNavigation.map(({ label, href }) => (
               <Link key={label} href={href}>
                 {t(`navigation.${label}`)}
               </Link>
