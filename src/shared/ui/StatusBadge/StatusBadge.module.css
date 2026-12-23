@@ -1,0 +1,9 @@
+.status[data-variant] {
+  border: var(--border-width) solid var(--color-border);
+  text-transform: uppercase;
+}
+.status[data-variant][data-compact] {
+  white-space: nowrap;
+  font-family: var(--font-family-mono);
+  padding-inline: var(--space-2);
+}

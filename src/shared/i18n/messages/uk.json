@@ -536,7 +536,80 @@
     }
   },
   "crm": {
-    "title": "Flowers CRM"
+    "title": "Oasis CRM",
+    "layout": {
+      "role": "Адмін",
+      "navigation": "Навігація CRM",
+      "sections": {
+        "overview": "Огляд",
+        "orders": "Замовлення",
+        "bouquets": "Букети",
+        "stock": "Квіти та склад",
+        "deliveries": "Доставки"
+      },
+      "studio": "Студія Oasis",
+      "hours": "Відчинено · До 14:00",
+      "title": "Огляд магазину",
+      "viewShop": "До магазину",
+      "newBouquet": "Новий букет",
+      "newBouquetPreview": "Створення букетів буде доступне після реалізації каталогу CRM."
+    },
+    "overview": {
+      "metrics": {
+        "label": "Ключові показники магазину",
+        "revenue": "Виручка за сьогодні",
+        "pending": "Замовлення в роботі",
+        "sameDay": "{count} сьогодні",
+        "ready": "Готові до доставки",
+        "low": "Мало: {count}",
+        "courier": "Наступний виїзд кур’єра",
+        "stops": "{count, plural, one {# зупинка} few {# зупинки} many {# зупинок} other {# зупинки}}"
+      },
+      "orders": {
+        "title": "Замовлення сьогодні",
+        "description": "Черга підготовки та кур’єрської доставки",
+        "filterLabel": "Фільтр замовлень за статусом",
+        "filters": {
+          "all": "Усі",
+          "preparing": "Готується",
+          "courier": "У дорозі"
+        },
+        "columns": {
+          "order": "Замовлення",
+          "recipient": "Отримувач",
+          "bouquet": "Букет",
+          "window": "Час",
+          "status": "Статус",
+          "total": "Сума"
+        },
+        "statuses": {
+          "preparing": "Готується",
+          "courier": "У дорозі",
+          "delivered": "Доставлено"
+        },
+        "recipients": {
+          "olena": "Олена Коваленко",
+          "oleh": "Олег Коваленко",
+          "marta": "Марта Савченко",
+          "danylo": "Данило Мельник",
+          "iryna": "Ірина Бондар"
+        },
+        "customBouquet": "Авторський букет · пудровий"
+      },
+      "stock": {
+        "title": "Готові до доставки",
+        "total": "{count} загалом",
+        "remaining": "Залишилось {count}"
+      },
+      "alerts": {
+        "title": "Мало квітів на складі",
+        "flowers": {
+          "dahlia": "Жоржина Café au Lait",
+          "peony": "Півонія Coral Charm"
+        },
+        "stems": "{count, plural, one {# стебло} few {# стебла} many {# стебел} other {# стебла}}"
+      }
+    }
   },
   "playbook": {
     "title": "Дизайн-система",
@@ -552,7 +625,12 @@
       "typography": "Типографіка",
       "measurements": "Розміри та сітка",
       "components": "Компоненти",
-      "layout": "Лейаут"
+      "layout": "Лейаут",
+      "reusable": "Спільні"
+    },
+    "reusable": {
+      "title": "Перевикористовувані компоненти",
+      "description": "Інтерактивні приклади спільних компонентів вітрини та CRM."
     },
     "palette": {
       "description": "П’ять кольорів бренду та семантичні ролі, що поєднують їх з інтерфейсом.",

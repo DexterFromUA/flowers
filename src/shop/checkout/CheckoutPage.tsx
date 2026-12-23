@@ -8,7 +8,9 @@ import { z } from 'zod';
 import { Badge } from '@/shared/ui/Badge';
 import { Card } from '@/shared/ui/Card';
 import { Input } from '@/shared/ui/Input';
-import { OptionCard } from '@/shared/ui/OptionCard';
+import { PhoneInput } from '@/shared/ui/PhoneInput';
+import { DeliveryDatePicker } from '@/shared/ui/DeliveryDatePicker';
+import { DeliveryTimePicker } from '@/shared/ui/DeliveryTimePicker';
 import { Section } from '@/shared/ui/Section';
 import { SplitLayout } from '@/shared/ui/SplitLayout';
 import { Textarea } from '@/shared/ui/Textarea';
@@ -79,10 +81,8 @@ export function CheckoutPage({ dates }: { dates: PreviewDeliveryDate[] }) {
                       placeholder={t('recipient.namePlaceholder')}
                       className={styles.control}
                     />
-                    <Input
+                    <PhoneInput
                       {...register('phone')}
-                      type="tel"
-                      inputMode="tel"
                       label={t('recipient.phone')}
                       placeholder={t('recipient.phonePlaceholder')}
                       className={styles.control}
@@ -115,38 +115,20 @@ export function CheckoutPage({ dates }: { dates: PreviewDeliveryDate[] }) {
                     <h2 className={styles.panelTitle}>{t('schedule.title')}</h2>
                     <Badge variant="botanical">{t('schedule.badge')}</Badge>
                   </div>
-                  <fieldset className={styles.fieldset}>
-                    <legend>{t('schedule.date')}</legend>
-                    <div className={styles.dateGrid}>
-                      {dates.map(({ id, label, description }) => (
-                        <OptionCard
-                          key={id}
-                          {...register('date')}
-                          value={id}
-                          label={label}
-                          description={description}
-                          compact
-                          className={styles.scheduleChoice}
-                        />
-                      ))}
-                    </div>
-                  </fieldset>
-                  <fieldset className={styles.fieldset}>
-                    <legend>{t('schedule.window')}</legend>
-                    <div className={styles.windowGrid}>
-                      {previewDeliveryWindows.map(({ id, time }) => (
-                        <OptionCard
-                          key={id}
-                          {...register('window')}
-                          value={id}
-                          label={t(`schedule.windows.${id}`)}
-                          description={time}
-                          compact
-                          className={styles.scheduleChoice}
-                        />
-                      ))}
-                    </div>
-                  </fieldset>
+                  <DeliveryDatePicker
+                    label={t('schedule.date')}
+                    options={dates}
+                    inputProps={register('date')}
+                  />
+                  <DeliveryTimePicker
+                    label={t('schedule.window')}
+                    options={previewDeliveryWindows.map(({ id, time }) => ({
+                      id,
+                      label: t(`schedule.windows.${id}`),
+                      description: time,
+                    }))}
+                    inputProps={register('window')}
+                  />
                 </Card>
 
                 <Card className={styles.panel}>

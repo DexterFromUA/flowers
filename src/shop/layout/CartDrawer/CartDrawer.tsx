@@ -1,6 +1,9 @@
 'use client';
 
-import Image, { type StaticImageData } from 'next/image';
+import type { StaticImageData } from 'next/image';
+import { ProductRow } from '@/shared/ui/ProductRow';
+import { OrderSummary } from '@/shared/ui/OrderSummary';
+import { EmptyState } from '@/shared/ui/EmptyState';
 import { Flower2, Truck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Drawer } from '@/shared/ui/Drawer';
@@ -58,20 +61,12 @@ export function CartDrawer({
       footer={
         items.length > 0 && summary ? (
           <div className={styles.summary}>
-            <dl>
-              <div>
-                <dt>{t('subtotal')}</dt>
-                <dd>{summary.subtotal}</dd>
-              </div>
-              <div>
-                <dt>{t('delivery')}</dt>
-                <dd>{summary.delivery}</dd>
-              </div>
-              <div className={styles.total}>
-                <dt>{t('total')}</dt>
-                <dd>{summary.total}</dd>
-              </div>
-            </dl>
+            <OrderSummary
+              variant="cart"
+              subtotal={{ label: t('subtotal'), value: summary.subtotal }}
+              delivery={{ label: t('delivery'), value: summary.delivery }}
+              total={{ label: t('total'), value: summary.total }}
+            />
             <Button size="lg" onClick={onCheckout} disabled={!onCheckout}>
               {t('proceed')} · {summary.total}
             </Button>
@@ -90,16 +85,16 @@ export function CartDrawer({
       }
     >
       {items.length === 0 ? (
-        <div className={styles.empty}>
-          <div className={styles.emptyIcon}>
-            <Flower2 aria-hidden="true" />
-          </div>
-          <h3>{t('emptyTitle')}</h3>
-          <p>{t('emptyDescription')}</p>
-          <ButtonLink href="/bouquets" onClick={close}>
-            {t('continueShopping')}
-          </ButtonLink>
-        </div>
+        <EmptyState
+          title={t('emptyTitle')}
+          description={t('emptyDescription')}
+          icon={<Flower2 aria-hidden="true" />}
+          action={
+            <ButtonLink href="/bouquets" onClick={close}>
+              {t('continueShopping')}
+            </ButtonLink>
+          }
+        />
       ) : (
         <div className={styles.content}>
           {notice && (
@@ -110,15 +105,15 @@ export function CartDrawer({
           )}
           <ul className={styles.items}>
             {items.map((item) => (
-              <li key={item.id} className={styles.item}>
-                <Image src={item.image} alt="" width={80} height={80} className={styles.image} />
-                <div className={styles.details}>
-                  <div className={styles.itemHeading}>
-                    <h3>{item.title}</h3>
-                    <span>{item.priceLabel}</span>
-                  </div>
-                  <p className={styles.variant}>{item.variant}</p>
-                  <div className={styles.itemActions}>
+              <ProductRow
+                key={item.id}
+                variant="cart"
+                image={item.image}
+                title={item.title}
+                description={item.variant}
+                price={item.priceLabel}
+                actions={
+                  <>
                     {onQuantityChange ? (
                       <QuantityStepper
                         value={item.quantity}
@@ -137,9 +132,9 @@ export function CartDrawer({
                         {t('remove')}
                       </button>
                     )}
-                  </div>
-                </div>
-              </li>
+                  </>
+                }
+              />
             ))}
           </ul>
           {delivery}

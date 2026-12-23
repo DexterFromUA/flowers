@@ -175,72 +175,11 @@
   padding: 0;
   list-style: none;
 }
-.orderRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  min-inline-size: 0;
-  padding: var(--layout-card-padding);
-}
-.orderRow + .orderRow {
-  border-block-start: var(--border-width) solid var(--color-border);
-}
-.orderProduct {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  gap: var(--space-3);
-  min-inline-size: 0;
-}
-.orderImage {
-  flex: none;
-  inline-size: calc(var(--space-12) + var(--space-2));
-  block-size: calc(var(--space-12) + var(--space-2));
-  border-radius: var(--radius-base);
-  object-fit: cover;
-}
-.orderCopy {
-  display: grid;
-  gap: var(--space-1);
-  min-inline-size: 0;
-}
-.orderTitle {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-2);
-}
-.orderTitle h3,
 .addressHeading h3 {
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
   overflow-wrap: anywhere;
-}
-.orderTitle > span {
-  flex: none;
-  border: var(--border-width) solid var(--color-border);
-  text-transform: uppercase;
-}
-.orderMeta {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-.orderActions {
-  display: flex;
-  align-items: center;
-  justify-content: end;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  flex: none;
-}
-.orderPrice {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 .settingsCard[data-variant] {
   gap: var(--space-4);
@@ -323,14 +262,6 @@
   .subscriptionAction[data-variant] {
     justify-self: start;
   }
-  .orderRow {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-3);
-  }
-  .orderActions {
-    justify-content: space-between;
-  }
 }
 @media (max-width: 36rem) {
   .identityHeader {
@@ -364,11 +295,5 @@
   .panelTitle {
     font-size: var(--font-size-xl);
     line-height: var(--line-height-title);
-  }
-  .orderTitle h3 {
-    font-size: var(--font-size-md);
-  }
-  .orderPrice {
-    font-size: var(--font-size-md);
   }
 }

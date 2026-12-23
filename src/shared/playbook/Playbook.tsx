@@ -11,9 +11,17 @@ import { ToastProvider } from '@/shared/ui/Toast';
 import { TokenShowcase } from './TokenShowcase';
 import { LayoutShowcase } from './LayoutShowcase';
 import { ComponentShowcase } from './ComponentShowcase';
+import { ReusableComponents } from './ReusableComponents';
 import styles from './Playbook.module.css';
 
-const sections = ['palette', 'typography', 'measurements', 'layout', 'components'] as const;
+const sections = [
+  'palette',
+  'typography',
+  'measurements',
+  'layout',
+  'components',
+  'reusable',
+] as const;
 
 export type PlaybookTheme = 'shop' | 'crm';
 
@@ -78,6 +86,7 @@ export function Playbook() {
           <TokenShowcase theme={theme} />
           <LayoutShowcase />
           <ComponentShowcase />
+          <ReusableComponents />
         </main>
       </ToastProvider>
     </div>

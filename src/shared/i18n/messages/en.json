@@ -536,7 +536,80 @@
     }
   },
   "crm": {
-    "title": "Flowers CRM"
+    "title": "Oasis CRM",
+    "layout": {
+      "role": "Admin",
+      "navigation": "Admin navigation",
+      "sections": {
+        "overview": "Overview",
+        "orders": "Orders",
+        "bouquets": "Bouquets",
+        "stock": "Stems & stock",
+        "deliveries": "Deliveries"
+      },
+      "studio": "Oasis studio",
+      "hours": "Open · Cutoff 14:00",
+      "title": "Shop overview",
+      "viewShop": "View shop",
+      "newBouquet": "New bouquet",
+      "newBouquetPreview": "Creating bouquets will be available when the CRM catalog is implemented."
+    },
+    "overview": {
+      "metrics": {
+        "label": "Key shop metrics",
+        "revenue": "Today's revenue",
+        "pending": "Pending orders",
+        "sameDay": "{count} same-day",
+        "ready": "Ready-to-deliver",
+        "low": "{count} low",
+        "courier": "Next courier run",
+        "stops": "{count, plural, one {# stop} other {# stops}}"
+      },
+      "orders": {
+        "title": "Today's orders",
+        "description": "Florist preparation and courier dispatch queue",
+        "filterLabel": "Filter orders by status",
+        "filters": {
+          "all": "All",
+          "preparing": "Preparing",
+          "courier": "In transit"
+        },
+        "columns": {
+          "order": "Order",
+          "recipient": "Recipient",
+          "bouquet": "Bouquet",
+          "window": "Window",
+          "status": "Status",
+          "total": "Total"
+        },
+        "statuses": {
+          "preparing": "Preparing",
+          "courier": "In transit",
+          "delivered": "Delivered"
+        },
+        "recipients": {
+          "olena": "Olena Kovalenko",
+          "oleh": "Oleh Kovalenko",
+          "marta": "Marta Savchenko",
+          "danylo": "Danylo Melnyk",
+          "iryna": "Iryna Bondar"
+        },
+        "customBouquet": "Custom bouquet · Blush"
+      },
+      "stock": {
+        "title": "Ready-to-deliver",
+        "total": "{count} total",
+        "remaining": "{count} left"
+      },
+      "alerts": {
+        "title": "Cooler stem alerts",
+        "flowers": {
+          "dahlia": "Café au Lait Dahlia",
+          "peony": "Coral Charm Peony"
+        },
+        "stems": "{count, plural, one {# stem} other {# stems}}"
+      }
+    }
   },
   "playbook": {
     "title": "Design playbook",
@@ -552,7 +625,12 @@
       "typography": "Typography",
       "measurements": "Scales & layout",
       "components": "Components",
-      "layout": "Layout"
+      "layout": "Layout",
+      "reusable": "Reusable"
+    },
+    "reusable": {
+      "title": "Reusable components",
+      "description": "Interactive examples of shared components used in the storefront and CRM."
     },
     "palette": {
       "description": "Five brand colors and the semantic roles that connect them to the interface.",

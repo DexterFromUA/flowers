@@ -1,11 +1,170 @@
 .page {
-  max-inline-size: var(--layout-crm-max-width);
-  margin-inline: auto;
-  padding: var(--layout-gutter);
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--layout-crm-gutter);
 }
-
-.title {
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.metadata {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-metadata);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+.workspaceGrid[data-ratio] {
+  align-items: start;
+}
+.anchorSection {
+  min-inline-size: 0;
+  scroll-margin-block-start: calc(var(--layout-header-height) + var(--space-4));
+}
+.panelTitle {
+  font-family: var(--font-family-brand);
   font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-headline-md);
+  letter-spacing: var(--letter-spacing-tight);
+}
+.panelCopy {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+.ordersCard[data-variant] {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.ordersHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+.orderId {
+  white-space: nowrap;
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.recipient {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+.phone {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.deliveryWindow {
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.orderTotal {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stockColumn {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+}
+.stockCard[data-variant],
+.alertCard[data-variant] {
+  padding: var(--space-5);
+  gap: var(--space-4);
+}
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.panelHeader > span {
+  flex: none;
+}
+.stockList,
+.alertList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.alertTitle {
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
+}
+.icon {
+  inline-size: var(--layout-icon-size);
+  block-size: var(--layout-icon-size);
+  flex: none;
+}
+.alertList {
+  gap: var(--space-2);
+}
+.alertRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-base);
+  background: var(--color-surface);
+  font-size: var(--font-size-sm);
+}
+@media (max-width: 87rem) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workspaceGrid[data-ratio] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 36rem) {
+  .page {
+    gap: var(--space-5);
+  }
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .ordersHeader,
+  .stockCard[data-variant],
+  .alertCard[data-variant] {
+    padding: var(--space-4);
+  }
+  .anchorSection {
+    scroll-margin-block-start: calc(var(--layout-header-height) + var(--space-8));
+  }
+  .stockColumn {
+    gap: var(--space-4);
+  }
+  .panelTitle {
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-title);
+  }
 }

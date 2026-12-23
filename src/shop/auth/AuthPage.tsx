@@ -17,7 +17,8 @@ import {
   verificationCodeLength,
 } from '@/shared/ui/VerificationCodeInput';
 import { useToast } from '@/shared/ui/Toast';
-import { PhoneInput } from './PhoneInput';
+import { PhoneInput } from '@/shared/ui/PhoneInput';
+import { FilterGroup } from '@/shared/ui/FilterGroup';
 import styles from './AuthPage.module.css';
 
 const previewSchema = z.object({
@@ -73,19 +74,16 @@ export function AuthPage() {
     <main className={styles.main}>
       <div className={styles.content}>
         <Card className={styles.authCard}>
-          <div className={styles.modeSwitcher} role="group" aria-label={t('modeLabel')}>
-            {(['signin', 'register'] as const).map((option) => (
-              <Button
-                key={option}
-                size="sm"
-                variant={mode === option ? 'primary' : 'ghost'}
-                aria-pressed={mode === option}
-                onClick={() => changeMode(option)}
-              >
-                {t(`modes.${option}.label`)}
-              </Button>
-            ))}
-          </div>
+          <FilterGroup
+            variant="segmented"
+            label={t('modeLabel')}
+            options={(['signin', 'register'] as const).map((value) => ({
+              value,
+              label: t(`modes.${value}.label`),
+            }))}
+            value={mode}
+            onChange={changeMode}
+          />
 
           {step === 'complete' ? (
             <div className={styles.verified}>
@@ -118,7 +116,13 @@ export function AuthPage() {
                       className={styles.control}
                     />
                   )}
-                  <PhoneInput {...register('phone')} />
+                  <PhoneInput
+                    {...register('phone')}
+                    callingCode={region.callingCode}
+                    label={t('phone.label')}
+                    description={t('phone.description')}
+                    placeholder={t('phone.placeholder')}
+                  />
                   <Button size="lg" type="submit">
                     {t('phone.send')}
                   </Button>

@@ -1,6 +1,7 @@
 'use client';
 
-import Image from 'next/image';
+import { ProductRow } from '@/shared/ui/ProductRow';
+import { OrderSummary } from '@/shared/ui/OrderSummary';
 import type { UseFormRegisterReturn } from 'react-hook-form';
 import { ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -30,21 +31,14 @@ export function CheckoutSummary({ promoField }: { promoField: UseFormRegisterRet
 
         <ul className={styles.orderItems}>
           {items.map(({ id, image, title, variant, quantity, priceLabel }) => (
-            <li key={id} className={styles.orderItem}>
-              <Image
-                src={image}
-                alt=""
-                width={64}
-                height={64}
-                className={styles.itemImage}
-                unoptimized
-              />
-              <div className={styles.itemDetails}>
-                <h3>{title}</h3>
-                <p className={styles.metadata}>{t('itemMeta', { variant, quantity })}</p>
-              </div>
-              <span className={styles.itemPrice}>{priceLabel}</span>
-            </li>
+            <ProductRow
+              key={id}
+              variant="summary"
+              image={image}
+              title={title}
+              description={t('itemMeta', { variant, quantity })}
+              price={priceLabel}
+            />
           ))}
         </ul>
 
@@ -64,20 +58,11 @@ export function CheckoutSummary({ promoField }: { promoField: UseFormRegisterRet
           </Button>
         </div>
 
-        <dl className={styles.totals}>
-          <div>
-            <dt>{cart('subtotal')}</dt>
-            <dd>{summary.subtotal}</dd>
-          </div>
-          <div>
-            <dt>{t('delivery')}</dt>
-            <dd className={styles.metadata}>{summary.delivery}</dd>
-          </div>
-          <div className={styles.total}>
-            <dt>{cart('total')}</dt>
-            <dd>{summary.total}</dd>
-          </div>
-        </dl>
+        <OrderSummary
+          subtotal={{ label: cart('subtotal'), value: summary.subtotal }}
+          delivery={{ label: t('delivery'), value: summary.delivery, metadata: true }}
+          total={{ label: cart('total'), value: summary.total }}
+        />
 
         <Button type="submit" size="lg" className={styles.payButton}>
           {t('pay', { price: summary.total })}

@@ -86,6 +86,9 @@ const layerTokens = [
 const layoutTokens = [
   '--layout-shop-max-width',
   '--layout-crm-max-width',
+  '--layout-crm-sidebar-width',
+  '--layout-crm-logo-width',
+  '--layout-crm-gutter',
   '--layout-gutter',
   '--layout-section-gap',
   '--layout-card-padding',

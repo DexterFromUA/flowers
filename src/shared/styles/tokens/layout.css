@@ -1,6 +1,9 @@
 :root {
   --layout-shop-max-width: 75rem;
   --layout-crm-max-width: 100rem;
+  --layout-crm-sidebar-width: 16rem;
+  --layout-crm-logo-width: 8rem;
+  --layout-crm-gutter: clamp(var(--space-5), 2.5vw, var(--space-8));
   --layout-gutter: clamp(var(--space-5), 4vw, var(--space-12));
   --layout-control-height: 3rem;
   --layout-control-height-sm: 2.5rem;

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kōra Florals Admin — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Admin Sidebar -->
+    <aside aria-label="Admin navigation" class="w-full lg:w-64 lg:min-h-screen bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between shrink-0">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="#top" class="flex items-center gap-gutter-sm">
+            <span class="w-3 h-3 rounded-full bg-light-secondary border border-light-primary inline-block" aria-hidden="true"></span>
+            <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">Kōra Florals</span>
+          </a>
+          <span class="rounded-full bg-light-secondary-container border border-light-outline-variant px-2.5 py-0.5 font-label text-label-sm text-light-on-secondary-container uppercase" data-design-text-token="label-sm">
+            Admin
+          </span>
+        </div>
+
+        <nav aria-label="Admin sections" class="flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a
+            href="#top"
+            aria-current="page"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-2.5 font-label text-label-lg shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Overview</span>
+            </span>
+          </a>
+
+          <a
+            href="#orders-queue"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg">Orders</span>
+            </span>
+            <span class="rounded-full bg-light-primary text-light-on-primary px-2 py-0.5 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14</span>
+          </a>
+
+          <a
+            href="#ready-stock"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_florist</span>
+              <span data-design-text-token="label-lg">Bouquets</span>
+            </span>
+          </a>
+
+          <a
+            href="#stem-alerts"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+              <span data-design-text-token="label-lg">Stems &amp; Stock</span>
+            </span>
+          </a>
+
+          <a
+            href="#orders-queue"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+              <span data-design-text-token="label-lg">Deliveries</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-xs p-gutter-lg border-t border-light-outline-variant">
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">412 Mercer St</span>
+        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Open · Cutoff 14:00</span>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <div id="top" class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Admin Header -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant h-20 px-5 md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Shop overview</h1>
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Tuesday · Dec 22, 2026</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a
+            href="#top"
+            class="hidden sm:inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-lg">View shop</span>
+          </a>
+
+          <button
+            type="button"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md md:px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">New bouquet</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-5 md:p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Top KPI Metric Strip -->
+        <section aria-label="Key shop metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Today’s revenue</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">$2,480</span>
+              <span class="rounded-full bg-light-tertiary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-tertiary-container tabular-nums" data-design-text-token="label-sm">+18%</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Pending orders</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">14</span>
+              <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">6 same-day</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Ready-to-deliver</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">22</span>
+              <span class="rounded-full bg-light-secondary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-secondary-container tabular-nums" data-design-text-token="label-sm">1 low</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Next courier run</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">13:00</span>
+              <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">5 stops</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Main Workspace Grid: Orders Queue + Stock & Stem Alerts -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left 8 Cols: Active Orders Queue -->
+          <section id="orders-queue" class="xl:col-span-8 rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+            <div class="p-gutter-lg border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Today’s orders</h2>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Live florist prep and courier dispatch queue</span>
+              </div>
+
+              <div role="tablist" aria-label="Filter orders by status" class="flex flex-wrap items-center gap-gutter-xs">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-status="all"
+                  class="order-filter-tab rounded-full bg-light-primary text-light-on-primary px-gutter-md py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+                >
+                  <span data-design-text-token="label-lg">All</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-status="preparing"
+                  class="order-filter-tab rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+                >
+                  <span data-design-text-token="label-lg">Preparing</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-status="courier"
+                  class="order-filter-tab rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+                >
+                  <span data-design-text-token="label-lg">In transit</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant bg-light-surface-container">
+                    <th scope="col" class="py-3 px-gutter-lg font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Order</th>
+                    <th scope="col" class="py-3 px-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Recipient</th>
+                    <th scope="col" class="py-3 px-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Bouquet</th>
+                    <th scope="col" class="py-3 px-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Window</th>
+                    <th scope="col" class="py-3 px-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Status</th>
+                    <th scope="col" class="py-3 px-gutter-lg text-right font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Total</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="order-row" data-status="preparing">
+                    <td class="py-4 px-gutter-lg font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">#KF-1048</td>
+                    <td class="py-4 px-gutter-md">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Hana Takahashi</span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">+380 67 555 01 94</span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Blush Peony Hand-Tied</td>
+                    <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">13:00 – 16:00</td>
+                    <td class="py-4 px-gutter-md">
+                      <span class="inline-flex rounded-full bg-light-secondary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-secondary-container uppercase" data-design-text-token="label-sm">Preparing</span>
+                    </td>
+                    <td class="py-4 px-gutter-lg text-right font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$95</td>
+                  </tr>
+
+                  <tr class="order-row" data-status="courier">
+                    <td class="py-4 px-gutter-lg font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">#KF-1047</td>
+                    <td class="py-4 px-gutter-md">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Oleh Kovalenko</span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">+380 50 412 88 10</span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Rosewood &amp; Clay Vessel</td>
+                    <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">13:00 – 16:00</td>
+                    <td class="py-4 px-gutter-md">
+                      <span class="inline-flex rounded-full bg-light-tertiary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-tertiary-container uppercase" data-design-text-token="label-sm">In transit</span>
+                    </td>
+                    <td class="py-4 px-gutter-lg text-right font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$135</td>
+                  </tr>
+
+                  <tr class="order-row" data-status="preparing">
+                    <td class="py-4 px-gutter-lg font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">#KF-1046</td>
+                    <td class="py-4 px-gutter-md">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Marta Savchenko</span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">+380 93 204 19 32</span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Custom Bouquet (Blush)</td>
+                    <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">16:00 – 19:00</td>
+                    <td class="py-4 px-gutter-md">
+                      <span class="inline-flex rounded-full bg-light-secondary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-secondary-container uppercase" data-design-text-token="label-sm">Preparing</span>
+                    </td>
+                    <td class="py-4 px-gutter-lg text-right font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$112</td>
+                  </tr>
+
+                  <tr class="order-row" data-status="delivered">
+                    <td class="py-4 px-gutter-lg font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">#KF-1045</td>
+                    <td class="py-4 px-gutter-md">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Danylo Melnyk</span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">+380 68 771 45 09</span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Terracotta Dahlia Vessel</td>
+                    <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">09:00 – 12:00</td>
+                    <td class="py-4 px-gutter-md">
+                      <span class="inline-flex rounded-full bg-light-surface border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Delivered</span>
+                    </td>
+                    <td class="py-4 px-gutter-lg text-right font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$145</td>
+                  </tr>
+
+                  <tr class="order-row" data-status="delivered">
+                    <td class="py-4 px-gutter-lg font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">#KF-1044</td>
+                    <td class="py-4 px-gutter-md">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Iryna Bondar</span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">+380 97 330 61 28</span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Ivory Ranunculus &amp; Olive</td>
+                    <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">09:00 – 12:00</td>
+                    <td class="py-4 px-gutter-md">
+                      <span class="inline-flex rounded-full bg-light-surface border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Delivered</span>
+                    </td>
+                    <td class="py-4 px-gutter-lg text-right font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$92</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Right 4 Cols: Ready-for-Delivery Stock & Low Stem Alerts -->
+          <div class="xl:col-span-4 flex flex-col gap-gutter-lg">
+
+            <!-- Ready-for-Delivery Bouquet Stock -->
+            <section id="ready-stock" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ready-to-deliver</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">22 total</span>
+              </div>
+
+              <div class="flex flex-col divide-y divide-light-outline-variant">
+                <div class="py-3 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="../../images/bouquet_blush_peony.jpg" alt="Blush Peony Hand-Tied" class="w-10 h-10 rounded-sm object-cover shrink-0">
+                    <span class="font-body text-body-md text-light-on-surface truncate" data-design-text-token="body-md">Blush Peony Hand-Tied</span>
+                  </div>
+                  <span class="font-label text-label-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="label-lg">6</span>
+                </div>
+
+                <div class="py-3 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="../../images/bouquet_terracotta_dahlia.jpg" alt="Terracotta Dahlia Vessel" class="w-10 h-10 rounded-sm object-cover shrink-0">
+                    <span class="font-body text-body-md text-light-on-surface truncate" data-design-text-token="body-md">Terracotta Dahlia Vessel</span>
+                  </div>
+                  <span class="rounded-full bg-light-secondary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-secondary-container tabular-nums shrink-0" data-design-text-token="label-sm">2 left</span>
+                </div>
+
+                <div class="py-3 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="../../images/hero_floral_bouquet.jpg" alt="Rosewood &amp; Clay Vessel" class="w-10 h-10 rounded-sm object-cover shrink-0">
+                    <span class="font-body text-body-md text-light-on-surface truncate" data-design-text-token="body-md">Rosewood &amp; Clay Vessel</span>
+                  </div>
+                  <span class="font-label text-label-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="label-lg">5</span>
+                </div>
+
+                <div class="py-3 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="../../images/bouquet_sage_meadow.jpg" alt="Sage &amp; Meadow" class="w-10 h-10 rounded-sm object-cover shrink-0">
+                    <span class="font-body text-body-md text-light-on-surface truncate" data-design-text-token="body-md">Sage &amp; Meadow</span>
+                  </div>
+                  <span class="font-label text-label-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="label-lg">4</span>
+                </div>
+
+                <div class="pt-3 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="../../images/bouquet_ivory_ranunculus.jpg" alt="Ivory Ranunculus &amp; Olive" class="w-10 h-10 rounded-sm object-cover shrink-0">
+                    <span class="font-body text-body-md text-light-on-surface truncate" data-design-text-token="body-md">Ivory Ranunculus &amp; Olive</span>
+                  </div>
+                  <span class="font-label text-label-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="label-lg">5</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Stem Cooler Alerts -->
+            <section id="stem-alerts" class="rounded-md bg-light-secondary-container border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-title text-title-lg text-light-on-secondary-container" data-design-text-token="title-lg">Cooler stem alerts</h2>
+                <span class="material-symbols-outlined text-title-lg text-light-on-secondary-container" aria-hidden="true">inventory_2</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="rounded-DEFAULT bg-light-surface border border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Café au Lait Dahlia</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">9 stems</span>
+                </div>
+                <div class="rounded-DEFAULT bg-light-surface border border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Coral Charm Peony</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">18 stems</span>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.order-filter-tab');
+      var rows = document.querySelectorAll('.order-row');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var status = tab.getAttribute('data-status');
+
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('bg-light-surface', !active);
+            t.classList.toggle('border', !active);
+            t.classList.toggle('border-light-outline-variant', !active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+
+          rows.forEach(function (row) {
+            var rowStatus = row.getAttribute('data-status');
+            if (status === 'all' || rowStatus === status) {
+              row.removeAttribute('hidden');
+            } else {
+              row.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

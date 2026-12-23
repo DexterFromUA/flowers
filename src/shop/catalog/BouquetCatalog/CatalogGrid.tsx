@@ -1,5 +1,6 @@
 'use client';
 
+import { FilterGroup } from '@/shared/ui/FilterGroup';
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/shared/ui/Button';
@@ -38,20 +39,13 @@ export function CatalogGrid() {
   return (
     <Section id="catalog" className={styles.catalogSection} aria-label={t('filterLabel')}>
       <div className={styles.toolbar}>
-        <div className={styles.filters} role="group" aria-label={t('filterLabel')}>
-          {filters.map((option) => (
-            <Button
-              key={option}
-              size="sm"
-              variant={filter === option ? 'primary' : 'outline'}
-              aria-pressed={filter === option}
-              className={styles.filter}
-              onClick={() => setFilter(option)}
-            >
-              {t(`filters.${option}`)}
-            </Button>
-          ))}
-        </div>
+        <FilterGroup
+          variant="catalog"
+          label={t('filterLabel')}
+          options={filters.map((value) => ({ value, label: t(`filters.${value}`) }))}
+          value={filter}
+          onChange={setFilter}
+        />
         <p className={styles.metadata} aria-live="polite">
           {t('count', { count: visible.length })}
         </p>

@@ -63,20 +63,6 @@
   gap: var(--space-3) var(--space-6);
   margin-block-end: var(--space-6);
 }
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-.filter[data-variant='outline'] {
-  color: var(--color-text-secondary);
-  background: var(--color-surface);
-  border-color: var(--color-border);
-}
-.filter[data-variant='outline']:hover {
-  color: var(--color-text-primary);
-  background: var(--color-highlight-soft);
-}
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -154,9 +140,6 @@
   }
   .toolbar {
     margin-block-end: var(--space-4);
-  }
-  .filter[data-size] {
-    padding-inline: var(--space-3);
   }
   .customBanner[data-variant] > a {
     inline-size: 100%;
