@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kōra Florals — Ready-for-Delivery Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Site Navigation (Verbatim Shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-5 md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-sm">
+          <span class="w-3 h-3 rounded-full bg-light-secondary border border-light-primary inline-block" aria-hidden="true"></span>
+          <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">Kōra Florals</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#catalog" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Bouquets</a>
+          <a href="#catalog" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Our Stems</a>
+          <a href="#custom-banner" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Subscriptions</a>
+          <a href="#top" aria-current="page" class="font-label text-label-lg text-light-on-surface underline underline-offset-8 decoration-light-secondary decoration-2" data-design-text-token="label-lg">Shop</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <a
+            href="#catalog"
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline bg-light-surface text-light-on-surface px-gutter-md md:px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_florist</span>
+            <span data-design-text-token="label-lg">Order same-day</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Shop Header & Delivery Availability -->
+      <section class="max-w-7xl mx-auto px-5 md:px-page-margin pt-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md max-w-2xl">
+            <div class="inline-flex items-center gap-gutter-sm self-start rounded-full bg-light-tertiary-container px-gutter-md py-1.5 border border-light-outline-variant">
+              <span class="w-2 h-2 rounded-full bg-light-secondary inline-block" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-light-on-tertiary-container uppercase" data-design-text-token="label-sm">Same-Day Courier · Order by 2:00 PM</span>
+            </div>
+
+            <h1
+              data-component-id="typography-display"
+              data-component-type="typography"
+              data-component-variant="display"
+              data-design-text-token="display-lg"
+              class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance"
+            >Ready-for-delivery bouquets</h1>
+
+            <p
+              data-component-id="typography-body"
+              data-component-type="typography"
+              data-component-variant="body"
+              data-design-text-token="body-lg"
+              class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+            >Cut fresh this morning and conditioned for 7-day vase life. Wrapped in unbleached linen or set in stoneware vessels for immediate local hand-delivery.</p>
+          </div>
+
+          <div class="flex items-center gap-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-lg py-gutter-md self-start lg:self-auto">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">local_shipping</span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">Free local delivery</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Within 12 miles · Foam-free</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Bar & Bouquet Catalog Grid -->
+      <section id="catalog" class="max-w-7xl mx-auto px-5 md:px-page-margin py-gutter-xl md:py-section">
+
+        <!-- Category Filters & Count -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md mb-gutter-xl">
+          <div role="tablist" aria-label="Filter bouquets by style" class="flex flex-wrap items-center gap-gutter-sm">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-filter="all"
+              class="shop-filter-tab rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+            >
+              <span data-design-text-token="label-lg">All Bouquets</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="hand-tied"
+              class="shop-filter-tab rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+            >
+              <span data-design-text-token="label-lg">Fresh Hand-Tied</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="vase"
+              class="shop-filter-tab rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+            >
+              <span data-design-text-token="label-lg">Vase Arrangements</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="dried"
+              class="shop-filter-tab rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+            >
+              <span data-design-text-token="label-lg">Everlasting Dried</span>
+            </button>
+          </div>
+
+          <span id="catalog-count" class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">
+            Showing 6 bouquets
+          </span>
+        </div>
+
+        <!-- 3-Column Ready-for-Delivery Bouquet Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Bouquet 1: Blush Peony Hand-Tied -->
+          <article
+            data-category="hand-tied"
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="shop-card rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md h-full"
+          >
+            <div class="flex flex-col gap-gutter-md">
+              <div class="relative overflow-hidden rounded-DEFAULT bg-light-secondary-container">
+                <img
+                  src="../../images/bouquet_blush_peony.jpg"
+                  alt="Blush Peony Hand-Tied bouquet wrapped in cream paper with silk ribbon"
+                  class="w-full aspect-[3/4] object-cover"
+                >
+                <span class="absolute top-3 left-3 rounded-full bg-light-tertiary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-tertiary-container uppercase" data-design-text-token="label-sm">
+                  Ready today
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs px-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Blush Peony Hand-Tied</h2>
+                  <span class="font-title text-title-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="title-lg">$95</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Coral charm peonies, sweet pea, and silver dollar eucalyptus wrapped in cotton linen.
+                </p>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm px-gutter-xs">
+              <button
+                type="button"
+                data-bouquet="Blush Peony Hand-Tied"
+                class="add-to-bag-btn inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container"
+              >
+                <span data-design-text-token="label-lg">Add to bag</span>
+              </button>
+              <a href="#top" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+                View stems
+              </a>
+            </footer>
+          </article>
+
+          <!-- Bouquet 2: Rosewood & Clay Arrangement -->
+          <article
+            data-category="vase"
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="shop-card rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md h-full"
+          >
+            <div class="flex flex-col gap-gutter-md">
+              <div class="relative overflow-hidden rounded-DEFAULT bg-light-secondary-container">
+                <img
+                  src="../../images/hero_floral_bouquet.jpg"
+                  alt="Rosewood and Clay floral arrangement in a matte stoneware vase"
+                  class="w-full aspect-[3/4] object-cover"
+                >
+                <span class="absolute top-3 left-3 rounded-full bg-light-tertiary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-tertiary-container uppercase" data-design-text-token="label-sm">
+                  Ready today · Vase incl.
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs px-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Rosewood &amp; Clay Vessel</h2>
+                  <span class="font-title text-title-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="title-lg">$135</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Dusty garden roses, blush ranunculus, and sage foliage arranged in our ceramic vessel.
+                </p>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm px-gutter-xs">
+              <button
+                type="button"
+                data-bouquet="Rosewood & Clay Vessel"
+                class="add-to-bag-btn inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container"
+              >
+                <span data-design-text-token="label-lg">Add to bag</span>
+              </button>
+              <a href="#top" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+                View stems
+              </a>
+            </footer>
+          </article>
+
+          <!-- Bouquet 3: Sage & Meadow Bouquet -->
+          <article
+            data-category="hand-tied"
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="shop-card rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md h-full"
+          >
+            <div class="flex flex-col gap-gutter-md">
+              <div class="relative overflow-hidden rounded-DEFAULT bg-light-secondary-container">
+                <img
+                  src="../../images/bouquet_sage_meadow.jpg"
+                  alt="Sage and Meadow wildflower bouquet with chamomile and olive branches"
+                  class="w-full aspect-[3/4] object-cover"
+                >
+                <span class="absolute top-3 left-3 rounded-full bg-light-tertiary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-tertiary-container uppercase" data-design-text-token="label-sm">
+                  Ready today
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs px-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sage &amp; Meadow</h2>
+                  <span class="font-title text-title-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="title-lg">$88</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Wild chamomile, white scabiosa, and silvery olive branches gathered in an airy silhouette.
+                </p>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm px-gutter-xs">
+              <button
+                type="button"
+                data-bouquet="Sage & Meadow"
+                class="add-to-bag-btn inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container"
+              >
+                <span data-design-text-token="label-lg">Add to bag</span>
+              </button>
+              <a href="#top" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+                View stems
+              </a>
+            </footer>
+          </article>
+
+          <!-- Bouquet 4: Ivory Ranunculus & Olive -->
+          <article
+            data-category="hand-tied"
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="shop-card rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md h-full"
+          >
+            <div class="flex flex-col gap-gutter-md">
+              <div class="relative overflow-hidden rounded-DEFAULT bg-light-secondary-container">
+                <img
+                  src="../../images/bouquet_ivory_ranunculus.jpg"
+                  alt="Ivory and cream ranunculus hand-tied bouquet wrapped in unbleached linen"
+                  class="w-full aspect-[3/4] object-cover"
+                >
+                <span class="absolute top-3 left-3 rounded-full bg-light-tertiary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-tertiary-container uppercase" data-design-text-token="label-sm">
+                  Ready today
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs px-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Ivory Ranunculus &amp; Olive</h2>
+                  <span class="font-title text-title-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="title-lg">$92</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Clooney ranunculus, fragrant white sweet pea, and fresh olive stems in linen paper.
+                </p>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm px-gutter-xs">
+              <button
+                type="button"
+                data-bouquet="Ivory Ranunculus & Olive"
+                class="add-to-bag-btn inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container"
+              >
+                <span data-design-text-token="label-lg">Add to bag</span>
+              </button>
+              <a href="#top" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+                View stems
+              </a>
+            </footer>
+          </article>
+
+          <!-- Bouquet 5: Terracotta Dahlia Vessel -->
+          <article
+            data-category="vase"
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="shop-card rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md h-full"
+          >
+            <div class="flex flex-col gap-gutter-md">
+              <div class="relative overflow-hidden rounded-DEFAULT bg-light-secondary-container">
+                <img
+                  src="../../images/bouquet_terracotta_dahlia.jpg"
+                  alt="Warm terracotta dahlia and dusty rose arrangement in a matte clay vase"
+                  class="w-full aspect-[3/4] object-cover"
+                >
+                <span class="absolute top-3 left-3 rounded-full bg-light-secondary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-secondary-container uppercase" data-design-text-token="label-sm">
+                  2 left today · Vase incl.
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs px-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Terracotta Dahlia Vessel</h2>
+                  <span class="font-title text-title-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="title-lg">$145</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Heirloom terracotta dahlias, dusty rose, and dried bunny tails in raw stoneware.
+                </p>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm px-gutter-xs">
+              <button
+                type="button"
+                data-bouquet="Terracotta Dahlia Vessel"
+                class="add-to-bag-btn inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container"
+              >
+                <span data-design-text-token="label-lg">Add to bag</span>
+              </button>
+              <a href="#top" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+                View stems
+              </a>
+            </footer>
+          </article>
+
+          <!-- Bouquet 6: Everlasting Dried Bundle -->
+          <article
+            data-category="dried"
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="shop-card rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md h-full"
+          >
+            <div class="flex flex-col gap-gutter-md">
+              <div class="relative overflow-hidden rounded-DEFAULT bg-light-secondary-container">
+                <img
+                  src="../../images/bouquet_dried_wreath.jpg"
+                  alt="Everlasting dried hydrangea, lunaria, and bleached ruscus bundle"
+                  class="w-full aspect-[3/4] object-cover"
+                >
+                <span class="absolute top-3 left-3 rounded-full bg-light-surface border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface uppercase" data-design-text-token="label-sm">
+                  Delivers daily
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs px-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Everlasting Dried Bundle</h2>
+                  <span class="font-title text-title-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="title-lg">$85</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Preserved ivory hydrangea, translucent lunaria, and bleached ruscus built to last all year.
+                </p>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm px-gutter-xs">
+              <button
+                type="button"
+                data-bouquet="Everlasting Dried Bundle"
+                class="add-to-bag-btn inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container"
+              >
+                <span data-design-text-token="label-lg">Add to bag</span>
+              </button>
+              <a href="#top" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+                View stems
+              </a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Custom Bouquet Studio Callout -->
+      <section id="custom-banner" class="max-w-7xl mx-auto px-5 md:px-page-margin pb-section">
+        <div class="rounded-xl bg-light-secondary-container border border-light-outline-variant p-gutter-xl md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-xl">
+            <span class="font-label text-label-sm text-light-on-secondary-container uppercase" data-design-text-token="label-sm">Bespoke Stem Studio</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-secondary-container text-balance" data-design-text-token="headline-lg">
+              Looking for a custom color palette?
+            </h2>
+            <p class="font-body text-body-md text-light-on-secondary-container text-pretty" data-design-text-token="body-md">
+              Pair your favorite seasonal focal blooms, wild foliage, and wrapping style in our interactive bouquet builder for same-day delivery.
+            </p>
+          </div>
+          <a
+            href="#top"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container shrink-0"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Compose custom bouquet</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Espresso Footer (Verbatim Shell) -->
+    <footer id="studio" class="bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-5 md:px-page-margin py-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-primary-container">
+
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-light-secondary inline-block" aria-hidden="true"></span>
+              <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Kōra Florals</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-primary-container max-w-sm text-pretty" data-design-text-token="body-md">
+              A modern neighborhood flower shop offering seasonal bouquets, ceramic vessels, and bespoke event floristry.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Flower Shop</span>
+            <p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">412 Mercer St, Suite B</p>
+            <p class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">Tue – Sun, 09:00 – 18:30</p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Shop</span>
+            <a href="#catalog" class="font-body text-body-md text-light-on-primary hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Bouquets</a>
+            <a href="#catalog" class="font-body text-body-md text-light-on-primary hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Our Stems</a>
+            <a href="#custom-banner" class="font-body text-body-md text-light-on-primary hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Subscriptions</a>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Services</span>
+            <a href="#catalog" class="font-body text-body-md text-light-on-primary hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Same-Day Delivery</a>
+            <a href="#custom-banner" class="font-body text-body-md text-light-on-primary hover:text-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Weddings &amp; Events</a>
+          </div>
+
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-primary-container uppercase" data-design-text-token="label-sm">© 2026 Kōra Florals. All rights reserved.</span>
+          <span class="font-label text-label-sm text-light-on-primary-container uppercase" data-design-text-token="label-sm">Fresh Stems · Foam-Free Floristry</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.shop-filter-tab');
+      var cards = document.querySelectorAll('.shop-card');
+      var countEl = document.getElementById('catalog-count');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          var visibleCount = 0;
+
+          tabs.forEach(function (t) {
+            var isSelected = t === tab;
+            t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            t.classList.toggle('bg-light-primary', isSelected);
+            t.classList.toggle('text-light-on-primary', isSelected);
+            t.classList.toggle('bg-light-surface-container-low', !isSelected);
+            t.classList.toggle('border', !isSelected);
+            t.classList.toggle('border-light-outline-variant', !isSelected);
+            t.classList.toggle('text-light-on-surface-variant', !isSelected);
+          });
+
+          cards.forEach(function (card) {
+            var category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.removeAttribute('hidden');
+              visibleCount += 1;
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+
+          if (countEl) {
+            countEl.textContent = 'Showing ' + visibleCount + (visibleCount === 1 ? ' bouquet' : ' bouquets');
+          }
+        });
+      });
+
+      var bagButtons = document.querySelectorAll('.add-to-bag-btn');
+      bagButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var label = btn.querySelector('span');
+          if (!label) return;
+          var original = label.textContent;
+          label.textContent = 'Added to bag';
+          btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+          btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+          setTimeout(function () {
+            label.textContent = original;
+            btn.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
+            btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          }, 1400);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

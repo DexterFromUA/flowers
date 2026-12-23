@@ -12,6 +12,9 @@
 .split[data-ratio='secondary-wide'] {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 }
+.split[data-ratio='primary-two-thirds'] {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
 .column {
   min-inline-size: 0;
 }

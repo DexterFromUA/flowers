@@ -13,20 +13,125 @@
   },
   "shop": {
     "home": {
-      "description": "Online flower shop and bouquet delivery."
+      "description": "Signature bouquets, floral arrangements and flowers for special moments from Oasis.",
+      "hero": {
+        "badge": "Bespoke floristry",
+        "title": "Flowers that speak for you",
+        "description": "Delicate bouquets, expressive arrangements and little floral joys for special days and everyday moments.",
+        "shop": "Choose a bouquet",
+        "create": "Create your own bouquet",
+        "imageAlt": "An arrangement of dusty pink garden roses and eucalyptus in a ceramic vase",
+        "details": {
+          "seasonal": "Seasonal flowers",
+          "individual": "Bespoke arrangements",
+          "packaging": "Thoughtful wrapping"
+        }
+      },
+      "categories": {
+        "title": "Find your bouquet",
+        "browse": "Browse bouquets",
+        "items": {
+          "signature": {
+            "title": "Signature bouquets",
+            "description": "Artful combinations of blooms"
+          },
+          "mono": {
+            "title": "Single-flower bouquets",
+            "description": "The beauty of one kind of flower"
+          },
+          "boxes": {
+            "title": "Flower boxes",
+            "description": "A beautifully presented gift"
+          },
+          "arrangements": {
+            "title": "Arrangements",
+            "description": "Flowers for your space"
+          }
+        }
+      },
+      "collection": {
+        "title": "Favorite bouquets",
+        "description": "From soft peonies to elegant arrangements in ceramic vases."
+      },
+      "occasions": {
+        "title": "Flowers for every occasion",
+        "description": "Give a feeling worth remembering.",
+        "items": {
+          "birthday": "Birthday",
+          "romance": "For loved ones",
+          "wedding": "Wedding",
+          "thanks": "Thank you",
+          "everyday": "Just because"
+        }
+      },
+      "builder": {
+        "label": "Bespoke bouquet",
+        "title": "Create a bouquet with your own character",
+        "description": "Choose a mood, flowers and size to create a gift that feels personal.",
+        "steps": {
+          "colors": "Choose a color palette",
+          "flowers": "Combine your favorite flowers",
+          "size": "Choose your bouquet size"
+        },
+        "explore": "Open the bouquet builder",
+        "imageAlt": "A delicate bouquet of pink peonies and garden roses",
+        "palette": "Color palette",
+        "tones": {
+          "rose": "Blush",
+          "sage": "Botanical",
+          "ivory": "Ivory"
+        }
+      },
+      "seasonal": {
+        "label": "Seasonal collection",
+        "title": "The beauty of the season in every stem",
+        "description": "Airy shapes, gentle tones and natural greenery. Inspiration for arrangements that reflect the beauty of the season.",
+        "imageAlt": "White meadow flowers and greenery in a dark ceramic vase",
+        "caption": "White cosmos · olive branches · eucalyptus",
+        "palette": "Seasonal palette",
+        "tones": {
+          "ivory": "Ivory",
+          "rose": "Dusty rose",
+          "sage": "Silver sage"
+        },
+        "browse": "Explore the collection"
+      },
+      "studio": {
+        "title": "Thoughtful care in every stem",
+        "description": "Oasis is a place for flowers, beauty and warm feelings. We believe a bouquet can make an ordinary day special.",
+        "story": "Natural shapes, harmonious colors and the little details that make each arrangement unique inspire us.",
+        "imageAlt": "A florist’s workbench with ivory roses, greenery and floral shears",
+        "benefits": {
+          "freshness": {
+            "title": "Seasonal flowers",
+            "description": "Natural beauty and freshness"
+          },
+          "care": {
+            "title": "Personal touches",
+            "description": "Arrangements with their own character"
+          },
+          "packaging": {
+            "title": "Details matter",
+            "description": "Beautiful, thoughtful wrapping"
+          },
+          "delivery": {
+            "title": "Flower delivery",
+            "description": "Gifts for the people you love"
+          }
+        }
+      }
     },
     "layout": {
       "navigationLabel": "Store navigation",
       "navigation": {
         "bouquets": "Bouquets",
         "stems": "Our stems",
-        "subscriptions": "Subscriptions",
         "shop": "Studio",
         "sameDayDelivery": "Same-day delivery",
-        "events": "Events"
+        "events": "Events",
+        "constructor": "Bouquet builder"
       },
       "openMenu": "Open menu",
-      "orderSameDay": "Order same-day",
       "footer": {
         "description": "Thoughtful flowers for everyday rituals and meaningful moments.",
         "contactTitle": "Visit us",
@@ -50,7 +155,383 @@
         "delivery": "Delivery",
         "total": "Total",
         "proceed": "Proceed to checkout",
-        "remove": "Remove"
+        "remove": "Remove",
+        "previewMessage": "This is a storefront preview. The shopping bag will be connected when orders are implemented."
+      },
+      "account": "My account"
+    },
+    "bouquets": {
+      "blush": {
+        "title": "Blush peony hand-tied",
+        "meta": "Fresh · Wrapped bouquet",
+        "description": "Soft peonies and garden roses gathered in a natural linen wrap.",
+        "detail": {
+          "description": "Fragrant dusty rose peonies, pale blush sweet pea and heirloom garden roses gathered with silver eucalyptus and tied with raw linen ribbon.",
+          "stems": "Peonies, garden roses, eucalyptus",
+          "care": "Refresh the water and trim the stems",
+          "wrapping": "Paper and linen ribbon"
+        }
+      },
+      "sage": {
+        "title": "Sage meadow vase",
+        "meta": "Fresh · Ceramic vase",
+        "description": "Airy white blooms with botanical foliage in a warm ceramic vessel.",
+        "detail": {
+          "description": "Airy white cosmos, olive branches and silver eucalyptus arranged in an elegant ceramic vase. Natural shapes and quiet tones for your space.",
+          "stems": "Cosmos, olive branches, eucalyptus",
+          "care": "Refresh the vase water daily",
+          "wrapping": "Ceramic vase"
+        }
+      },
+      "dried": {
+        "title": "Everlasting dried bouquet",
+        "meta": "Dried · Long-lasting",
+        "description": "Dusty rose blooms, silver eucalyptus and ivory grasses.",
+        "detail": {
+          "description": "A delicate arrangement of dusty rose dried flowers, silver eucalyptus and ivory grasses, tied with natural ribbon. A warm, lasting addition to your home.",
+          "stems": "Dried flowers, ivory grasses, eucalyptus",
+          "care": "Keep in a dry place",
+          "wrapping": "Natural ribbon"
+        }
+      },
+      "garden": {
+        "title": "Garden rose vase",
+        "meta": "Fresh · Ceramic vase",
+        "description": "Dusty pink garden roses, ranunculus and eucalyptus in a ceramic vase.",
+        "detail": {
+          "description": "An expressive arrangement of dusty pink garden roses, ranunculus and eucalyptus in a ceramic vase. Soft tones and natural shapes highlight each flower.",
+          "stems": "Garden roses, ranunculus, eucalyptus",
+          "care": "Refresh the water and trim the stems",
+          "wrapping": "Ceramic vase"
+        }
+      },
+      "ivory": {
+        "title": "Ivory ranunculus & olive",
+        "meta": "Fresh · Wrapped bouquet",
+        "description": "Cream ranunculus, white sweet pea and fresh olive branches.",
+        "detail": {
+          "description": "Ivory ranunculus, fragrant white sweet pea and olive foliage arranged in an airy hand-tied bouquet with natural linen ribbon.",
+          "stems": "Ranunculus, sweet pea, olive branches",
+          "care": "Refresh the water and trim the stems",
+          "wrapping": "Paper and linen ribbon"
+        }
+      },
+      "terracotta": {
+        "title": "Terracotta dahlia vase",
+        "meta": "Fresh · Ceramic vase",
+        "description": "Warm terracotta dahlias, dusty roses and dried foliage in a vase.",
+        "detail": {
+          "description": "Warm terracotta dahlias, delicate garden roses and dried ornamental grasses gathered into an expressive arrangement in a matte ceramic vase.",
+          "stems": "Dahlias, garden roses, dried grasses",
+          "care": "Refresh the vase water",
+          "wrapping": "Ceramic vase"
+        }
+      }
+    },
+    "bouquetDetail": {
+      "back": "Back to bouquets",
+      "fresh": "Fresh · Same-day available",
+      "dried": "Dried · Long-lasting",
+      "size": "Bouquet size",
+      "stemCount": "{count, plural, one {# stem} other {# stems}}",
+      "sizes": {
+        "petite": "Petite",
+        "standard": "Standard",
+        "grand": "Grand"
+      },
+      "presentation": "Presentation",
+      "presentations": {
+        "wrap": "Linen wrap",
+        "vase": "Ceramic vase"
+      },
+      "included": "Included",
+      "noteLabel": "Complimentary card message",
+      "notePlaceholder": "A short note for the recipient (optional)",
+      "addToCart": "Add to bag — {price}",
+      "attributes": {
+        "stems": "Key stems",
+        "care": "Care",
+        "wrapping": "Presentation"
+      },
+      "gallery": {
+        "label": "Bouquet photographs",
+        "main": "Main bouquet view",
+        "vase": "Example arrangement in a vase",
+        "vaseAlt": "Dusty pink garden roses and ranunculus styled in a ceramic vase",
+        "detail": "Arrangement detail",
+        "detailAlt": "Close-up of {title}",
+        "studio": "Florist’s workbench",
+        "studioAlt": "Fresh roses and eucalyptus on a florist’s workbench"
+      },
+      "related": {
+        "label": "More flowers",
+        "title": "Complete the arrangement"
+      }
+    },
+    "catalog": {
+      "label": "Ready-made bouquets · Same-day delivery",
+      "title": "Ready-for-delivery bouquets",
+      "description": "Signature bouquets of fresh flowers, elegant arrangements in ceramic vases and everlasting dried flowers for special moments.",
+      "delivery": {
+        "title": "Courier delivery",
+        "description": "Thoughtfully wrapped flowers"
+      },
+      "filterLabel": "Filter bouquets",
+      "filters": {
+        "all": "All bouquets",
+        "hand-tied": "Fresh hand-tied",
+        "vase": "Vase arrangements",
+        "dried": "Everlasting dried"
+      },
+      "count": "{count, plural, one {# bouquet} other {# bouquets}}",
+      "availability": {
+        "ready": "Ready today",
+        "readyVase": "Ready today · Vase",
+        "limitedVase": "2 left today · Vase",
+        "daily": "Delivers daily"
+      },
+      "details": "View details",
+      "addToCart": "Add to bag",
+      "custom": {
+        "label": "Bespoke floristry",
+        "title": "Looking for a custom color palette?",
+        "description": "Combine your favorite seasonal blooms, natural foliage and wrapping style in our bouquet builder.",
+        "action": "Compose a custom bouquet"
+      }
+    },
+    "builder": {
+      "label": "Custom stem studio",
+      "title": "Compose your own bouquet",
+      "description": "Select a seasonal palette, pair your favorite blooms and greenery, and preview your custom arrangement.",
+      "surprise": "Surprise me",
+      "controlsLabel": "Bouquet builder",
+      "steps": {
+        "mood": {
+          "title": "01 · Color mood",
+          "hint": "Sets the base tone"
+        },
+        "blooms": {
+          "title": "02 · Focal blooms",
+          "hint": "Select one or more"
+        },
+        "foliage": {
+          "title": "03 · Foliage & texture",
+          "hint": "Adds airy movement"
+        },
+        "format": {
+          "title": "04 · Size & vessel"
+        }
+      },
+      "moods": {
+        "blush": {
+          "title": "Blush & peony",
+          "description": "Soft rose, ivory, warm linen"
+        },
+        "sage": {
+          "title": "Sage & meadow",
+          "description": "White cosmos, olive, eucalyptus"
+        },
+        "rosewood": {
+          "title": "Rosewood & clay",
+          "description": "Dusty mauve, terracotta, ranunculus"
+        },
+        "ivory": {
+          "title": "Dried ivory",
+          "description": "Strawflower, bunny tails, sage"
+        }
+      },
+      "blooms": {
+        "peony": "Blush peonies",
+        "rose": "Garden roses",
+        "ranunculus": "Ranunculus",
+        "cosmos": "White cosmos",
+        "strawflower": "Strawflower"
+      },
+      "foliage": {
+        "eucalyptus": "Silver eucalyptus",
+        "olive": "Olive branches",
+        "sweetPea": "Sweet pea"
+      },
+      "preview": {
+        "imageAlt": "Example of the {title} arrangement",
+        "blooms": "Focal blooms",
+        "foliage": "Foliage",
+        "format": "Format",
+        "noBlooms": "Seasonal florist choice",
+        "noFoliage": "Minimal foliage"
+      },
+      "notePlaceholder": "A personal note for your bouquet (optional)",
+      "addToCart": "Add custom bouquet to bag — {price}"
+    },
+    "checkout": {
+      "label": "Same-day & scheduled courier",
+      "title": "Delivery & checkout",
+      "description": "Oasis checkout: recipient details, delivery schedule, card note and order summary.",
+      "previewMessage": "This is a checkout preview. Orders and payment will be available when the services are connected.",
+      "recipient": {
+        "title": "1. Recipient details",
+        "name": "Recipient name",
+        "namePlaceholder": "Olena Kovalenko",
+        "phone": "Recipient phone",
+        "phonePlaceholder": "+380 XX XXX XX XX",
+        "address": "Street address",
+        "addressPlaceholder": "12 Flower Street",
+        "apartment": "Apt / Suite",
+        "apartmentPlaceholder": "Apt 4",
+        "instructions": "Courier instructions",
+        "instructionsPlaceholder": "For example, leave with the building concierge"
+      },
+      "schedule": {
+        "title": "2. Delivery schedule",
+        "badge": "Hand-delivered",
+        "date": "Select date",
+        "today": "Today",
+        "tomorrow": "Tomorrow",
+        "window": "Select arrival window",
+        "windows": {
+          "morning": "Morning",
+          "afternoon": "Afternoon",
+          "evening": "Evening"
+        }
+      },
+      "note": {
+        "title": "3. Complimentary card note",
+        "label": "Handwritten message on the card",
+        "placeholder": "Wishing you a day filled with warmth and happiness!"
+      },
+      "payment": {
+        "title": "4. Payment",
+        "preview": "Demo data",
+        "number": "Card number",
+        "expiration": "Expiration",
+        "code": "Security code"
+      },
+      "summary": {
+        "title": "Order summary",
+        "dried": "Dried",
+        "itemMeta": "{variant} · Qty {quantity}",
+        "promoLabel": "Gift or studio code",
+        "promoPlaceholder": "Gift or studio code",
+        "apply": "Apply",
+        "promoPreview": "Promo codes will be available when checkout is connected.",
+        "delivery": "Local hand-delivery",
+        "complimentary": "Complimentary",
+        "pay": "Pay {price}",
+        "trust": "Thoughtful wrapping and flower delivery",
+        "previewNotice": "Sample flower bag from the checkout design"
+      }
+    },
+    "auth": {
+      "metadata": {
+        "title": "Sign in & registration",
+        "description": "Sign in to Oasis with your phone number."
+      },
+      "header": {
+        "back": "Back to shop",
+        "indicator": "Phone auth"
+      },
+      "modeLabel": "Sign in or registration",
+      "modes": {
+        "signin": {
+          "label": "Sign in",
+          "title": "Sign in with your phone",
+          "description": "Enter your mobile number to receive a one-time SMS verification code."
+        },
+        "register": {
+          "label": "Create account",
+          "title": "Create your account",
+          "description": "Register with your name and mobile number for faster checkout."
+        }
+      },
+      "registerName": {
+        "label": "Full name",
+        "placeholder": "Olena Kovalenko"
+      },
+      "phone": {
+        "eyebrow": "Phone-only access",
+        "label": "Mobile phone number",
+        "placeholder": "67 555 01 94",
+        "description": "Used for order updates and courier arrival alerts.",
+        "send": "Send verification code"
+      },
+      "otp": {
+        "changeNumber": "Change number",
+        "title": "Enter SMS code",
+        "description": "Preview of phone verification for {phone}. SMS is not sent yet.",
+        "label": "6-digit code",
+        "digit": "Digit {position}",
+        "verify": "Verify & continue",
+        "incomplete": "Enter all 6 digits of the demo code.",
+        "didNotReceive": "Didn’t receive a code?",
+        "resend": "Resend SMS code",
+        "resendPreview": "Resending will be available after SMS is connected."
+      },
+      "verified": {
+        "title": "Verification complete",
+        "description": "Preview what your personal Oasis account will look like.",
+        "continue": "Open my account"
+      },
+      "policy": "Phone-only verification · No password or email required"
+    },
+    "profile": {
+      "metadata": {
+        "title": "My account",
+        "description": "Your Oasis account: profile, orders, saved addresses and notification preferences."
+      },
+      "identity": {
+        "previewName": "Olena Kovalenko",
+        "verified": "SMS verified",
+        "memberSince": "Member since March 2026",
+        "edit": "Edit profile",
+        "signOut": "Sign out",
+        "nameLabel": "Full name",
+        "windowLabel": "Preferred arrival window",
+        "save": "Save changes",
+        "previewSaved": "Changes are reflected in the demo profile."
+      },
+      "subscription": {
+        "active": "Weekly Bloom Club · Active",
+        "paused": "Weekly Bloom Club · Skipped",
+        "title": "Seasonal studio bouquet",
+        "imageAlt": "A seasonal bouquet of blush peonies",
+        "next": "Next delivery: {date} · {window} · {price}",
+        "skipped": "Skipped {date} · Resumes {resume} · {price}",
+        "skip": "Skip next",
+        "undo": "Undo skip"
+      },
+      "orders": {
+        "title": "Recent orders",
+        "count": "{count, plural, one {# order} other {# orders}}",
+        "statuses": {
+          "preparing": "Preparing",
+          "delivered": "Delivered"
+        },
+        "today": "Today, {window}",
+        "track": "Track",
+        "reorder": "Reorder",
+        "trackPreview": "Tracking will be available when orders are connected."
+      },
+      "addresses": {
+        "title": "Saved addresses",
+        "default": "Default",
+        "items": {
+          "home": {
+            "label": "Home",
+            "address": "12 Flower Street, Apt 4",
+            "instruction": "Leave with concierge"
+          },
+          "studio": {
+            "label": "Studio",
+            "address": "8 Workshop Street, Floor 3",
+            "instruction": "Ring bell #3"
+          }
+        }
+      },
+      "notifications": {
+        "title": "SMS updates",
+        "courier": "Courier arrival alerts",
+        "seasonal": "Friday seasonal stem menu",
+        "care": "Flower care tips"
       }
     }
   },
@@ -193,23 +674,6 @@
     "heroImageAlt": "An arrangement of dusty rose and ivory flowers in a ceramic vase",
     "referenceComponents": {
       "cardsTitle": "Editorial product cards",
-      "products": {
-        "blush": {
-          "title": "Blush peony hand-tied",
-          "meta": "Fresh · Wrapped bouquet",
-          "description": "Soft peonies and garden roses gathered in a natural linen wrap."
-        },
-        "sage": {
-          "title": "Sage meadow vase",
-          "meta": "Fresh · Ceramic vase",
-          "description": "Airy white blooms with botanical foliage in a warm ceramic vessel."
-        },
-        "dried": {
-          "title": "Everlasting dried bouquet",
-          "meta": "Dried · Long-lasting",
-          "description": "Dusty rose blooms, silver eucalyptus and ivory grasses."
-        }
-      },
       "optionsTitle": "Selection cards",
       "moods": "Color mood",
       "mood": {
@@ -231,20 +695,6 @@
         }
       },
       "sizes": "Bouquet size",
-      "size": {
-        "petite": {
-          "title": "Petite",
-          "description": "12 stems"
-        },
-        "standard": {
-          "title": "Standard",
-          "description": "18 stems"
-        },
-        "grand": {
-          "title": "Grand",
-          "description": "26 stems"
-        }
-      },
       "chipsTitle": "Choice chips & tonal surfaces",
       "flowers": "Flowers and foliage",
       "flower": {
@@ -281,7 +731,8 @@
       "dialogTitle": "Delivery preferences",
       "dialogDescription": "Choose an arrival time for your flowers.",
       "previewAddress": "Example studio address",
-      "previewHours": "Tue – Sun · 10:00–18:00"
+      "previewHours": "Tue – Sun · 10:00–18:00",
+      "openCheckout": "Open checkout preview"
     }
   },
   "errors": {

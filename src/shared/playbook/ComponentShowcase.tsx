@@ -20,6 +20,7 @@ import { Dialog } from '@/shared/ui/Dialog';
 import { Drawer } from '@/shared/ui/Drawer';
 import { Spinner } from '@/shared/ui/Spinner';
 import { useToast } from '@/shared/ui/Toast';
+import { VerificationCodeInput, emptyVerificationCode } from '@/shared/ui/VerificationCodeInput';
 import { ReferenceComponents } from './ReferenceComponents';
 import styles from './Playbook.module.css';
 
@@ -37,9 +38,11 @@ type DemoForm = z.infer<typeof demoSchema>;
 export function ComponentShowcase() {
   const t = useTranslations('playbook.components');
   const common = useTranslations('common');
+  const auth = useTranslations('shop.auth.otp');
   const validation = useTranslations('validation');
   const locale = useLocale();
   const toast = useToast();
+  const [verificationCode, setVerificationCode] = useState(emptyVerificationCode);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const {
@@ -231,6 +234,12 @@ export function ComponentShowcase() {
             </Select>
             <Checkbox label={t('form.checked')} defaultChecked />
             <Checkbox label={t('form.disabledCheckbox')} disabled />
+            <VerificationCodeInput
+              label={auth('label')}
+              digitLabel={(position) => auth('digit', { position })}
+              value={verificationCode}
+              onChange={setVerificationCode}
+            />
           </div>
           <h3>Dialog & Drawer</h3>
           <div className={styles.componentRow}>

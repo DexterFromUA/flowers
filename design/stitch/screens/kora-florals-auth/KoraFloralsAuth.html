@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kōra Florals — Phone Sign In &amp; Registration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Auth Header (No Root Nav Tabs) -->
+    <header class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-5 md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a
+          href="#top"
+          class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to shop</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-3 h-3 rounded-full bg-light-secondary border border-light-primary inline-block" aria-hidden="true"></span>
+          <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">Kōra Florals</span>
+        </div>
+
+        <div class="hidden sm:inline-flex items-center gap-gutter-xs text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sms</span>
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Phone Auth</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centered Single-Card Auth / Registration -->
+    <main id="top" class="flex-1 flex flex-col items-center justify-center px-5 py-gutter-xl md:py-section">
+      <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+
+        <!-- Auth Card -->
+        <section
+          aria-labelledby="auth-heading"
+          class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg"
+        >
+          <!-- Mode Switcher: Sign in vs Create account -->
+          <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 gap-gutter-xs rounded-full bg-light-surface-container p-1 border border-light-outline-variant">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-mode="signin"
+              class="auth-mode-tab rounded-full bg-light-primary text-light-on-primary py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+            >
+              <span data-design-text-token="label-lg">Sign in</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-mode="register"
+              class="auth-mode-tab rounded-full text-light-on-surface-variant hover:text-light-on-surface py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+            >
+              <span data-design-text-token="label-lg">Create account</span>
+            </button>
+          </div>
+
+          <!-- Step 1: Phone Number Entry -->
+          <form id="phone-step-form" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Phone-only access</span>
+              <h1 id="auth-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Sign in with your phone
+              </h1>
+              <p id="auth-subtitle" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Enter your mobile number to receive a one-time SMS verification code.
+              </p>
+            </div>
+
+            <!-- Full Name (Visible only in Create Account mode) -->
+            <label
+              id="register-name-field"
+              data-component-id="input-field-text"
+              data-component-type="input-field"
+              data-component-variant="text"
+              class="flex flex-col gap-gutter-xs w-full"
+              hidden
+            >
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Full name</span>
+              <input
+                id="full-name-input"
+                type="text"
+                placeholder="Hana Takahashi"
+                autocomplete="name"
+                class="w-full rounded-full bg-light-surface border border-light-outline-variant px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              >
+            </label>
+
+            <!-- Fixed +380 Country Code + Phone Number -->
+            <div class="flex flex-col gap-gutter-xs w-full">
+              <label for="phone-number-input" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Mobile phone number</label>
+              <div class="flex items-stretch gap-gutter-sm">
+                <div
+                  aria-label="Country calling code +380"
+                  class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant px-gutter-md py-3 font-body text-body-md text-light-on-surface tabular-nums shrink-0"
+                >
+                  <span aria-hidden="true" class="material-symbols-outlined text-light-on-surface-variant text-title-lg">call</span>
+                  <span>+380</span>
+                </div>
+
+                <input
+                  id="phone-number-input"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel-national"
+                  placeholder="67 555 01 94"
+                  required
+                  class="flex-1 w-full rounded-full bg-light-surface border border-light-outline-variant px-gutter-md py-3 font-body text-body-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                >
+              </div>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Used for order updates and same-day courier arrival alerts.
+              </span>
+            </div>
+
+            <button
+              type="submit"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            >
+              <span data-design-text-token="label-lg">Send verification code</span>
+            </button>
+          </form>
+
+          <!-- Step 2: 6-Digit SMS Code Verification -->
+          <form id="otp-step-form" class="flex flex-col gap-gutter-md" hidden>
+            <div class="flex flex-col gap-gutter-xs">
+              <button
+                type="button"
+                id="edit-phone-btn"
+                class="self-start inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change mb-gutter-xs"
+              >
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                <span data-design-text-token="label-lg">Change number</span>
+              </button>
+
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Enter SMS code
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                We sent a 6-digit verification code to <span id="masked-phone-display" class="text-light-on-surface font-medium tabular-nums">+380 67 555 01 94</span>.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">6-digit code</span>
+              <div class="grid grid-cols-6 gap-gutter-sm">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" class="otp-digit h-12 w-full rounded-DEFAULT bg-light-surface border border-light-outline-variant text-center font-title text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" class="otp-digit h-12 w-full rounded-DEFAULT bg-light-surface border border-light-outline-variant text-center font-title text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" class="otp-digit h-12 w-full rounded-DEFAULT bg-light-surface border border-light-outline-variant text-center font-title text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" class="otp-digit h-12 w-full rounded-DEFAULT bg-light-surface border border-light-outline-variant text-center font-title text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" class="otp-digit h-12 w-full rounded-DEFAULT bg-light-surface border border-light-outline-variant text-center font-title text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" class="otp-digit h-12 w-full rounded-DEFAULT bg-light-surface border border-light-outline-variant text-center font-title text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            >
+              <span data-design-text-token="label-lg">Verify &amp; continue</span>
+            </button>
+
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span id="resend-status" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Didn’t receive it?</span>
+              <button type="button" id="resend-code-btn" class="font-label text-label-lg text-light-on-surface underline underline-offset-4 decoration-light-secondary hover:text-light-primary-container" data-design-text-token="label-lg">
+                Resend SMS code
+              </button>
+            </div>
+          </form>
+
+          <!-- Step 3: Verified State -->
+          <div id="auth-verified-panel" class="flex flex-col items-center text-center gap-gutter-md py-gutter-md" hidden>
+            <div class="w-12 h-12 rounded-full bg-light-tertiary-container border border-light-outline-variant flex items-center justify-center text-light-on-tertiary-container">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">You’re signed in</h2>
+              <p id="verified-detail" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Your phone number is verified for Kōra Florals same-day delivery and subscriptions.
+              </p>
+            </div>
+            <a
+              href="#top"
+              class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container"
+            >
+              <span data-design-text-token="label-lg">Continue to flower shop</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Phone-Only Policy Note -->
+        <p class="text-center font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">
+          Phone-only verification · No passwords or email required
+        </p>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var modeTabs = document.querySelectorAll('.auth-mode-tab');
+      var nameField = document.getElementById('register-name-field');
+      var nameInput = document.getElementById('full-name-input');
+      var authHeading = document.getElementById('auth-heading');
+      var authSubtitle = document.getElementById('auth-subtitle');
+      var phoneForm = document.getElementById('phone-step-form');
+      var otpForm = document.getElementById('otp-step-form');
+      var verifiedPanel = document.getElementById('auth-verified-panel');
+      var phoneInput = document.getElementById('phone-number-input');
+      var maskedPhone = document.getElementById('masked-phone-display');
+      var editPhoneBtn = document.getElementById('edit-phone-btn');
+      var resendBtn = document.getElementById('resend-code-btn');
+      var resendStatus = document.getElementById('resend-status');
+      var otpDigits = document.querySelectorAll('.otp-digit');
+
+      modeTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var mode = tab.getAttribute('data-mode');
+          var isRegister = mode === 'register';
+
+          modeTabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+
+          if (isRegister) {
+            nameField.removeAttribute('hidden');
+            nameInput.setAttribute('required', 'required');
+            authHeading.textContent = 'Create your account';
+            authSubtitle.textContent = 'Register with your name and mobile number for faster same-day checkout.';
+          } else {
+            nameField.setAttribute('hidden', '');
+            nameInput.removeAttribute('required');
+            authHeading.textContent = 'Sign in with your phone';
+            authSubtitle.textContent = 'Enter your mobile number to receive a one-time SMS verification code.';
+          }
+
+          otpForm.setAttribute('hidden', '');
+          verifiedPanel.setAttribute('hidden', '');
+          phoneForm.removeAttribute('hidden');
+        });
+      });
+
+      if (phoneForm) {
+        phoneForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var rawPhone = phoneInput && phoneInput.value.trim() ? phoneInput.value.trim() : '67 555 01 94';
+          if (maskedPhone) {
+            maskedPhone.textContent = '+380 ' + rawPhone;
+          }
+          phoneForm.setAttribute('hidden', '');
+          otpForm.removeAttribute('hidden');
+          if (otpDigits.length > 0) {
+            otpDigits[0].focus();
+          }
+        });
+      }
+
+      if (editPhoneBtn) {
+        editPhoneBtn.addEventListener('click', function () {
+          otpForm.setAttribute('hidden', '');
+          phoneForm.removeAttribute('hidden');
+        });
+      }
+
+      otpDigits.forEach(function (input, idx) {
+        input.addEventListener('input', function () {
+          input.value = input.value.replace(/[^0-9]/g, '').slice(0, 1);
+          if (input.value && idx < otpDigits.length - 1) {
+            otpDigits[idx + 1].focus();
+          }
+        });
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Backspace' && !input.value && idx > 0) {
+            otpDigits[idx - 1].focus();
+          }
+        });
+      });
+
+      if (resendBtn && resendStatus) {
+        resendBtn.addEventListener('click', function () {
+          resendStatus.textContent = 'New code sent via SMS.';
+        });
+      }
+
+      if (otpForm) {
+        otpForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          otpForm.setAttribute('hidden', '');
+          verifiedPanel.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

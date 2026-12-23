@@ -1,0 +1,269 @@
+.detailSection {
+  padding-block-start: var(--space-6);
+}
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-end: var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--easing-standard);
+}
+.backLink:hover {
+  color: var(--color-text-primary);
+}
+.backIcon {
+  flex: none;
+  inline-size: var(--layout-icon-size);
+  block-size: var(--layout-icon-size);
+}
+.detailSplit {
+  align-items: start;
+  gap: clamp(var(--space-6), 4vw, var(--space-12));
+}
+.gallery {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+.galleryFrame[data-variant] {
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+}
+.mainMedia,
+.thumbnailMedia {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background-color: var(--color-surface-muted);
+}
+.mainMedia {
+  border-radius: var(--radius-lg);
+}
+.galleryImage {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--duration-normal) var(--easing-enter);
+}
+.galleryImage[data-enlarged] {
+  transform: scale(1.4);
+}
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.thumbnail {
+  min-inline-size: 0;
+  padding: var(--space-1);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--easing-standard),
+    background var(--duration-fast) var(--easing-standard);
+}
+.thumbnail:hover {
+  border-color: var(--color-border-strong);
+  background-color: var(--color-surface-muted);
+}
+.thumbnail[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-accent);
+}
+.thumbnailMedia {
+  border-radius: var(--radius-base);
+}
+.configuration {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+.intro {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  inline-size: 100%;
+}
+.title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-headline);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-headline);
+  letter-spacing: var(--letter-spacing-headline);
+  text-wrap: balance;
+}
+.price {
+  flex: none;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-headline-md);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+  text-wrap: pretty;
+}
+.options {
+  display: grid;
+  gap: var(--space-5);
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+.fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  inline-size: 100%;
+  padding: 0;
+  margin-block-end: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+.metadata {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-metadata);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+.purchase {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-start: var(--space-1);
+}
+.note {
+  --color-control-surface: var(--color-surface);
+}
+.addButton {
+  inline-size: 100%;
+}
+.attributes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+.attributes > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+}
+.attributes dd {
+  margin: 0;
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+}
+.relatedHeader {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-end: var(--space-6);
+}
+.relatedTitle {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-headline);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-headline);
+  letter-spacing: var(--letter-spacing-headline);
+}
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--layout-grid-gutter);
+}
+@media (max-width: 64rem) {
+  .titleRow {
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+  }
+}
+@media (max-width: 48rem) {
+  .detailSplit {
+    gap: var(--space-6);
+  }
+  .titleRow {
+    flex-wrap: nowrap;
+  }
+  .relatedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 36rem) {
+  .detailSection {
+    padding-block-start: var(--space-4);
+  }
+  .backLink {
+    margin-block-end: var(--space-4);
+  }
+  .gallery {
+    gap: var(--space-3);
+  }
+  .galleryFrame[data-variant] {
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+  }
+  .mainMedia {
+    border-radius: var(--radius-card);
+  }
+  .thumbnails {
+    gap: var(--space-2);
+  }
+  .price {
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-title);
+  }
+  .description {
+    font-size: var(--font-size-md);
+  }
+  .configuration,
+  .options {
+    gap: var(--space-4);
+  }
+  .attributes {
+    gap: var(--space-3);
+  }
+  .attributes dd {
+    font-size: var(--font-size-sm);
+  }
+  .relatedGrid {
+    gap: var(--space-3);
+  }
+}
+@media (max-width: 22rem) {
+  .titleRow {
+    flex-wrap: wrap;
+  }
+  .relatedGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .attributes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

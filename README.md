@@ -46,7 +46,7 @@ src/
 
 Дизайн-система доступна в локальном [плейбуке](http://localhost:3000/uk/playbook). В нём представлены реальные токены и интерактивные компоненты с переключением тем витрины и CRM. Плейбук доступен в режиме разработки.
 
-В разделе [компонентов лейаута](http://localhost:3000/uk/playbook#layout) можно проверить шапку, футер, мобильное меню, корзину, шапку оформления заказа и диалог. Общие примитивы Container, Section, SplitLayout, Dialog и Drawer находятся в `src/shared/ui`, а каркас витрины — в `src/shop/layout`. Название Kōra Florals пока взято из дизайн-референса и централизовано в `src/shared/config/brand.ts`.
+В разделе [компонентов лейаута](http://localhost:3000/uk/playbook#layout) можно проверить шапку, футер, мобильное меню, корзину, шапку оформления заказа и диалог. Общие примитивы Container, Section, SplitLayout, Dialog и Drawer находятся в `src/shared/ui`, а каркас витрины — в `src/shop/layout`. Название Oasis и путь к логотипу централизованы в `src/shared/config/brand.ts`.
 
 Палитра бренда — Fantasy `#F7F3ED`, Rose `#DBA1A2`, Vanilla Ice `#EFD8D6`, Silver Sand `#C2C6B9`, Tobago `#422B23`. Визуальная система соответствует экспортированным макетам Kōra Florals в `design/stitch/screens` и спецификации `design/stitch/DESIGN.md`. Цвета и размеры компонентов определяются семантическими CSS-переменными. Fraunces, DM Sans и IBM Plex Mono подключены локально, а Cormorant Garamond и Inter обеспечивают кириллические символы.
 

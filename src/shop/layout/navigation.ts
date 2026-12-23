@@ -1,11 +1,11 @@
 export const shopNavigation = [
-  { label: 'bouquets', href: '/#collection' },
-  { label: 'stems', href: '/#materials' },
-  { label: 'subscriptions', href: '/#journal' },
-  { label: 'shop', href: '/#studio' },
+  { label: 'bouquets', href: '/bouquets' },
+  { label: 'stems', href: '/#seasonal' },
+  { label: 'constructor', href: '/bouquet-builder' },
+  { label: 'shop', href: '/#about' },
 ] as const;
 
 export const shopServiceNavigation = [
-  { label: 'sameDayDelivery', href: '/#collection' },
-  { label: 'events', href: '/#journal' },
+  { label: 'sameDayDelivery', href: '/bouquets' },
+  { label: 'events', href: '/#occasions' },
 ] as const;

@@ -7,11 +7,13 @@ export const region = {
   currency: 'UAH',
   timeZone: 'Europe/Kyiv',
   country: 'UA',
+  callingCode: '+380',
 } as const satisfies {
   defaultLocale: Locale;
   currency: string;
   timeZone: string;
   country: string;
+  callingCode: string;
 };
 
 export const localeNames: Record<Locale, string> = {

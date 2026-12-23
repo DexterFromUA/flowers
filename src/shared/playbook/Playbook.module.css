@@ -503,44 +503,6 @@
   gap: var(--layout-grid-gutter);
 }
 
-.productCard {
-  align-content: start;
-  gap: var(--space-4);
-}
-
-.productImage {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-
-.productDetails {
-  display: grid;
-  gap: var(--space-2);
-}
-.productTitleRow {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-.productTitleRow h3 {
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-title);
-}
-.productTitleRow > span {
-  flex: none;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-}
-.productDetails p {
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-md);
-  line-height: var(--line-height-normal);
-}
 .metadata {
   color: var(--color-text-secondary);
   font-family: var(--font-family-mono);
@@ -550,16 +512,10 @@
   text-transform: uppercase;
 }
 
-.optionGrid,
-.optionSizeGrid {
+.optionGrid {
   display: grid;
   gap: var(--space-2);
-}
-.optionGrid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.optionSizeGrid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .moodDot {
   inline-size: var(--space-8);
@@ -646,9 +602,6 @@
   }
   .heroImage {
     aspect-ratio: 16 / 10;
-  }
-  .optionSizeGrid {
-    grid-template-columns: 1fr;
   }
   .spacingRow {
     grid-template-columns: 5rem minmax(var(--space-24), 1fr) 3rem;

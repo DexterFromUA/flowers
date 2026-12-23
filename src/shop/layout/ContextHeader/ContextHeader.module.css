@@ -14,17 +14,23 @@
   gap: var(--space-3);
   min-block-size: var(--layout-header-height);
 }
-.back {
+.back[data-size] {
   justify-self: start;
   padding-inline: 0;
   color: var(--color-text-secondary);
 }
 .icon {
+  display: inline-grid;
+  place-items: center;
   inline-size: var(--layout-icon-size);
   block-size: var(--layout-icon-size);
   flex: none;
 }
-.secure {
+.icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+.indicator {
   justify-self: end;
   display: inline-flex;
   align-items: center;
@@ -40,11 +46,18 @@
   .inner {
     min-block-size: var(--space-16);
   }
-  .back span,
-  .secure span {
+  .back span {
     display: none;
   }
-  .back {
+  .indicatorLabel {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .back[data-size] {
     min-inline-size: var(--layout-control-height-sm);
     justify-content: flex-start;
   }

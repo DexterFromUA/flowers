@@ -21,6 +21,10 @@
 .brand[data-inverse] {
   color: var(--color-footer-text);
 }
+.logo {
+  inline-size: var(--layout-brand-logo-width);
+  block-size: auto;
+}
 .dot {
   inline-size: var(--space-3);
   block-size: var(--space-3);

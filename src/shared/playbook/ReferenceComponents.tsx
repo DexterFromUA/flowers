@@ -1,22 +1,24 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import blushPhoto from '../../../design/stitch/images/bouquet_blush_peony.jpg';
-import sagePhoto from '../../../design/stitch/images/bouquet_sage_meadow.jpg';
-import driedPhoto from '../../../design/stitch/images/bouquet_dried_wreath.jpg';
+import { BouquetCard } from '@/shop/catalog/BouquetCard';
+import {
+  BouquetPresentationChoices,
+  BouquetSizeChoices,
+  previewVasePrice,
+  type BouquetPresentation,
+  type BouquetSize,
+} from '@/shop/catalog/BouquetOptions';
+import { builderSizePrices } from '@/shop/builder/builderPreviewData';
+import { previewBouquetHref, previewBouquets } from '@/shop/catalog/previewBouquets';
 import { formatMoney } from '@/shared/lib/formatters';
 import { Card } from '@/shared/ui/Card';
 import { OptionCard } from '@/shared/ui/OptionCard';
 import { ChoiceChip } from '@/shared/ui/ChoiceChip';
 import styles from './Playbook.module.css';
 
-const products = [
-  { id: 'blush', image: blushPhoto, price: 125000 },
-  { id: 'sage', image: sagePhoto, price: 155000 },
-  { id: 'dried', image: driedPhoto, price: 105000 },
-] as const;
+const products = [previewBouquets.blush, previewBouquets.sage, previewBouquets.dried] as const;
 
 const moods = [
   { id: 'rose', color: '--palette-rose' },
@@ -29,7 +31,11 @@ const flowers = ['peony', 'rose', 'ranunculus', 'cosmos', 'eucalyptus', 'olive']
 
 export function ReferenceComponents() {
   const t = useTranslations('playbook.referenceComponents');
+  const bouquets = useTranslations('shop.bouquets');
+  const detail = useTranslations('shop.bouquetDetail');
   const locale = useLocale();
+  const [size, setSize] = useState<BouquetSize>('standard');
+  const [presentation, setPresentation] = useState<BouquetPresentation>('wrap');
   const [selectedFlowers, setSelectedFlowers] = useState<string[]>(['peony', 'rose', 'eucalyptus']);
 
   function toggleFlower(flower: string) {
@@ -45,22 +51,15 @@ export function ReferenceComponents() {
       </div>
       <div className={styles.productGrid}>
         {products.map(({ id, image, price }) => (
-          <Card interactive key={id} className={styles.productCard}>
-            <Image
-              src={image}
-              alt={t(`products.${id}.title`)}
-              className={styles.productImage}
-              unoptimized
-            />
-            <div className={styles.productDetails}>
-              <div className={styles.productTitleRow}>
-                <h3>{t(`products.${id}.title`)}</h3>
-                <span>{formatMoney(price, locale)}</span>
-              </div>
-              <span className={styles.metadata}>{t(`products.${id}.meta`)}</span>
-              <p>{t(`products.${id}.description`)}</p>
-            </div>
-          </Card>
+          <BouquetCard
+            key={id}
+            href={previewBouquetHref(id)}
+            image={image}
+            title={bouquets(`${id}.title`)}
+            meta={bouquets(`${id}.meta`)}
+            description={bouquets(`${id}.description`)}
+            priceLabel={formatMoney(price, locale)}
+          />
         ))}
       </div>
       <div className={styles.twoColumns}>
@@ -86,18 +85,25 @@ export function ReferenceComponents() {
           </fieldset>
           <fieldset className={styles.fieldset}>
             <legend>{t('sizes')}</legend>
-            <div className={styles.optionSizeGrid}>
-              {(['petite', 'standard', 'grand'] as const).map((id) => (
-                <OptionCard
-                  key={id}
-                  name="preview-size"
-                  value={id}
-                  defaultChecked={id === 'standard'}
-                  label={t(`size.${id}.title`)}
-                  description={t(`size.${id}.description`)}
-                />
-              ))}
-            </div>
+            <BouquetSizeChoices
+              name="playbook-bouquet-size"
+              value={size}
+              onChange={setSize}
+              priceLabels={{
+                petite: `+${formatMoney(builderSizePrices.petite, locale)}`,
+                standard: `+${formatMoney(builderSizePrices.standard, locale)}`,
+                grand: `+${formatMoney(builderSizePrices.grand, locale)}`,
+              }}
+            />
+          </fieldset>
+          <fieldset className={styles.fieldset}>
+            <legend>{detail('presentation')}</legend>
+            <BouquetPresentationChoices
+              name="playbook-bouquet-presentation"
+              value={presentation}
+              onChange={setPresentation}
+              vasePriceLabel={`+${formatMoney(previewVasePrice, locale)}`}
+            />
           </fieldset>
         </Card>
         <Card>

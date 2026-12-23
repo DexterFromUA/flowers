@@ -6,6 +6,7 @@
   --layout-control-height-sm: 2.5rem;
   --layout-control-height-lg: 3.25rem;
   --layout-dialog-width: 32rem;
+  --layout-auth-width: 28rem;
   --layout-drawer-width: 28rem;
   --layout-toast-width: 22rem;
   --layout-icon-size: 1.25rem;
@@ -14,6 +15,7 @@
   --layout-card-padding: clamp(var(--space-4), 3vw, var(--space-6));
   --layout-grid-gutter: var(--space-6);
   --layout-header-height: 5rem;
+  --layout-brand-logo-width: clamp(9rem, 14vw, 11rem);
   --layout-thumbnail-size: 5rem;
   --layout-stepper-button-size: 1.75rem;
   --border-width: 1px;

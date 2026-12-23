@@ -1,4 +1,5 @@
 export const shopBrand = {
-  name: 'Kōra Florals',
+  name: 'Oasis',
+  logo: '/brand/oasis.svg',
   copyrightYear: 2026,
 } as const;

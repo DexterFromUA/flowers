@@ -2,10 +2,11 @@
 
 import { Suspense } from 'react';
 import { useTranslations } from 'next-intl';
-import { Flower2 } from 'lucide-react';
+import { UserRound } from 'lucide-react';
 import { Drawer } from '@/shared/ui/Drawer';
 import { ButtonLink } from '@/shared/ui/ButtonLink';
 import { LanguageSwitcher } from '@/shared/i18n/LanguageSwitcher';
+import { usePathname } from '@/shared/i18n/navigation';
 import { ShopNavigation } from '../ShopNavigation';
 import { shopBrand } from '@/shared/config/brand';
 import styles from './MobileMenuDrawer.module.css';
@@ -18,6 +19,7 @@ export function MobileMenuDrawer({
   onOpenChange: (open: boolean) => void;
 }) {
   const t = useTranslations('shop.layout');
+  const profileActive = usePathname() === '/profile';
   const close = () => onOpenChange(false);
   return (
     <Drawer
@@ -27,9 +29,13 @@ export function MobileMenuDrawer({
       title={shopBrand.name}
       footer={
         <div className={styles.footer}>
-          <ButtonLink href="/#collection" onClick={close}>
-            <Flower2 className={styles.icon} aria-hidden="true" />
-            {t('orderSameDay')}
+          <ButtonLink
+            href={profileActive ? '/profile' : '/auth'}
+            aria-current={profileActive ? 'page' : undefined}
+            onClick={close}
+          >
+            <UserRound className={styles.icon} aria-hidden="true" />
+            {t('account')}
           </ButtonLink>
           <Suspense>
             <LanguageSwitcher onNavigate={close} />

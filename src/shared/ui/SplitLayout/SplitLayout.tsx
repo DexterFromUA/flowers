@@ -4,7 +4,7 @@ import styles from './SplitLayout.module.css';
 export type SplitLayoutProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
   primary: ReactNode;
   secondary: ReactNode;
-  ratio?: 'equal' | 'primary-wide' | 'secondary-wide';
+  ratio?: 'equal' | 'primary-wide' | 'secondary-wide' | 'primary-two-thirds';
 };
 
 export function SplitLayout({

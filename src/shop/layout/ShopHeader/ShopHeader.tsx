@@ -2,11 +2,12 @@
 
 import { Suspense } from 'react';
 import { useTranslations } from 'next-intl';
-import { Flower2, Menu, ShoppingBag } from 'lucide-react';
+import { Menu, ShoppingBag, UserRound } from 'lucide-react';
 import { Container } from '@/shared/ui/Container';
 import { ButtonLink } from '@/shared/ui/ButtonLink';
 import { IconButton } from '@/shared/ui/IconButton';
 import { LanguageSwitcher } from '@/shared/i18n/LanguageSwitcher';
+import { usePathname } from '@/shared/i18n/navigation';
 import { BrandMark } from '../BrandMark';
 import { ShopNavigation } from '../ShopNavigation';
 import styles from './ShopHeader.module.css';
@@ -25,6 +26,7 @@ export function ShopHeader({
   sticky = true,
 }: ShopHeaderProps) {
   const t = useTranslations('shop.layout');
+  const profileActive = usePathname() === '/profile';
 
   return (
     <header className={styles.header} data-sticky={sticky || undefined}>
@@ -49,9 +51,16 @@ export function ShopHeader({
               <LanguageSwitcher compact />
             </Suspense>
           </div>
-          <ButtonLink className={styles.sameDay} href="/#collection" variant="outline" size="sm">
-            <Flower2 className={styles.icon} aria-hidden="true" />
-            {t('orderSameDay')}
+          <ButtonLink
+            className={styles.account}
+            href={profileActive ? '/profile' : '/auth'}
+            aria-current={profileActive ? 'page' : undefined}
+            variant="outline"
+            size="sm"
+            aria-label={t('account')}
+          >
+            <UserRound className={styles.icon} aria-hidden="true" />
+            <span className={styles.accountLabel}>{t('account')}</span>
           </ButtonLink>
           <IconButton
             variant="outline"

@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, type ComponentPropsWithRef, type ReactNode } from 'react';
+import { fieldDescriptionIds } from '../Field/Field';
 import styles from './OptionCard.module.css';
 
 export type OptionCardProps = Omit<ComponentPropsWithRef<'input'>, 'type'> & {
@@ -33,7 +34,10 @@ export function OptionCard({
         className={styles.input}
         id={inputId}
         type="radio"
-        aria-describedby={description ? `${inputId}-description` : props['aria-describedby']}
+        aria-labelledby={
+          props['aria-labelledby'] ?? (props['aria-label'] ? undefined : `${inputId}-label`)
+        }
+        aria-describedby={fieldDescriptionIds(inputId, { description }, props['aria-describedby'])}
       />
       {leading && (
         <span className={styles.leading} aria-hidden="true">
@@ -41,7 +45,9 @@ export function OptionCard({
         </span>
       )}
       <span className={styles.content}>
-        <span className={styles.label}>{label}</span>
+        <span className={styles.label} id={`${inputId}-label`}>
+          {label}
+        </span>
         {description && (
           <span className={styles.description} id={`${inputId}-description`}>
             {description}

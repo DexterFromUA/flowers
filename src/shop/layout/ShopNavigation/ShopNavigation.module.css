@@ -17,6 +17,13 @@
 .navigation a:hover {
   color: var(--color-text-primary);
 }
+.navigation a[aria-current] {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-highlight);
+  text-decoration-thickness: var(--focus-ring-width);
+  text-underline-offset: var(--space-2);
+}
 .navigation[data-direction='vertical'] {
   flex-direction: column;
   align-items: stretch;

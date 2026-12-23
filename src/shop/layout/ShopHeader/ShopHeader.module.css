@@ -32,8 +32,12 @@
 .mobileMenu[data-size] {
   display: none;
 }
-.sameDay {
+.account {
   white-space: nowrap;
+}
+.account[aria-current='page'] {
+  background: var(--color-highlight-soft);
+  border-color: var(--color-accent);
 }
 .cartButton {
   position: relative;
@@ -74,7 +78,7 @@
 
 @container (max-width: 40rem) {
   .desktopLanguage,
-  .sameDay[data-size] {
+  .accountLabel {
     display: none;
   }
   .inner {
@@ -83,5 +87,25 @@
   }
   .inner > a {
     justify-self: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .account[data-size] {
+    inline-size: var(--layout-control-height-sm);
+    padding-inline: 0;
+    flex: none;
+  }
+}
+
+@container (min-width: 22.5rem) and (max-width: 40rem) {
+  .inner {
+    --layout-brand-logo-width: clamp(8rem, 35cqw, 9rem);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .mobileMenu[data-size] {
+    justify-self: start;
+  }
+  .actions {
+    justify-self: end;
   }
 }

@@ -30,6 +30,7 @@ export interface CartDrawerProps {
   onQuantityChange?: (id: string, quantity: number) => void;
   onRemove?: (id: string) => void;
   onCheckout?: () => void;
+  onContinueShopping?: () => void;
 }
 
 export function CartDrawer({
@@ -42,6 +43,7 @@ export function CartDrawer({
   onQuantityChange,
   onRemove,
   onCheckout,
+  onContinueShopping,
 }: CartDrawerProps) {
   const t = useTranslations('shop.layout.cart');
   const count = items.reduce((total, item) => total + item.quantity, 0);
@@ -73,7 +75,14 @@ export function CartDrawer({
             <Button size="lg" onClick={onCheckout} disabled={!onCheckout}>
               {t('proceed')} · {summary.total}
             </Button>
-            <Button variant="ghost" size="sm" onClick={close}>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                close();
+                onContinueShopping?.();
+              }}
+            >
               {t('continueShopping')}
             </Button>
           </div>
@@ -87,7 +96,7 @@ export function CartDrawer({
           </div>
           <h3>{t('emptyTitle')}</h3>
           <p>{t('emptyDescription')}</p>
-          <ButtonLink href="/#collection" onClick={close}>
+          <ButtonLink href="/bouquets" onClick={close}>
             {t('continueShopping')}
           </ButtonLink>
         </div>

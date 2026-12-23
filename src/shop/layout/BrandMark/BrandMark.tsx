@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Link } from '@/shared/i18n/navigation';
 import { shopBrand } from '@/shared/config/brand';
 import styles from './BrandMark.module.css';
@@ -19,8 +20,21 @@ export function BrandMark({
       className={styles.brand}
       onClick={onNavigate}
     >
-      <span className={styles.dot} aria-hidden="true" />
-      <span>{shopBrand.name}</span>
+      {inverse ? (
+        <>
+          <span className={styles.dot} aria-hidden="true" />
+          <span>{shopBrand.name}</span>
+        </>
+      ) : (
+        <Image
+          src={shopBrand.logo}
+          alt={shopBrand.name}
+          width={3140}
+          height={752}
+          className={styles.logo}
+          unoptimized
+        />
+      )}
     </Link>
   );
 }
