@@ -66,14 +66,16 @@ src/
 
 ## Команды
 
-| Команда          | Назначение                  |
-| ---------------- | --------------------------- |
-| `yarn dev`       | Локальный сервер разработки |
-| `yarn lint`      | ESLint                      |
-| `yarn typecheck` | Проверка TypeScript         |
-| `yarn format`    | Форматирование кода         |
-| `yarn test`      | Vitest                      |
-| `yarn test:e2e`  | Playwright                  |
-| `yarn build`     | Production-сборка           |
+| Команда          | Назначение                                          |
+| ---------------- | --------------------------------------------------- |
+| `yarn dev`       | Локальный сервер разработки                         |
+| `yarn lint`      | ESLint                                              |
+| `yarn typecheck` | Проверка TypeScript                                 |
+| `yarn format`    | Форматирование кода                                 |
+| `yarn test`      | Vitest                                              |
+| `yarn test:e2e`  | Playwright                                          |
+| `yarn build`     | Production-сборка                                   |
+| `yarn build:cf`  | Сборка Next.js для Workers через OpenNext           |
+| `yarn deploy:cf` | Публикация собранного Worker `flowers` в production |
 
 Для E2E-тестов потребуется установка браузера командой `yarn playwright install chromium`. На начальном этапе тестовые сценарии еще не написаны.

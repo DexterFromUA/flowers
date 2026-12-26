@@ -10,6 +10,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cf": "opennextjs-cloudflare build",
+    "deploy:cf": "opennextjs-cloudflare deploy",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
@@ -40,6 +42,7 @@
   },
   "devDependencies": {
     "@formatjs/icu-messageformat-parser": "^3.5.23",
+    "@opennextjs/cloudflare": "1.21.2",
     "@playwright/test": "^1.56.0",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
@@ -48,6 +51,7 @@
     "eslint-config-next": "16.5.3",
     "prettier": "^3.0.0",
     "typescript": "^5.9.3",
-    "vitest": "^4.0.0"
+    "vitest": "^4.0.0",
+    "wrangler": "4.177.0"
   }
 }

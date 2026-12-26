@@ -1,4 +1,7 @@
 .next/
+.open-next/
+.wrangler/
+.dev.vars*
 .yarn/
 node_modules/
 out/
