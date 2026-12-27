@@ -2,11 +2,12 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Flower, MovementKind } from '@/domains/stock/stock';
+import type { Flower, MovementKind, StockBatch } from '@/domains/stock/stock';
 import { formatMoney, formatNumber } from '@/shared/lib/formatters';
 import { Drawer } from '@/shared/ui/Drawer';
 import { Button } from '@/shared/ui/Button';
 import { Badge } from '@/shared/ui/Badge';
+import { FlowerBatches } from './FlowerBatches';
 import { FlowerHistory } from './FlowerHistory';
 import styles from './Stock.module.css';
 import workspace from '@/crm/workspace/Workspace.module.css';
@@ -18,6 +19,7 @@ export function FlowerDetails({
   onEdit,
   onMove,
   onArchive,
+  onConfirmCost,
 }: {
   client: SupabaseClient;
   flower: Flower;
@@ -25,6 +27,7 @@ export function FlowerDetails({
   onEdit: () => void;
   onMove: (kind: MovementKind) => void;
   onArchive: () => void;
+  onConfirmCost: (batch: StockBatch) => void;
 }) {
   const t = useTranslations('crm.stock');
   const locale = useLocale();
@@ -113,6 +116,12 @@ export function FlowerDetails({
             <dd>{formatNumber(flower.minimum, locale)}</dd>
           </div>
         </dl>
+        <FlowerBatches
+          key={'batches-' + flower.version}
+          client={client}
+          flowerId={flower.id}
+          onConfirmCost={onConfirmCost}
+        />
         <FlowerHistory key={flower.version} client={client} flowerId={flower.id} />
       </div>
     </Drawer>

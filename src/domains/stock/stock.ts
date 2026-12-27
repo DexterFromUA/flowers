@@ -30,6 +30,29 @@ const summarySchema = z.object({
   reserved: z.number().int().nonnegative(),
   low: z.number().int().nonnegative(),
 });
+export const batchSchema = z.object({
+  id: z.uuid(),
+  sequence: z.number().int().safe(),
+  flower_id: z.uuid(),
+  source_movement_id: z.uuid().nullable(),
+  received_date: z.string(),
+  initial_quantity: z.number().int().positive(),
+  quantity: z.number().int().nonnegative(),
+  reserved: z.number().int().nonnegative(),
+  unit_cost: z.number().int().nullable(),
+  legacy: z.boolean(),
+  cost_confirmed_at: z.string().nullable(),
+  cost_comment: z.string(),
+});
+export type StockBatch = z.infer<typeof batchSchema>;
+const allocationSchema = z.object({
+  batch_id: z.uuid(),
+  batch_sequence: z.number().int().safe(),
+  received_date: z.string(),
+  quantity_delta: z.number().int(),
+  unit_cost: z.number().int().nullable(),
+  migrated: z.boolean(),
+});
 const movementSchema = z.object({
   id: z.uuid(),
   sequence: z.number().int().safe(),
@@ -40,6 +63,7 @@ const movementSchema = z.object({
   unit_cost: z.number().int().nullable(),
   operation_date: z.string(),
   created_at: z.string(),
+  allocations: z.array(allocationSchema),
   reason: z.enum(['delivery', 'wilted', 'damaged', 'other', 'count']),
   comment: z.string(),
 });
@@ -52,6 +76,7 @@ export type MovementInput = {
   reason: StockMovement['reason'];
   comment: string;
   expected_version: number;
+  batch_id?: string | null;
 };
 export const stockPageSize = 25;
 
@@ -140,16 +165,10 @@ export async function recordMovement(
   return flowerSchema.parse(data);
 }
 export async function flowerHistory(client: SupabaseClient, flowerId: string, before?: number) {
-  let query = client
-    .from('stock_movements')
-    .select(
-      'id,sequence,kind,quantity_before,quantity_after,delta,unit_cost,operation_date,created_at,reason,comment',
-    )
-    .eq('flower_id', flowerId)
-    .order('sequence', { ascending: false })
-    .limit(stockPageSize + 1);
-  if (before !== undefined) query = query.lt('sequence', before);
-  const { data, error } = await query;
+  const { data, error } = await client.rpc('read_stock_history', {
+    target_flower: flowerId,
+    before_sequence: before ?? null,
+  });
   if (error) throw error;
   const rows = z.array(movementSchema).parse(data);
   return { items: rows.slice(0, stockPageSize), hasMore: rows.length > stockPageSize };
@@ -157,11 +176,68 @@ export async function flowerHistory(client: SupabaseClient, flowerId: string, be
 
 export function stockError(
   error: unknown,
-): 'conflict' | 'insufficient' | 'archivedError' | 'saveFailed' {
+):
+  | 'conflict'
+  | 'insufficient'
+  | 'archivedError'
+  | 'saveFailed'
+  | 'batchRequired'
+  | 'batchDate'
+  | 'batchMissing' {
   const message =
     error && typeof error === 'object' && 'message' in error ? String(error.message) : '';
+  if (message === 'stock_batch_required') return 'batchRequired';
+  if (message === 'stock_batch_date') return 'batchDate';
+  if (message === 'stock_batch_missing') return 'batchMissing';
+  if (message === 'stock_batch_balance') return 'conflict';
   if (message === 'stock_conflict') return 'conflict';
   if (message === 'stock_insufficient') return 'insufficient';
   if (message === 'stock_archived') return 'archivedError';
   return 'saveFailed';
+}
+
+export async function flowerBatches(
+  client: SupabaseClient,
+  flowerId: string,
+  includeEmpty: boolean,
+  after?: StockBatch,
+) {
+  let query = client
+    .from('stock_batches')
+    .select('*')
+    .eq('flower_id', flowerId)
+    .order('received_date')
+    .order('sequence')
+    .limit(stockPageSize + 1);
+  if (!includeEmpty) query = query.gt('quantity', 0);
+  if (after)
+    query = query.or(
+      'received_date.gt.' +
+        after.received_date +
+        ',and(received_date.eq.' +
+        after.received_date +
+        ',sequence.gt.' +
+        after.sequence +
+        ')',
+    );
+  const { data, error } = await query;
+  if (error) throw error;
+  const rows = z.array(batchSchema).parse(data);
+  return { items: rows.slice(0, stockPageSize), hasMore: rows.length > stockPageSize };
+}
+export async function confirmBatchCost(
+  client: SupabaseClient,
+  flower: Flower,
+  batch: StockBatch,
+  cost: number,
+  comment: string,
+) {
+  const { data, error } = await client.rpc('confirm_batch_cost', {
+    target_batch: batch.id,
+    expected_version: flower.version,
+    unit_cost: cost,
+    comment,
+  });
+  if (error) throw error;
+  return flowerSchema.parse(data);
 }

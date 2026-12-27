@@ -8,6 +8,12 @@ describe('regional formatting', () => {
     expect(() => formatMoney(1.5)).toThrow(RangeError);
   });
 
+  it('formats batch costs beyond safe number precision exactly', () => {
+    expect(formatMoney(900719925474099301n, 'en', 'USD')).toBe('$9,007,199,254,740,993.01');
+    expect(formatMoney(-1n, 'en', 'USD')).toBe('-$0.01');
+    expect(formatMoney(12345n, 'en', 'JPY')).toContain('12,345');
+  });
+
   it('uses the hryvnia symbol for Ukrainian monetary values', () => {
     expect(formatMoney(125000, 'uk', 'UAH')).toBe('1\u00a0250,00\u00a0₴');
   });

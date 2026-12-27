@@ -22,17 +22,21 @@ import {
   stockError,
   stockPageSize,
   type Flower,
+  type StockBatch,
   type MovementKind,
 } from '@/domains/stock/stock';
 import { CrmWorkspace, CrmSearch, CrmEmptyResults } from '@/crm/workspace/CrmWorkspace';
 import { FlowerForm } from './FlowerForm';
 import { MovementForm } from './MovementForm';
+import { BatchCostForm } from './BatchCostForm';
 import { FlowerDetails } from './FlowerDetails';
 import styles from './Stock.module.css';
 import workspace from '@/crm/workspace/Workspace.module.css';
 
 type Editor =
-  { mode: 'create' } | { mode: 'details' | 'edit' | 'archive' | MovementKind; flower: Flower };
+  | { mode: 'create' }
+  | { mode: 'batch_cost'; flower: Flower; batch: StockBatch }
+  | { mode: 'details' | 'edit' | 'archive' | MovementKind; flower: Flower };
 type StockResult = Awaited<ReturnType<typeof listFlowers>>;
 
 export function StockPage({ config }: { config: { url: string; publishableKey: string } | null }) {
@@ -333,6 +337,9 @@ export function StockPage({ config }: { config: { url: string; publishableKey: s
               onClose={() => setEditor(null)}
               onEdit={() => setEditor({ mode: 'edit', flower: editor.flower })}
               onMove={(mode) => setEditor({ mode, flower: editor.flower })}
+              onConfirmCost={(batch) =>
+                setEditor({ mode: 'batch_cost', flower: editor.flower, batch })
+              }
               onArchive={() => {
                 setArchiveError(false);
                 setEditor({ mode: 'archive', flower: editor.flower });
@@ -352,6 +359,15 @@ export function StockPage({ config }: { config: { url: string; publishableKey: s
                 onClose={() => setEditor({ mode: 'details', flower: editor.flower })}
               />
             )}
+          {editor?.mode === 'batch_cost' && (
+            <BatchCostForm
+              client={client}
+              flower={editor.flower}
+              batch={editor.batch}
+              onSaved={saved}
+              onClose={() => setEditor({ mode: 'details', flower: editor.flower })}
+            />
+          )}
           {editor?.mode === 'archive' && (
             <Dialog
               open

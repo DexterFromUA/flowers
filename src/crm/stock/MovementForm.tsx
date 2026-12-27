@@ -12,7 +12,8 @@ import {
   type MovementFields,
 } from '@/domains/stock/forms';
 import { recordMovement, stockError, type Flower, type MovementKind } from '@/domains/stock/stock';
-import { formatNumber } from '@/shared/lib/formatters';
+import { useFlowerBatches } from './useFlowerBatches';
+import { formatCalendarDate, formatMoney, formatNumber } from '@/shared/lib/formatters';
 import { Drawer } from '@/shared/ui/Drawer';
 import { Input } from '@/shared/ui/Input';
 import { Select } from '@/shared/ui/Select';
@@ -43,11 +44,13 @@ export function MovementForm({
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<MovementFields>({
     resolver: zodResolver(movementFormSchema),
     defaultValues: {
       kind,
+      batch_id: '',
       amount: kind === 'recount' ? flower.quantity : 1,
       cost: '0.00',
       operation_date: todayInKyiv(),
@@ -55,10 +58,20 @@ export function MovementForm({
       comment: '',
     },
   });
+  const { batches, loading, failed, hasMore, loadMore, retry } = useFlowerBatches(
+    client,
+    flower.id,
+    {
+      includeEmpty: kind === 'recount',
+      enabled: kind !== 'receipt',
+    },
+  );
+  const batchField = register('batch_id');
   async function submit(values: MovementFields) {
     setError(null);
     const movement = {
       kind,
+      batch_id: kind === 'receipt' ? null : values.batch_id || null,
       amount: values.amount,
       unit_cost: kind === 'receipt' ? toMinorUnits(values.cost) : null,
       operation_date: values.operation_date,
@@ -88,7 +101,12 @@ export function MovementForm({
           <Button variant="outline" disabled={isSubmitting} onClick={onClose}>
             {common('cancel')}
           </Button>
-          <Button type="submit" form={formId} loading={isSubmitting}>
+          <Button
+            type="submit"
+            form={formId}
+            loading={isSubmitting}
+            disabled={kind !== 'receipt' && (loading || failed || !batches.length)}
+          >
             {t('record')}
           </Button>
         </div>
@@ -108,6 +126,61 @@ export function MovementForm({
         noValidate
       >
         <fieldset className={styles.form} disabled={isSubmitting}>
+          {kind !== 'receipt' && (
+            <>
+              <Select
+                label={t('batchSelection')}
+                {...batchField}
+                onChange={(event) => {
+                  void batchField.onChange(event);
+                  const batch = batches.find((batch) => batch.id === event.target.value);
+                  if (kind === 'recount' && batch)
+                    setValue('amount', batch.quantity, { shouldValidate: true });
+                }}
+                error={errors.batch_id && t('batchRequired')}
+              >
+                <option value="" disabled={kind === 'recount'}>
+                  {kind === 'write_off' ? t('automaticFifo') : t('chooseBatch')}
+                </option>
+                {batches.map((batch) => (
+                  <option
+                    key={batch.id}
+                    value={batch.id}
+                    disabled={kind === 'write_off' && batch.quantity === batch.reserved}
+                  >
+                    {t('batchOption', {
+                      number: batch.sequence,
+                      date: formatCalendarDate(batch.received_date, locale),
+                      quantity: formatNumber(batch.quantity - batch.reserved, locale),
+                      cost:
+                        batch.unit_cost === null
+                          ? t('unknownCost')
+                          : formatMoney(batch.unit_cost, locale),
+                    })}
+                  </option>
+                ))}
+              </Select>
+              {loading && <p role="status">{common('loading')}</p>}
+              {failed && (
+                <div role="alert">
+                  <p className={styles.error}>{t('batchesFailed')}</p>
+                  <Button variant="outline" onClick={retry}>
+                    {common('retry')}
+                  </Button>
+                </div>
+              )}
+              {!loading && !failed && !batches.length && (
+                <p className={styles.hint}>{t('emptyBatches')}</p>
+              )}
+              {hasMore && !failed && (
+                <Button variant="outline" loading={loading} onClick={loadMore}>
+                  {t('moreBatches')}
+                </Button>
+              )}
+              {kind === 'write_off' && <p className={styles.hint}>{t('fifoDescription')}</p>}
+            </>
+          )}
+
           <Input
             label={kind === 'recount' ? t('actualQuantity') : t('movementQuantity')}
             type="number"

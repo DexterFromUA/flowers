@@ -12,6 +12,7 @@ describe('stock input rules', () => {
     price: '129,95',
   };
   const movement = {
+    batch_id: '10000000-0000-4000-8000-000000000001',
     kind: 'receipt',
     amount: 10,
     cost: '80.05',
@@ -46,6 +47,17 @@ describe('stock input rules', () => {
     expect(
       movementFormSchema.safeParse({ ...movement, kind: 'recount', reason: 'count', amount: 0 })
         .success,
+    ).toBe(false);
+  });
+  it('requires a batch for stocktakes', () => {
+    expect(
+      movementFormSchema.safeParse({
+        ...movement,
+        kind: 'recount',
+        reason: 'count',
+        batch_id: '',
+        comment: 'Counted',
+      }).success,
     ).toBe(false);
   });
   it('requires an explanation for other write-off reasons', () => {

@@ -54,6 +54,7 @@ const calendarDate = z
 export const movementFormSchema = z
   .object({
     kind: z.enum(['receipt', 'write_off', 'recount']),
+    batch_id: z.union([z.uuid(), z.literal('')]).optional(),
     amount: count,
     cost: z.string(),
     operation_date: calendarDate,
@@ -61,6 +62,8 @@ export const movementFormSchema = z
     comment: z.string().trim().max(2000),
   })
   .superRefine((value, context) => {
+    if (value.kind === 'recount' && !value.batch_id)
+      context.addIssue({ code: 'custom', path: ['batch_id'], message: 'required' });
     if (value.kind !== 'recount' && value.amount === 0)
       context.addIssue({ code: 'custom', path: ['amount'], message: 'invalid' });
     if (value.kind === 'receipt' && !moneySchema.safeParse(value.cost).success)
@@ -69,3 +72,9 @@ export const movementFormSchema = z
       context.addIssue({ code: 'custom', path: ['comment'], message: 'invalid' });
   });
 export type MovementFields = z.infer<typeof movementFormSchema>;
+
+export const batchCostFormSchema = z.object({
+  cost: moneySchema,
+  comment: requiredTextSchema.max(2000),
+});
+export type BatchCostFields = z.infer<typeof batchCostFormSchema>;

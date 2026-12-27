@@ -83,11 +83,7 @@ export function FlowerHistory({ client, flowerId }: { client: SupabaseClient; fl
               })}
             </p>
             <p className={workspace.muted}>{t(`reasons.${item.reason}`)}</p>
-            {item.unit_cost !== null && (
-              <p className={workspace.muted}>
-                {t('historyCost', { cost: formatMoney(item.unit_cost, locale) })}
-              </p>
-            )}
+            <MovementAllocations movement={item} />
             {item.comment && <p className={styles.comment}>{item.comment}</p>}
             <p className={workspace.muted}>
               {t('recordedAt', { date: formatDateTime(item.created_at, locale) })}
@@ -124,5 +120,42 @@ export function FlowerHistory({ client, flowerId }: { client: SupabaseClient; fl
         </Button>
       )}
     </section>
+  );
+}
+
+function MovementAllocations({ movement }: { movement: StockMovement }) {
+  const t = useTranslations('crm.stock');
+  const locale = useLocale();
+  if (!movement.allocations.length) return null;
+  const known = movement.allocations.every((allocation) => allocation.unit_cost !== null);
+  const value = movement.allocations.reduce(
+    (total, allocation) =>
+      total + BigInt(Math.abs(allocation.quantity_delta)) * BigInt(allocation.unit_cost ?? 0),
+    0n,
+  );
+  return (
+    <div className={workspace.section}>
+      <ul className={styles.allocations}>
+        {movement.allocations.map((allocation) => (
+          <li key={allocation.batch_id} className={styles.allocation}>
+            <strong>{t('batchNumber', { number: allocation.batch_sequence })}</strong>
+            <span>{formatCalendarDate(allocation.received_date, locale)}</span>
+            <span>
+              {t('allocationDetail', {
+                quantity: formatNumber(Math.abs(allocation.quantity_delta), locale),
+                cost:
+                  allocation.unit_cost === null
+                    ? t('unknownCost')
+                    : formatMoney(allocation.unit_cost, locale),
+              })}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p>{t('movementValue', { cost: known ? formatMoney(value, locale) : t('unknownCost') })}</p>
+      {movement.allocations.some((allocation) => allocation.migrated) && (
+        <p className={workspace.muted}>{t('reconstructedAllocations')}</p>
+      )}
+    </div>
   );
 }

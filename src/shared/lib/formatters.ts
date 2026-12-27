@@ -2,11 +2,11 @@ import { parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js'
 import { region, type Locale } from '@/shared/config/region';
 
 export function formatMoney(
-  minorUnits: number,
+  minorUnits: number | bigint,
   locale: Locale = region.defaultLocale,
   currency: string = region.currency,
 ): string {
-  if (!Number.isSafeInteger(minorUnits))
+  if (typeof minorUnits === 'number' && !Number.isSafeInteger(minorUnits))
     throw new RangeError('Money must use integer minor units.');
 
   const formatter = new Intl.NumberFormat(locale, {
@@ -16,7 +16,16 @@ export function formatMoney(
     currencyDisplay: currency.toUpperCase() === 'UAH' ? 'narrowSymbol' : 'symbol',
   });
   const digits = formatter.resolvedOptions().maximumFractionDigits;
-  return formatter.format(minorUnits / 10 ** (digits ?? 0));
+  if (typeof minorUnits === 'number') return formatter.format(minorUnits / 10 ** (digits ?? 0));
+  const scale = 10n ** BigInt(digits ?? 0);
+  const absolute = minorUnits < 0n ? -minorUnits : minorUnits;
+  const whole = absolute / scale;
+  const signedWhole = minorUnits < 0n ? (whole === 0n ? -0 : -whole) : whole;
+  const fraction = String(absolute % scale).padStart(digits ?? 0, '0');
+  return formatter
+    .formatToParts(signedWhole)
+    .map((part) => (part.type === 'fraction' ? fraction : part.value))
+    .join('');
 }
 
 export function formatNumber(
