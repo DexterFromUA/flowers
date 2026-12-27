@@ -9,10 +9,13 @@ import { IconButton } from '@/shared/ui/IconButton';
 import { LanguageSwitcher } from '@/shared/i18n/LanguageSwitcher';
 import { usePathname } from '@/shared/i18n/navigation';
 import { BrandMark } from '../BrandMark';
+import type { ShopNavigationItem } from '../navigation';
 import { ShopNavigation } from '../ShopNavigation';
 import styles from './ShopHeader.module.css';
 
 export interface ShopHeaderProps {
+  navigation?: readonly ShopNavigationItem[];
+
   onMenuOpen: () => void;
   onCartOpen: () => void;
   cartCount?: number;
@@ -20,6 +23,7 @@ export interface ShopHeaderProps {
 }
 
 export function ShopHeader({
+  navigation,
   onMenuOpen,
   onCartOpen,
   cartCount = 0,
@@ -44,7 +48,7 @@ export function ShopHeader({
         </IconButton>
         <BrandMark />
         <div className={styles.desktopNavigation}>
-          <ShopNavigation key={pathname} />
+          <ShopNavigation items={navigation} key={pathname} />
         </div>
         <div className={styles.actions}>
           <div className={styles.desktopLanguage}>

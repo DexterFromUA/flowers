@@ -28,7 +28,16 @@ import { FilterGroup } from '@/shared/ui/FilterGroup';
 import { IconButton } from '@/shared/ui/IconButton';
 import { SplitLayout } from '@/shared/ui/SplitLayout';
 import { previewBouquets } from '@/shop/catalog/previewBouquets';
-import { CategoryEditor, type MenuEntry } from './CategoryEditor';
+import { CategoryEditor } from './CategoryEditor';
+import { useToast } from '@/shared/ui/Toast';
+import {
+  saveSection,
+  sections,
+  type MenuEntry,
+  type MenuData,
+  type MenuSection,
+} from '@/domains/menu/menu';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { MenuPreview } from './MenuPreview';
 import styles from './CategoriesPage.module.css';
 
@@ -39,22 +48,26 @@ const photos: Record<string, StaticImageData> = {
   vases: previewBouquets.sage.image,
   dried: previewBouquets.dried.image,
 };
-type MenuGroup = {
-  id: keyof typeof groupIcons;
-  label: keyof typeof groupIcons;
-  entries: MenuEntry[];
-};
 type Panel = 'categories' | 'menu';
 type Editor =
   { mode: 'category' | 'link'; entry?: MenuEntry } | { mode: 'remove'; entry: MenuEntry };
 
-export function CategoriesPage({ initialGroups }: { initialGroups: MenuGroup[] }) {
+export function CategoriesPage({
+  initialMenu,
+  client,
+}: {
+  initialMenu: MenuData;
+  client: SupabaseClient;
+}) {
   const t = useTranslations('crm.categories');
   const nav = useTranslations('shop.layout.navigation');
   const common = useTranslations('common');
   const locale = useLocale();
-  const [groups, setGroups] = useState(initialGroups);
-  const [selected, setSelected] = useState<MenuGroup['id']>('compositions');
+  const toast = useToast();
+  const [data, setData] = useState(initialMenu);
+  const [saving, setSaving] = useState(false);
+  const groups = sections.map((id) => ({ id, label: id, entries: data[id] }));
+  const [selected, setSelected] = useState<MenuSection>('compositions');
   const [panel, setPanel] = useState<Panel>('categories');
   const [editor, setEditor] = useState<Editor | null>(null);
   const group = groups.find(({ id }) => id === selected)!;
@@ -65,9 +78,20 @@ export function CategoriesPage({ initialGroups }: { initialGroups: MenuGroup[] }
   const label = (entry: MenuEntry) => (locale === 'uk' ? entry.uk : entry.en);
   const add = () => setEditor({ mode: panel === 'categories' ? 'category' : 'link' });
 
-  function update(entries: MenuEntry[]) {
-    setGroups(groups.map((item) => (item.id === selected ? { ...item, entries } : item)));
-    setEditor(null);
+  async function update(entries: MenuEntry[]) {
+    if (saving) return;
+    setSaving(true);
+    try {
+      setData(await saveSection(client, selected, group.entries, entries));
+      setEditor(null);
+      toast({ variant: 'success', message: t('saved') });
+    } catch (error) {
+      const conflict =
+        error && typeof error === 'object' && 'code' in error && error.code === 'PT409';
+      toast({ variant: 'error', message: conflict ? t('conflict') : t('saveFailed') });
+    } finally {
+      setSaving(false);
+    }
   }
 
   function apply(entry: MenuEntry) {
@@ -94,7 +118,7 @@ export function CategoriesPage({ initialGroups }: { initialGroups: MenuGroup[] }
     rowHeader: true,
     label: panel === 'categories' ? t('category') : t('item'),
     render: (entry) => {
-      const image = photos[entry.id];
+      const image = photos[entry.slug ?? ''];
       const Icon = entry.href ? Link2 : groupIcons[selected];
       return (
         <div className={styles.name}>
@@ -209,7 +233,7 @@ export function CategoriesPage({ initialGroups }: { initialGroups: MenuGroup[] }
 
   return (
     <main>
-      <Container width="crm" className={styles.page}>
+      <Container width="crm" className={styles.page} inert={saving} aria-busy={saving}>
         <div className={styles.groups} role="group" aria-label={t('groups')}>
           {groups.map(({ id, label, entries }) => {
             const Icon = groupIcons[id];
@@ -278,14 +302,13 @@ export function CategoriesPage({ initialGroups }: { initialGroups: MenuGroup[] }
           }
           secondary={<MenuPreview title={groupTitle} items={menu.map(label)} />}
         />
-        <p className={styles.muted}>{t('previewOnly')}</p>
       </Container>
       {editor &&
         (editor.mode === 'remove' ? (
           <Dialog
             open
             onOpenChange={(open) => {
-              if (!open) setEditor(null);
+              if (!open && !saving) setEditor(null);
             }}
             title={editor.entry.href ? t('removeLink') : t('removeCategory')}
             footer={
@@ -294,6 +317,7 @@ export function CategoriesPage({ initialGroups }: { initialGroups: MenuGroup[] }
                   {common('cancel')}
                 </Button>
                 <Button
+                  disabled={saving}
                   variant="danger"
                   onClick={() => update(group.entries.filter(({ id }) => id !== editor.entry.id))}
                 >
@@ -306,11 +330,14 @@ export function CategoriesPage({ initialGroups }: { initialGroups: MenuGroup[] }
           </Dialog>
         ) : (
           <CategoryEditor
+            saving={saving}
             group={groupTitle}
             link={editor.mode === 'link'}
             entry={editor.entry}
             onApply={apply}
-            onClose={() => setEditor(null)}
+            onClose={() => {
+              if (!saving) setEditor(null);
+            }}
           />
         ))}
     </main>

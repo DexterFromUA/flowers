@@ -11,11 +11,11 @@ import styles from './CrmShell.module.css';
 
 const navigation = [
   { id: 'overview', href: '/crm', Icon: LayoutDashboard },
-  { id: 'orders', href: '/crm#orders-queue', Icon: ReceiptText },
-  { id: 'bouquets', href: '/crm#ready-stock', Icon: Flower2 },
+  { id: 'orders', href: '/crm/orders', Icon: ReceiptText },
+  { id: 'bouquets', href: '/crm/bouquets', Icon: Flower2 },
   { id: 'categories', href: '/crm/categories', Icon: LayoutList },
-  { id: 'stock', href: '/crm#stem-alerts', Icon: Leaf },
-  { id: 'deliveries', href: '/crm#orders-queue', Icon: Truck },
+  { id: 'stock', href: '/crm/stock', Icon: Leaf },
+  { id: 'deliveries', href: '/crm/deliveries', Icon: Truck },
 ] as const;
 
 export function CrmSidebar() {

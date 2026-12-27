@@ -166,6 +166,25 @@ export function ComponentShowcase() {
           </div>
         </div>
       </div>
+      <div className={styles.panel}>
+        <h3>{t('sizes')} · Input · Select · Button</h3>
+        {(['sm', 'md', 'lg'] as const).map((size) => (
+          <div key={size} className={styles.controlSizeRow} data-control-size-example={size}>
+            <Input
+              controlSize={size}
+              label={t('form.name')}
+              placeholder={t('form.namePlaceholder')}
+            />
+            <Select controlSize={size} label={t('form.bouquet')} defaultValue="seasonal">
+              <option value="seasonal">{t('form.seasonal')}</option>
+              <option value="roses">{t('form.roses')}</option>
+            </Select>
+            <Button size={size} variant="outline" onClick={() => notify('info')}>
+              {size.toUpperCase()}
+            </Button>
+          </div>
+        ))}
+      </div>
       <div className={styles.twoColumns}>
         <div className={styles.panel}>
           <h3>{t('form.title')}</h3>

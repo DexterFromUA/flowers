@@ -7,14 +7,17 @@ import { Drawer } from '@/shared/ui/Drawer';
 import { ButtonLink } from '@/shared/ui/ButtonLink';
 import { LanguageSwitcher } from '@/shared/i18n/LanguageSwitcher';
 import { usePathname } from '@/shared/i18n/navigation';
+import type { ShopNavigationItem } from '../navigation';
 import { ShopNavigation } from '../ShopNavigation';
 import { shopBrand } from '@/shared/config/brand';
 import styles from './MobileMenuDrawer.module.css';
 
 export function MobileMenuDrawer({
+  navigation,
   open,
   onOpenChange,
 }: {
+  navigation?: readonly ShopNavigationItem[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
@@ -43,7 +46,12 @@ export function MobileMenuDrawer({
         </div>
       }
     >
-      <ShopNavigation key={open ? 'open' : 'closed'} direction="vertical" onNavigate={close} />
+      <ShopNavigation
+        items={navigation}
+        key={open ? 'open' : 'closed'}
+        direction="vertical"
+        onNavigate={close}
+      />
     </Drawer>
   );
 }

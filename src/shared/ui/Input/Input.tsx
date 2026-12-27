@@ -5,7 +5,8 @@ import { Field, fieldDescriptionIds, type FieldLabels } from '../Field/Field';
 import styles from '../Field/Control.module.css';
 import inputStyles from './Input.module.css';
 
-export type InputProps = ComponentPropsWithRef<'input'> & FieldLabels & { leadingIcon?: ReactNode };
+export type InputProps = ComponentPropsWithRef<'input'> &
+  FieldLabels & { leadingIcon?: ReactNode; controlSize?: 'sm' | 'md' | 'lg' };
 
 export function Input({
   id,
@@ -14,6 +15,7 @@ export function Input({
   error,
   className,
   leadingIcon,
+  controlSize = 'md',
   ...props
 }: InputProps) {
   const generatedId = useId();
@@ -23,6 +25,7 @@ export function Input({
     <input
       {...props}
       id={inputId}
+      data-control-size={controlSize}
       className={[styles.control, leadingIcon && inputStyles.withIcon, className]
         .filter(Boolean)
         .join(' ')}

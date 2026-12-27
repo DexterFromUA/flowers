@@ -286,3 +286,11 @@
     overflow-wrap: anywhere;
   }
 }
+
+.access {
+  inline-size: min(100%, 30rem);
+  margin-inline: auto;
+  padding: var(--space-6);
+  display: grid;
+  gap: var(--space-4);
+}

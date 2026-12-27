@@ -8,7 +8,7 @@ export type ShopNavigationItem =
   | { id: string; label: string; href: string; children?: never }
   | { id: string; label: string; activePath?: string; children: readonly ShopNavigationLink[] };
 
-// Preview categories until the CRM provides the menu entries.
+// Offline preview for the playbook and local development without Supabase.
 export const previewShopNavigation = [
   {
     id: 'compositions',

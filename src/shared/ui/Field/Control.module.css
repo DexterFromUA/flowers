@@ -27,3 +27,17 @@
   color: var(--color-text-secondary);
   cursor: not-allowed;
 }
+
+.control[data-control-size] {
+  block-size: var(--layout-control-height);
+  padding-block: var(--space-2);
+}
+.control[data-control-size='sm'] {
+  block-size: var(--layout-control-height-sm);
+  min-block-size: var(--layout-control-height-sm);
+  padding-block: var(--space-1);
+}
+.control[data-control-size='lg'] {
+  block-size: var(--layout-control-height-lg);
+  min-block-size: var(--layout-control-height-lg);
+}

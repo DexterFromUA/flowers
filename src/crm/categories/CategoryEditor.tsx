@@ -1,3 +1,4 @@
+import type { MenuEntry } from '@/domains/menu/menu';
 import { useId } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -18,7 +19,6 @@ const entrySchema = z.object({
   href: z.string(),
 });
 type EntryFields = z.infer<typeof entrySchema>;
-export type MenuEntry = EntryFields & { id: string };
 
 const destinations = [
   { path: '/', label: 'home' },
@@ -29,12 +29,14 @@ const destinations = [
 
 export function CategoryEditor({
   entry,
+  saving,
   group,
   link,
   onApply,
   onClose,
 }: {
   entry?: MenuEntry;
+  saving: boolean;
   group: string;
   link: boolean;
   onApply: (entry: MenuEntry) => void;
@@ -73,7 +75,7 @@ export function CategoryEditor({
           <Button variant="outline" onClick={onClose}>
             {common('cancel')}
           </Button>
-          <Button form={formId} type="submit">
+          <Button form={formId} type="submit" loading={saving}>
             {t('apply')}
           </Button>
         </div>
@@ -83,7 +85,7 @@ export function CategoryEditor({
         id={formId}
         className={styles.form}
         onSubmit={handleSubmit((values) =>
-          onApply({ ...values, id: entry?.id ?? crypto.randomUUID() }),
+          onApply({ ...values, slug: entry?.slug ?? null, id: entry?.id ?? crypto.randomUUID() }),
         )}
         noValidate
       >
@@ -110,7 +112,6 @@ export function CategoryEditor({
         ) : (
           <Checkbox {...register('visible')} label={t('inMenu')} />
         )}
-        <p className={styles.muted}>{t('previewOnly')}</p>
       </form>
     </Drawer>
   );

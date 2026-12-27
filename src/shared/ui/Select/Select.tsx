@@ -4,7 +4,8 @@ import { useId, type ComponentPropsWithRef } from 'react';
 import { Field, fieldDescriptionIds, type FieldLabels } from '../Field/Field';
 import styles from '../Field/Control.module.css';
 
-export type SelectProps = ComponentPropsWithRef<'select'> & FieldLabels;
+export type SelectProps = ComponentPropsWithRef<'select'> &
+  FieldLabels & { controlSize?: 'sm' | 'md' | 'lg' };
 
 export function Select({
   id,
@@ -12,6 +13,7 @@ export function Select({
   description,
   error,
   className,
+  controlSize = 'md',
   children,
   ...props
 }: SelectProps) {
@@ -23,6 +25,7 @@ export function Select({
       <select
         {...props}
         id={inputId}
+        data-control-size={controlSize}
         className={[styles.control, className].filter(Boolean).join(' ')}
         aria-invalid={error ? true : props['aria-invalid']}
         aria-describedby={fieldDescriptionIds(

@@ -21,6 +21,7 @@
 }
 
 .button[data-size='sm'] {
+  padding-block: var(--space-1);
   min-block-size: var(--layout-control-height-sm);
   padding-inline: var(--space-4);
   font-size: var(--font-size-sm);
