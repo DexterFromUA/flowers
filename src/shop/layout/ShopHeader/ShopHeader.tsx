@@ -48,7 +48,9 @@ export function ShopHeader({
         </IconButton>
         <BrandMark />
         <div className={styles.desktopNavigation}>
-          <ShopNavigation items={navigation} key={pathname} />
+          <Suspense>
+            <ShopNavigation items={navigation} key={pathname} />
+          </Suspense>
         </div>
         <div className={styles.actions}>
           <div className={styles.desktopLanguage}>

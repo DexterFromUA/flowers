@@ -12,24 +12,22 @@ import {
   EyeOff,
   Flower2,
   Gift,
-  Link2,
+  LockKeyhole,
   Pencil,
   Plus,
   Trash2,
 } from 'lucide-react';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { Container } from '@/shared/ui/Container';
 import { DataTable, type DataColumn } from '@/shared/ui/DataTable';
 import { Dialog } from '@/shared/ui/Dialog';
-import { EmptyState } from '@/shared/ui/EmptyState';
-import { FilterGroup } from '@/shared/ui/FilterGroup';
 import { IconButton } from '@/shared/ui/IconButton';
 import { SplitLayout } from '@/shared/ui/SplitLayout';
-import { previewBouquets } from '@/shop/catalog/previewBouquets';
-import { CategoryEditor } from './CategoryEditor';
 import { useToast } from '@/shared/ui/Toast';
+import { previewBouquets } from '@/shop/catalog/previewBouquets';
 import {
   saveSection,
   sections,
@@ -37,7 +35,7 @@ import {
   type MenuData,
   type MenuSection,
 } from '@/domains/menu/menu';
-import type { SupabaseClient } from '@supabase/supabase-js';
+import { MenuItemEditor } from './MenuItemEditor';
 import { MenuPreview } from './MenuPreview';
 import styles from './CategoriesPage.module.css';
 
@@ -48,10 +46,7 @@ const photos: Record<string, StaticImageData> = {
   vases: previewBouquets.sage.image,
   dried: previewBouquets.dried.image,
 };
-type Panel = 'categories' | 'menu';
-type Editor =
-  { mode: 'category' | 'link'; entry?: MenuEntry } | { mode: 'remove'; entry: MenuEntry };
-
+type Editor = { mode: 'edit'; entry?: MenuEntry } | { mode: 'remove'; entry: MenuEntry };
 export function CategoriesPage({
   initialMenu,
   client,
@@ -59,143 +54,143 @@ export function CategoriesPage({
   initialMenu: MenuData;
   client: SupabaseClient;
 }) {
-  const t = useTranslations('crm.categories');
-  const nav = useTranslations('shop.layout.navigation');
-  const common = useTranslations('common');
-  const locale = useLocale();
-  const toast = useToast();
+  const t = useTranslations('crm.categories'),
+    nav = useTranslations('shop.layout.navigation'),
+    common = useTranslations('common');
+  const locale = useLocale(),
+    toast = useToast();
   const [data, setData] = useState(initialMenu);
-  const [saving, setSaving] = useState(false);
-  const groups = sections.map((id) => ({ id, label: id, entries: data[id] }));
   const [selected, setSelected] = useState<MenuSection>('compositions');
-  const [panel, setPanel] = useState<Panel>('categories');
+  const [saving, setSaving] = useState(false);
   const [editor, setEditor] = useState<Editor | null>(null);
-  const group = groups.find(({ id }) => id === selected)!;
-  const categories = group.entries.filter((entry) => !entry.href);
-  const menu = group.entries.filter((entry) => entry.visible);
-  const rows = panel === 'categories' ? categories : menu;
-  const groupTitle = nav(group.label);
+  const entries = data[selected];
+  const visible = entries.filter((entry) => entry.visible);
   const label = (entry: MenuEntry) => (locale === 'uk' ? entry.uk : entry.en);
-  const add = () => setEditor({ mode: panel === 'categories' ? 'category' : 'link' });
-
-  async function update(entries: MenuEntry[]) {
+  async function update(next: MenuEntry[]) {
     if (saving) return;
     setSaving(true);
     try {
-      setData(await saveSection(client, selected, group.entries, entries));
+      setData(await saveSection(client, selected, entries, next));
       setEditor(null);
       toast({ variant: 'success', message: t('saved') });
     } catch (error) {
-      const conflict =
-        error && typeof error === 'object' && 'code' in error && error.code === 'PT409';
-      toast({ variant: 'error', message: conflict ? t('conflict') : t('saveFailed') });
+      const message =
+        error && typeof error === 'object' && 'message' in error ? String(error.message) : '';
+      toast({
+        variant: 'error',
+        message:
+          message === 'menu_slug_taken'
+            ? t('slugTaken')
+            : message === 'menu_conflict'
+              ? t('conflict')
+              : message === 'menu_default_protected'
+                ? t('defaultProtected')
+                : t('saveFailed'),
+      });
     } finally {
       setSaving(false);
     }
   }
-
   function apply(entry: MenuEntry) {
-    update(
-      group.entries.some((item) => item.id === entry.id)
-        ? group.entries.map((item) => (item.id === entry.id ? entry : item))
-        : [...group.entries, entry],
+    void update(
+      entries.some((item) => item.id === entry.id)
+        ? entries.map((item) => (item.id === entry.id ? entry : item))
+        : [...entries, entry],
     );
   }
-
   function move(entry: MenuEntry, offset: number) {
-    const next = [...group.entries];
-    const target = menu[menu.indexOf(entry) + offset];
-    if (!target) return;
-    const from = next.indexOf(entry);
-    const to = next.indexOf(target);
+    const from = entries.indexOf(entry),
+      to = from + offset;
+    const target = entries[to];
+    if (entry.isDefault || !target || target.isDefault) return;
+    const next = [...entries];
     next[from] = target;
     next[to] = entry;
-    update(next);
+    void update(next);
   }
-
-  const nameColumn: DataColumn<MenuEntry> = {
-    id: 'name',
-    rowHeader: true,
-    label: panel === 'categories' ? t('category') : t('item'),
-    render: (entry) => {
-      const image = photos[entry.slug ?? ''];
-      const Icon = entry.href ? Link2 : groupIcons[selected];
-      return (
-        <div className={styles.name}>
-          {image ? (
-            <Image
-              width={48}
-              height={48}
-              src={image}
-              alt=""
-              unoptimized
-              className={styles.thumbnail}
-            />
-          ) : (
-            <span className={styles.placeholder}>
-              <Icon aria-hidden="true" />
-            </span>
-          )}
-          <div className={styles.copy}>
-            <span>{label(entry)}</span>
-            <span className={styles.muted} lang={locale === 'uk' ? 'en' : 'uk'}>
-              {locale === 'uk' ? entry.en : entry.uk}
-            </span>
-          </div>
-        </div>
-      );
-    },
-  };
-
-  const middleColumn: DataColumn<MenuEntry> =
-    panel === 'categories'
-      ? {
-          id: 'visibility',
-          label: t('visibility'),
-          render: (entry) => (
-            <Badge variant={entry.visible ? 'botanical' : 'neutral'}>
-              {entry.visible ? t('shown') : t('hidden')}
-            </Badge>
-          ),
-        }
-      : {
-          id: 'order',
-          label: t('order'),
-          render: (entry) => (
-            <div className={styles.tools}>
-              <IconButton
-                variant="ghost"
-                size="sm"
-                aria-label={t('up', { name: label(entry) })}
-                disabled={entry === menu[0]}
-                onClick={() => move(entry, -1)}
-              >
-                <ArrowUp aria-hidden="true" />
-              </IconButton>
-              <IconButton
-                variant="ghost"
-                size="sm"
-                aria-label={t('down', { name: label(entry) })}
-                disabled={entry === menu.at(-1)}
-                onClick={() => move(entry, 1)}
-              >
-                <ArrowDown aria-hidden="true" />
-              </IconButton>
+  const columns: DataColumn<MenuEntry>[] = [
+    {
+      id: 'name',
+      rowHeader: true,
+      label: t('item'),
+      render: (entry) => {
+        const image = photos[entry.slug ?? ''];
+        const Icon = entry.isDefault ? LockKeyhole : groupIcons[selected];
+        return (
+          <div className={styles.name}>
+            {image ? (
+              <Image
+                width={48}
+                height={48}
+                src={image}
+                alt=""
+                unoptimized
+                className={styles.thumbnail}
+              />
+            ) : (
+              <span className={styles.placeholder}>
+                <Icon aria-hidden="true" />
+              </span>
+            )}
+            <div className={styles.copy}>
+              <span>{label(entry)}</span>
+              <span className={styles.muted} lang={locale === 'uk' ? 'en' : 'uk'}>
+                {locale === 'uk' ? entry.en : entry.uk}
+              </span>
             </div>
-          ),
-        };
-
-  const actionsColumn: DataColumn<MenuEntry> = {
-    id: 'actions',
-    label: t('actions'),
-    render: (entry) => {
-      const visibilityLabel = entry.visible
-        ? t('hide', { name: label(entry) })
-        : t('show', { name: label(entry) });
-      const VisibilityIcon = entry.visible ? Eye : EyeOff;
-      return (
-        <div className={styles.actions}>
-          {!entry.href && (
+          </div>
+        );
+      },
+    },
+    {
+      id: 'visibility',
+      label: t('visibility'),
+      render: (entry) => (
+        <Badge variant={entry.visible ? 'botanical' : 'neutral'}>
+          {entry.visible ? t('shown') : t('hidden')}
+        </Badge>
+      ),
+    },
+    {
+      id: 'order',
+      label: t('order'),
+      render: (entry) =>
+        entry.isDefault ? (
+          <span className={styles.muted}>{t('fixedFirst')}</span>
+        ) : (
+          <div className={styles.tools}>
+            <IconButton
+              size="sm"
+              variant="ghost"
+              aria-label={t('up', { name: label(entry) })}
+              disabled={entry === entries[1]}
+              onClick={() => move(entry, -1)}
+            >
+              <ArrowUp aria-hidden="true" />
+            </IconButton>
+            <IconButton
+              size="sm"
+              variant="ghost"
+              aria-label={t('down', { name: label(entry) })}
+              disabled={entry === entries.at(-1)}
+              onClick={() => move(entry, 1)}
+            >
+              <ArrowDown aria-hidden="true" />
+            </IconButton>
+          </div>
+        ),
+    },
+    {
+      id: 'actions',
+      label: t('actions'),
+      render: (entry) => {
+        if (entry.isDefault) return <Badge>{t('standard')}</Badge>;
+        const VisibilityIcon = entry.visible ? Eye : EyeOff;
+        const visibilityLabel = entry.visible
+          ? t('hide', { name: label(entry) })
+          : t('show', { name: label(entry) });
+        return (
+          <div className={styles.actions}>
             <IconButton
               size="sm"
               variant="ghost"
@@ -205,17 +200,15 @@ export function CategoriesPage({
             >
               <VisibilityIcon aria-hidden="true" />
             </IconButton>
-          )}
-          <IconButton
-            size="sm"
-            variant="ghost"
-            aria-label={t('edit', { name: label(entry) })}
-            title={t('edit', { name: label(entry) })}
-            onClick={() => setEditor({ mode: entry.href ? 'link' : 'category', entry })}
-          >
-            <Pencil aria-hidden="true" />
-          </IconButton>
-          {(panel === 'categories' || entry.href) && (
+            <IconButton
+              size="sm"
+              variant="ghost"
+              aria-label={t('edit', { name: label(entry) })}
+              title={t('edit', { name: label(entry) })}
+              onClick={() => setEditor({ mode: 'edit', entry })}
+            >
+              <Pencil aria-hidden="true" />
+            </IconButton>
             <IconButton
               size="sm"
               variant="ghost"
@@ -225,17 +218,16 @@ export function CategoriesPage({
             >
               <Trash2 aria-hidden="true" />
             </IconButton>
-          )}
-        </div>
-      );
+          </div>
+        );
+      },
     },
-  };
-
+  ];
   return (
     <main>
       <Container width="crm" className={styles.page} inert={saving} aria-busy={saving}>
         <div className={styles.groups} role="group" aria-label={t('groups')}>
-          {groups.map(({ id, label, entries }) => {
+          {sections.map((id) => {
             const Icon = groupIcons[id];
             return (
               <Button
@@ -249,12 +241,9 @@ export function CategoriesPage({
                   <Icon strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <span className={styles.copy}>
-                  <span className={styles.title}>{nav(label)}</span>
+                  <span className={styles.title}>{nav(id)}</span>
                   <span className={styles.muted}>
-                    {t('counts', {
-                      categories: entries.filter((entry) => !entry.href).length,
-                      items: entries.filter((entry) => entry.visible).length,
-                    })}
+                    {t('counts', { items: data[id].filter((entry) => entry.visible).length })}
                   </span>
                 </span>
                 {id === selected && <Check className={styles.check} aria-hidden="true" />}
@@ -268,78 +257,60 @@ export function CategoriesPage({
           primary={
             <Card className={styles.tableCard}>
               <div className={styles.toolbar}>
-                <FilterGroup
-                  label={t('panel')}
-                  value={panel}
-                  options={[
-                    { value: 'categories', label: t('categories') },
-                    { value: 'menu', label: t('menu') },
-                  ]}
-                  onChange={setPanel}
-                />
-                <Button size="sm" onClick={add}>
+                <h2 className={styles.title}>{t('menu')}</h2>
+                <Button size="sm" onClick={() => setEditor({ mode: 'edit' })}>
                   <Plus aria-hidden="true" className={styles.icon} />
-                  {panel === 'categories' ? t('newCategory') : t('newLink')}
+                  {t('newItem')}
                 </Button>
               </div>
-              {rows.length ? (
-                <DataTable
-                  label={t(panel)}
-                  rows={rows}
-                  rowKey={({ id }) => id}
-                  columns={[nameColumn, middleColumn, actionsColumn]}
-                />
-              ) : (
-                <div className={styles.empty}>
-                  <EmptyState
-                    title={t('emptyTitle')}
-                    description={t('emptyDescription')}
-                    icon={<Flower2 aria-hidden="true" />}
-                  />
-                </div>
-              )}
+              <DataTable
+                label={t('menu')}
+                rows={entries}
+                rowKey={(entry) => entry.id}
+                columns={columns}
+              />
             </Card>
           }
-          secondary={<MenuPreview title={groupTitle} items={menu.map(label)} />}
+          secondary={<MenuPreview title={nav(selected)} items={visible.map(label)} />}
         />
+        <p className={styles.muted}>{t('standardHint')}</p>
       </Container>
-      {editor &&
-        (editor.mode === 'remove' ? (
-          <Dialog
-            open
-            onOpenChange={(open) => {
-              if (!open && !saving) setEditor(null);
-            }}
-            title={editor.entry.href ? t('removeLink') : t('removeCategory')}
-            footer={
-              <>
-                <Button variant="outline" onClick={() => setEditor(null)}>
-                  {common('cancel')}
-                </Button>
-                <Button
-                  disabled={saving}
-                  variant="danger"
-                  onClick={() => update(group.entries.filter(({ id }) => id !== editor.entry.id))}
-                >
-                  {t('delete')}
-                </Button>
-              </>
-            }
-          >
-            {t('confirm', { name: label(editor.entry) })}
-          </Dialog>
-        ) : (
-          <CategoryEditor
-            saving={saving}
-            group={groupTitle}
-            link={editor.mode === 'link'}
-            entry={editor.entry}
-            onApply={apply}
-            onClose={() => {
-              if (!saving) setEditor(null);
-            }}
-          />
-        ))}
+      {editor?.mode === 'remove' && (
+        <Dialog
+          open
+          title={t('removeItem')}
+          onOpenChange={(open) => {
+            if (!open && !saving) setEditor(null);
+          }}
+          footer={
+            <>
+              <Button variant="outline" disabled={saving} onClick={() => setEditor(null)}>
+                {common('cancel')}
+              </Button>
+              <Button
+                variant="danger"
+                loading={saving}
+                onClick={() => void update(entries.filter((entry) => entry.id !== editor.entry.id))}
+              >
+                {t('delete')}
+              </Button>
+            </>
+          }
+        >
+          {t('confirm', { name: label(editor.entry) })}
+        </Dialog>
+      )}
+      {editor?.mode === 'edit' && (
+        <MenuItemEditor
+          saving={saving}
+          group={nav(selected)}
+          entry={editor.entry}
+          onApply={apply}
+          onClose={() => {
+            if (!saving) setEditor(null);
+          }}
+        />
+      )}
     </main>
   );
 }

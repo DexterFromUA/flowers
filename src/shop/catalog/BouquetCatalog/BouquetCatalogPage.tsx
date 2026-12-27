@@ -1,5 +1,6 @@
+import type { MenuEntry, MenuSection } from '@/domains/menu/menu';
 import { Sparkles, Truck } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Badge } from '@/shared/ui/Badge';
 import { ButtonLink } from '@/shared/ui/ButtonLink';
 import { Card } from '@/shared/ui/Card';
@@ -7,19 +8,46 @@ import { Section } from '@/shared/ui/Section';
 import { CatalogGrid } from './CatalogGrid';
 import styles from './BouquetCatalog.module.css';
 
-export function BouquetCatalogPage() {
+export function BouquetCatalogPage({
+  items,
+  selectedId,
+  section,
+}: {
+  items: MenuEntry[];
+  selectedId: string;
+  section: MenuSection;
+}) {
   const t = useTranslations('shop.catalog');
+  const nav = useTranslations('shop.layout.navigation');
+  const locale = useLocale();
+  const selected = items.find((item) => item.id === selectedId);
+  const title =
+    selected && !selected.isDefault
+      ? locale === 'uk'
+        ? selected.uk
+        : selected.en
+      : section === 'compositions'
+        ? t('title')
+        : nav(section);
+  const description =
+    selected && !selected.isDefault
+      ? t('menuDescription', { name: title })
+      : section === 'compositions'
+        ? t('description')
+        : t(`sectionDescriptions.${section}`);
 
   return (
     <main id="top">
       <Section className={styles.introSection} aria-labelledby="catalog-title">
         <div className={styles.intro}>
           <div className={styles.introCopy}>
-            <Badge variant="botanical">{t('label')}</Badge>
+            <Badge variant="botanical">
+              {section === 'compositions' ? t('label') : nav(section)}
+            </Badge>
             <h1 id="catalog-title" className={styles.title}>
-              {t('title')}
+              {title}
             </h1>
-            <p>{t('description')}</p>
+            <p>{description}</p>
           </div>
           <Card className={styles.deliveryCard}>
             <Truck className={styles.deliveryIcon} aria-hidden="true" strokeWidth={1.5} />
@@ -30,7 +58,7 @@ export function BouquetCatalogPage() {
           </Card>
         </div>
       </Section>
-      <CatalogGrid />
+      <CatalogGrid items={items} selectedId={selectedId} section={section} />
       <Section className={styles.customSection} aria-labelledby="custom-title">
         <Card variant="highlight" className={styles.customBanner}>
           <div className={styles.customCopy}>

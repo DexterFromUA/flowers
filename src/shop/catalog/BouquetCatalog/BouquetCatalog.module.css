@@ -145,3 +145,18 @@
     inline-size: 100%;
   }
 }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.filter[data-variant='outline'] {
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+.filter[data-variant='outline']:hover {
+  color: var(--color-text-primary);
+  background: var(--color-highlight-soft);
+}

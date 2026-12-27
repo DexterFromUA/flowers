@@ -11,6 +11,8 @@ const entry = z.object({
   en: z.string(),
   href: z.string(),
   visible: z.boolean(),
+  isDefault: z.boolean(),
+  aliases: z.array(z.string()).default([]),
 });
 const menu = z.object({
   compositions: z.array(entry).default([]),
@@ -43,4 +45,11 @@ export async function saveSection(
   });
   if (error) throw error;
   return menu.parse(data);
+}
+
+export function menuItemHref(section: MenuSection, slug?: string | null) {
+  const base = section === 'compositions' ? '/bouquets' : '/bouquets?section=' + section;
+  return slug
+    ? base + (section === 'compositions' ? '?' : '&') + 'item=' + encodeURIComponent(slug)
+    : base;
 }

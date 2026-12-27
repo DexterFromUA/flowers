@@ -26,18 +26,18 @@ export function MenuPreview({ title, items }: { title: string; items: string[] }
           />
           <span>
             {title}
-            <ChevronUp className={styles.icon} aria-hidden="true" />
+            {items.length > 1 && <ChevronUp className={styles.icon} aria-hidden="true" />}
           </span>
         </div>
         <div className={styles.scene}>
           <Image src={hero} fill unoptimized alt="" className={styles.hero} />
-          <ul className={styles.dropdown}>
-            {items.length ? (
-              items.map((label, i) => <li key={i}>{label}</li>)
-            ) : (
-              <li>{t('emptyMenu')}</li>
-            )}
-          </ul>
+          {items.length > 1 && (
+            <ul className={styles.dropdown}>
+              {items.map((label, i) => (
+                <li key={i}>{label}</li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </Card>

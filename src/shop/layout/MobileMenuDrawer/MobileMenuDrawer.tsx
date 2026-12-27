@@ -46,12 +46,14 @@ export function MobileMenuDrawer({
         </div>
       }
     >
-      <ShopNavigation
-        items={navigation}
-        key={open ? 'open' : 'closed'}
-        direction="vertical"
-        onNavigate={close}
-      />
+      <Suspense>
+        <ShopNavigation
+          items={navigation}
+          key={open ? 'open' : 'closed'}
+          direction="vertical"
+          onNavigate={close}
+        />
+      </Suspense>
     </Drawer>
   );
 }

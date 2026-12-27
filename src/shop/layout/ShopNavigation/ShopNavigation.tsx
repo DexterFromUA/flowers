@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { ChevronDown } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/shared/i18n/navigation';
@@ -21,6 +22,9 @@ export function ShopNavigation({
 }) {
   const t = useTranslations('shop.layout');
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const section = searchParams.get('section') ?? 'compositions';
+  const selectedItem = searchParams.get('item') ?? searchParams.get('category');
   const showToast = useToast();
   const navigationId = useId();
   const ref = useRef<HTMLElement>(null);
@@ -54,6 +58,16 @@ export function ShopNavigation({
     document.addEventListener('pointerdown', dismissOutside);
     return () => document.removeEventListener('pointerdown', dismissOutside);
   }, [openGroup]);
+
+  function isCurrent(href: string) {
+    const [path, query] = href.split('?');
+    if (pathname !== path) return false;
+    if (path !== '/bouquets') return true;
+    const params = new URLSearchParams(query);
+    return (
+      (params.get('section') ?? 'compositions') === section && params.get('item') === selectedItem
+    );
+  }
 
   function navigate() {
     setOpenGroup(null);
@@ -91,7 +105,7 @@ export function ShopNavigation({
                   className={styles.trigger}
                   href={item.href}
                   onClick={navigate}
-                  aria-current={pathname === item.href ? 'page' : undefined}
+                  aria-current={isCurrent(item.href) ? 'page' : undefined}
                 >
                   {item.label}
                 </Link>
@@ -100,10 +114,13 @@ export function ShopNavigation({
           }
 
           const expanded = openGroup?.id === item.id;
-          const active = Boolean(
-            item.activePath &&
-            (pathname === item.activePath || pathname.startsWith(`${item.activePath}/`)),
-          );
+          const active =
+            pathname === '/bouquets'
+              ? item.id === section
+              : Boolean(
+                  item.activePath &&
+                  (pathname === item.activePath || pathname.startsWith(`${item.activePath}/`)),
+                );
           const triggerId = `${navigationId}-${item.id}-trigger`;
           const menuId = `${navigationId}-${item.id}-menu`;
 
@@ -161,7 +178,7 @@ export function ShopNavigation({
                         className={styles.dropdownItem}
                         href={child.href}
                         onClick={navigate}
-                        aria-current={pathname === child.href ? 'page' : undefined}
+                        aria-current={isCurrent(child.href) ? 'page' : undefined}
                       >
                         {child.label}
                       </Link>

@@ -101,3 +101,11 @@ export function isPreviewBouquetId(id: string): id is PreviewBouquetId {
 export function previewBouquetHref(id: PreviewBouquetId) {
   return `/bouquets/${id}`;
 }
+
+// Local product associations for the existing catalog design examples.
+export const previewMenuBouquets: Record<string, readonly PreviewBouquetId[]> = {
+  signature: ['blush', 'garden', 'terracotta'],
+  mono: ['blush', 'ivory'],
+  vases: ['garden', 'sage', 'terracotta'],
+  dried: ['dried'],
+};
