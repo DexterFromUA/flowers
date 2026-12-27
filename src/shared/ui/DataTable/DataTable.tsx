@@ -14,11 +14,13 @@ export function DataTable<T>({
   columns,
   rows,
   rowKey,
+  onRowClick,
 }: {
   label: string;
   columns: readonly DataColumn<T>[];
   rows: readonly T[];
   rowKey: (row: T) => Key;
+  onRowClick?: (row: T) => void;
 }) {
   return (
     <div className={styles.scroller} tabIndex={0} role="region" aria-label={label}>
@@ -34,7 +36,38 @@ export function DataTable<T>({
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={rowKey(row)}>
+            <tr
+              key={rowKey(row)}
+              data-interactive={onRowClick ? true : undefined}
+              tabIndex={onRowClick ? 0 : undefined}
+              onClick={
+                onRowClick
+                  ? (event) => {
+                      if (
+                        event.target instanceof Element &&
+                        event.target.closest(
+                          'a, button, input, select, textarea, [role="button"], [role="link"], [contenteditable="true"]',
+                        )
+                      )
+                        return;
+                      onRowClick(row);
+                    }
+                  : undefined
+              }
+              onKeyDown={
+                onRowClick
+                  ? (event) => {
+                      if (
+                        event.target !== event.currentTarget ||
+                        (event.key !== 'Enter' && event.key !== ' ')
+                      )
+                        return;
+                      event.preventDefault();
+                      onRowClick(row);
+                    }
+                  : undefined
+              }
+            >
               {columns.map(({ id, render, className, rowHeader }) =>
                 rowHeader ? (
                   <th key={id} scope="row" className={className}>

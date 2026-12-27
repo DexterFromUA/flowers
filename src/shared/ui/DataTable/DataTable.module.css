@@ -12,6 +12,7 @@
   background: var(--color-surface-muted);
 }
 .table thead th {
+  text-align: start;
   padding: var(--space-3);
   border-block-end: var(--border-width) solid var(--color-border);
   color: var(--color-text-secondary);
@@ -39,4 +40,15 @@
 .table tr > :last-child {
   padding-inline-end: var(--space-5);
   text-align: end;
+}
+
+.table tbody tr[data-interactive] {
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--easing-standard);
+}
+.table tbody tr[data-interactive]:is(:hover, :focus-visible) {
+  background: var(--color-surface-muted);
+}
+.table tbody tr[data-interactive]:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-width));
 }

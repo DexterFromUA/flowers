@@ -211,6 +211,7 @@ export function StockPage({ config }: { config: { url: string; publishableKey: s
               <DataTable
                 label={t('title')}
                 rows={result.items}
+                onRowClick={(flower) => setEditor({ mode: 'details', flower })}
                 rowKey={(flower) => flower.id}
                 columns={[
                   {
@@ -219,12 +220,7 @@ export function StockPage({ config }: { config: { url: string; publishableKey: s
                     rowHeader: true,
                     render: (flower) => (
                       <>
-                        <button
-                          className={workspace.orderLink}
-                          onClick={() => setEditor({ mode: 'details', flower })}
-                        >
-                          {locale === 'uk' ? flower.name_uk : flower.name_en}
-                        </button>
+                        <span>{locale === 'uk' ? flower.name_uk : flower.name_en}</span>
                         {(flower.variety || flower.color) && (
                           <span className={styles.itemMeta}>
                             {[flower.variety, flower.color].filter(Boolean).join(' · ')}

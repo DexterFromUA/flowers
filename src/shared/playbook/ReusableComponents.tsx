@@ -87,6 +87,7 @@ export function ReusableComponents() {
         <DataTable
           label={orders('title')}
           rows={visibleRows}
+          onRowClick={({ id }) => toast({ variant: 'info', message: bouquets(`${id}.title`) })}
           rowKey={({ id }) => id}
           columns={[
             {

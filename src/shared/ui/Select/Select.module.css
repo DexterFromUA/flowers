@@ -1,0 +1,22 @@
+.wrapper {
+  position: relative;
+  display: grid;
+  min-inline-size: 0;
+}
+.select[data-control-size] {
+  appearance: none;
+  padding-inline-end: calc(var(--space-4) + var(--layout-icon-size) + var(--space-2));
+}
+.indicator {
+  position: absolute;
+  inset-inline-end: var(--space-4);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  inline-size: var(--layout-icon-size);
+  block-size: var(--layout-icon-size);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+.select:disabled + .indicator {
+  opacity: var(--opacity-disabled);
+}
