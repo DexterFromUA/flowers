@@ -53,5 +53,16 @@ export function getStorageConfig() {
     throw new Error('Complete the Cloudflare R2 environment configuration.');
   }
 
-  return { accountId, bucketName, accessKeyId, secretAccessKey, publicBaseUrl };
+  return z
+    .object({
+      accountId: z.string().regex(/^[a-f0-9]{32}$/),
+      bucketName: z.string().regex(/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/),
+      accessKeyId: z.string().min(1),
+      secretAccessKey: z.string().min(1),
+      publicBaseUrl: z.url({ protocol: /^https$/ }).refine((value) => {
+        const url = new URL(value);
+        return !url.username && !url.password && !url.search && !url.hash;
+      }),
+    })
+    .parse({ accountId, bucketName, accessKeyId, secretAccessKey, publicBaseUrl });
 }

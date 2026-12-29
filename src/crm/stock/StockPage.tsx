@@ -11,7 +11,6 @@ import { DataTable } from '@/shared/ui/DataTable';
 import { Dialog } from '@/shared/ui/Dialog';
 import { Select } from '@/shared/ui/Select';
 import { EmptyState } from '@/shared/ui/EmptyState';
-import { MetricCard } from '@/shared/ui/MetricCard';
 import { FilterGroup } from '@/shared/ui/FilterGroup';
 import { useToast } from '@/shared/ui/Toast';
 import { formatMoney, formatNumber } from '@/shared/lib/formatters';
@@ -26,6 +25,7 @@ import {
   type MovementKind,
 } from '@/domains/stock/stock';
 import { CrmWorkspace, CrmSearch, CrmEmptyResults } from '@/crm/workspace/CrmWorkspace';
+import { CrmPageActions } from '@/crm/layout/CrmPageActions';
 import { FlowerForm } from './FlowerForm';
 import { MovementForm } from './MovementForm';
 import { BatchCostForm } from './BatchCostForm';
@@ -119,46 +119,34 @@ export function StockPage({ config }: { config: { url: string; publishableKey: s
       setArchiving(false);
     }
   }
-  const summary = result?.summary;
   return (
-    <CrmWorkspace description={t('description')} preview={false}>
+    <CrmWorkspace preview={false}>
       {!client ? (
         <Card>
           <p role="alert">{t('notConfigured')}</p>
         </Card>
       ) : (
         <>
-          <div className={workspace.metrics}>
-            <MetricCard
-              label={t('total')}
-              value={summary ? formatNumber(summary.quantity, locale) : '—'}
-            />
-            <MetricCard
-              label={t('reserved')}
-              value={summary ? formatNumber(summary.reserved, locale) : '—'}
-            />
-            <MetricCard
-              label={t('needsRestock')}
-              value={summary ? formatNumber(summary.low, locale) : '—'}
-            />
-          </div>
-          <div className={workspace.intro}>
-            <Button onClick={() => setEditor({ mode: 'create' })}>
-              <Plus aria-hidden="true" className={styles.icon} />
-              {t('newFlower')}
-            </Button>
-            <Button
-              variant="outline"
-              disabled={loading || stale}
-              onClick={() => setRevision((value) => value + 1)}
-            >
-              <RefreshCw aria-hidden="true" className={styles.icon} />
-              {t('refresh')}
-            </Button>
-          </div>
-          <Card className={workspace.tableCard} aria-busy={loading || stale}>
+          <CrmPageActions>
+            <div className={styles.actions}>
+              <Button onClick={() => setEditor({ mode: 'create' })}>
+                <Plus aria-hidden="true" />
+                {t('newFlower')}
+              </Button>
+              <Button
+                variant="outline"
+                disabled={loading || stale}
+                onClick={() => setRevision((value) => value + 1)}
+              >
+                <RefreshCw aria-hidden="true" />
+                {t('refresh')}
+              </Button>
+            </div>
+          </CrmPageActions>
+          <Card layout="flush" aria-busy={loading || stale}>
             <div className={workspace.toolbar}>
               <CrmSearch
+                hideLabel
                 value={query}
                 onChange={(value) => {
                   setQuery(value);
@@ -166,9 +154,23 @@ export function StockPage({ config }: { config: { url: string; publishableKey: s
                 }}
                 label={t('search')}
               />
+              <FilterGroup
+                size="md"
+                label={t('filter')}
+                value={status}
+                onChange={(value) => {
+                  setStatus(value);
+                  setPage(0);
+                }}
+                options={[
+                  { value: 'active', label: t('active') },
+                  { value: 'low', label: t('low') },
+                  { value: 'archived', label: t('archived') },
+                ]}
+              />
               <div className={styles.filters}>
                 <Select
-                  label={t('type')}
+                  aria-label={t('type')}
                   value={kind}
                   onChange={(event) => {
                     setKind(event.target.value as typeof kind);
@@ -182,20 +184,6 @@ export function StockPage({ config }: { config: { url: string; publishableKey: s
                     </option>
                   ))}
                 </Select>
-                <FilterGroup
-                  size="md"
-                  label={t('filter')}
-                  value={status}
-                  onChange={(value) => {
-                    setStatus(value);
-                    setPage(0);
-                  }}
-                  options={[
-                    { value: 'active', label: t('active') },
-                    { value: 'low', label: t('low') },
-                    { value: 'archived', label: t('archived') },
-                  ]}
-                />
               </div>
             </div>
             {failed ? (

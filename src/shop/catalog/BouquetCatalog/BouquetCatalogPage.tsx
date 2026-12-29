@@ -1,4 +1,5 @@
 import type { MenuEntry, MenuSection } from '@/domains/menu/menu';
+import type { PublicComposition } from '@/domains/compositions/compositions';
 import { Sparkles, Truck } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Badge } from '@/shared/ui/Badge';
@@ -12,10 +13,16 @@ export function BouquetCatalogPage({
   items,
   selectedId,
   section,
+  live,
+  loadFailed,
+  page,
 }: {
   items: MenuEntry[];
   selectedId: string;
   section: MenuSection;
+  live: { total: number; items: PublicComposition[] } | null;
+  loadFailed: boolean;
+  page: number;
 }) {
   const t = useTranslations('shop.catalog');
   const nav = useTranslations('shop.layout.navigation');
@@ -58,7 +65,14 @@ export function BouquetCatalogPage({
           </Card>
         </div>
       </Section>
-      <CatalogGrid items={items} selectedId={selectedId} section={section} />
+      <CatalogGrid
+        items={items}
+        selectedId={selectedId}
+        section={section}
+        live={live}
+        loadFailed={loadFailed}
+        page={page}
+      />
       <Section className={styles.customSection} aria-labelledby="custom-title">
         <Card variant="highlight" className={styles.customBanner}>
           <div className={styles.customCopy}>

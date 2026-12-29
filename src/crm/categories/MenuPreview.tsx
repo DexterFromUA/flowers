@@ -9,7 +9,7 @@ import styles from './CategoriesPage.module.css';
 export function MenuPreview({ title, items }: { title: string; items: string[] }) {
   const t = useTranslations('crm.categories');
   return (
-    <Card className={styles.preview}>
+    <Card>
       <h2 className={styles.title}>
         <Eye aria-hidden="true" className={styles.icon} />
         {t('preview')}

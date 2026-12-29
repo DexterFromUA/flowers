@@ -6,7 +6,7 @@ import { Badge, type BadgeProps } from '@/shared/ui/Badge';
 import styles from './BouquetCard.module.css';
 
 interface BouquetCardContent {
-  image: StaticImageData;
+  image: StaticImageData | string;
   title: string;
   meta?: string;
   description?: string;
@@ -31,7 +31,14 @@ export function BouquetCard(props: BouquetCardProps) {
 
   const media = (
     <>
-      <Image src={image} alt={title} className={styles.image} unoptimized />
+      <Image
+        src={image}
+        alt={title}
+        width={typeof image === 'string' ? 720 : undefined}
+        height={typeof image === 'string' ? 960 : undefined}
+        className={styles.image}
+        unoptimized
+      />
       {catalog && (
         <Badge variant={props.availability.variant} className={styles.availability}>
           {props.availability.label}

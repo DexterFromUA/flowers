@@ -27,6 +27,12 @@
   font-size: var(--font-size-sm);
 }
 
+.button > svg {
+  inline-size: var(--layout-icon-size);
+  block-size: var(--layout-icon-size);
+  flex: none;
+}
+
 .button[data-size='lg'] {
   min-block-size: var(--layout-control-height-lg);
   padding-inline: var(--space-6);

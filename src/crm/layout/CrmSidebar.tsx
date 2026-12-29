@@ -26,7 +26,7 @@ export function CrmSidebar() {
     <aside className={styles.sidebar} aria-label={t('navigation')}>
       <div className={styles.sidebarContent}>
         <div className={styles.brandRow}>
-          <Link href="/crm" aria-label={shopBrand.name} className={styles.logoLink}>
+          <Link href="/" aria-label={shopBrand.name} className={styles.logoLink}>
             <Image
               src={shopBrand.logo}
               alt={shopBrand.name}
@@ -50,9 +50,7 @@ export function CrmSidebar() {
                 <Icon className={styles.icon} aria-hidden="true" strokeWidth={1.75} />
                 <span>{t(`sections.${id}`)}</span>
               </span>
-              {id === 'orders' && (
-                <Badge className={styles.navCount}>{previewMetrics.pending}</Badge>
-              )}
+              {id === 'orders' && <Badge variant="brand">{previewMetrics.pending}</Badge>}
             </Link>
           ))}
         </nav>

@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 
-export const flowerKinds = ['flower', 'foliage', 'dried'] as const;
+export const flowerKinds = ['flower', 'foliage', 'dried', 'sweet', 'gift', 'material'] as const;
 export const movementKinds = ['receipt', 'write_off', 'recount'] as const;
 export type MovementKind = (typeof movementKinds)[number];
 export const flowerSchema = z.object({

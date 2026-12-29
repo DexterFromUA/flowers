@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kōra Florals Admin — Create Bouquet &amp; Gift</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Admin Sidebar (Sibling Shell Parity) -->
+    <aside aria-label="Admin navigation" class="w-full lg:w-64 lg:min-h-screen bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between shrink-0">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="#top" class="flex items-center gap-gutter-sm">
+            <span class="w-3 h-3 rounded-full bg-light-secondary border border-light-primary inline-block" aria-hidden="true"></span>
+            <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">Kōra Florals</span>
+          </a>
+          <span class="rounded-full bg-light-secondary-container border border-light-outline-variant px-2.5 py-0.5 font-label text-label-sm text-light-on-secondary-container uppercase" data-design-text-token="label-sm">
+            Admin
+          </span>
+        </div>
+
+        <nav aria-label="Admin sections" class="flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a
+            href="#top"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Overview</span>
+            </span>
+          </a>
+
+          <a
+            href="#top"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg">Orders</span>
+            </span>
+            <span class="rounded-full bg-light-primary text-light-on-primary px-2 py-0.5 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14</span>
+          </a>
+
+          <a
+            href="#top"
+            aria-current="page"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-2.5 font-label text-label-lg shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_florist</span>
+              <span data-design-text-token="label-lg">Bouquets</span>
+            </span>
+          </a>
+
+          <a
+            href="#composition-section"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+              <span data-design-text-token="label-lg">Stems &amp; Stock</span>
+            </span>
+          </a>
+
+          <a
+            href="#delivery-section"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+              <span data-design-text-token="label-lg">Deliveries</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-xs p-gutter-lg border-t border-light-outline-variant">
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">412 Mercer St</span>
+        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Open · Cutoff 14:00</span>
+      </div>
+    </aside>
+
+    <!-- Main Admin Creation Workspace -->
+    <div id="top" class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant min-h-20 py-3 px-5 md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Create bouquet or gift</h1>
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Catalog · Ready-for-delivery &amp; custom</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button
+            type="button"
+            id="save-draft-btn"
+            class="hidden sm:inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container shrink-0"
+          >
+            <span data-design-text-token="label-lg">Save draft</span>
+          </button>
+
+          <button
+            type="submit"
+            form="create-product-form"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md md:px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container shrink-0"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">publish</span>
+            <span data-design-text-token="label-lg">Publish</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-5 md:p-gutter-xl">
+        <form id="create-product-form" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left 8 Cols: Creation Form Sections -->
+          <div class="xl:col-span-8 flex flex-col gap-gutter-lg">
+
+            <!-- Publish Confirmation Banner (Hidden until submit) -->
+            <div id="publish-banner" class="rounded-md bg-light-tertiary-container border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md" hidden>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-on-tertiary-container" aria-hidden="true">check_circle</span>
+                <span id="publish-banner-text" class="font-body text-body-md text-light-on-tertiary-container" data-design-text-token="body-md">
+                  Published to Ready-for-Delivery Shop.
+                </span>
+              </div>
+            </div>
+
+            <!-- 1. Category & Basic Details -->
+            <section class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">1. Category &amp; details</h2>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Choose whether you are creating a fresh bouquet, candy bouquet, or gift arrangement.</span>
+              </div>
+
+              <!-- Item Type Pills -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Product type</span>
+                <div role="radiogroup" aria-label="Product type" class="flex flex-wrap gap-gutter-sm">
+                  <button type="button" data-type="Fresh Bouquet" class="type-pill rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Fresh Bouquet</span>
+                  </button>
+                  <button type="button" data-type="Candy Bouquet" aria-checked="true" class="type-pill rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Candy &amp; Sweet Bouquet</span>
+                  </button>
+                  <button type="button" data-type="Vase Arrangement" class="type-pill rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Vase Arrangement</span>
+                  </button>
+                  <button type="button" data-type="Dried Botanical" class="type-pill rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Dried Botanical</span>
+                  </button>
+                  <button type="button" data-type="Gift Box" class="type-pill rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Gift Box &amp; Add-on</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Title & Description -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Product title</span>
+                <input
+                  id="product-title-input"
+                  type="text"
+                  value="Truffle &amp; Blush Rose Bouquet"
+                  required
+                  class="w-full rounded-full bg-light-surface border border-light-outline-variant px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                >
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Short description</span>
+                <textarea
+                  id="product-desc-input"
+                  rows="3"
+                  class="w-full rounded-md bg-light-surface border border-light-outline-variant px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                >Artisan hazelnut chocolate truffles, blush garden roses, and dried baby’s breath wrapped in unbleached linen.</textarea>
+              </label>
+            </section>
+
+            <!-- 2. Stems, Candies & Materials Composition -->
+            <section id="composition-section" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">2. Stems, sweets &amp; wrap</h2>
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">List the exact stems, confections, or vessels included for florist prep.</span>
+                </div>
+                <button
+                  type="button"
+                  id="add-ingredient-btn"
+                  class="self-start sm:self-auto shrink-0 inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-label text-label-lg text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change"
+                >
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-lg">Add item</span>
+                </button>
+              </div>
+
+              <div id="ingredients-list" class="flex flex-col gap-gutter-sm">
+                <div class="ingredient-row grid grid-cols-12 gap-gutter-sm items-center">
+                  <input type="text" value="Artisan Hazelnut Truffles" aria-label="Item name" class="col-span-7 rounded-full bg-light-surface border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <input type="number" value="12" min="1" aria-label="Quantity" class="col-span-2 rounded-full bg-light-surface border border-light-outline-variant px-gutter-sm py-2.5 font-body text-body-md text-light-on-surface tabular-nums text-center focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <select aria-label="Unit" class="col-span-2 rounded-full bg-light-surface border border-light-outline-variant px-gutter-sm py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option selected>pcs</option>
+                    <option>stems</option>
+                    <option>set</option>
+                  </select>
+                  <button type="button" aria-label="Remove item" class="remove-row-btn col-span-1 inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-secondary-container hover:text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+                  </button>
+                </div>
+
+                <div class="ingredient-row grid grid-cols-12 gap-gutter-sm items-center">
+                  <input type="text" value="Blush Garden Rose" aria-label="Item name" class="col-span-7 rounded-full bg-light-surface border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <input type="number" value="5" min="1" aria-label="Quantity" class="col-span-2 rounded-full bg-light-surface border border-light-outline-variant px-gutter-sm py-2.5 font-body text-body-md text-light-on-surface tabular-nums text-center focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <select aria-label="Unit" class="col-span-2 rounded-full bg-light-surface border border-light-outline-variant px-gutter-sm py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option>pcs</option>
+                    <option selected>stems</option>
+                    <option>set</option>
+                  </select>
+                  <button type="button" aria-label="Remove item" class="remove-row-btn col-span-1 inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-secondary-container hover:text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+                  </button>
+                </div>
+
+                <div class="ingredient-row grid grid-cols-12 gap-gutter-sm items-center">
+                  <input type="text" value="Unbleached Linen &amp; Silk Ribbon" aria-label="Item name" class="col-span-7 rounded-full bg-light-surface border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <input type="number" value="1" min="1" aria-label="Quantity" class="col-span-2 rounded-full bg-light-surface border border-light-outline-variant px-gutter-sm py-2.5 font-body text-body-md text-light-on-surface tabular-nums text-center focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <select aria-label="Unit" class="col-span-2 rounded-full bg-light-surface border border-light-outline-variant px-gutter-sm py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option>pcs</option>
+                    <option>stems</option>
+                    <option selected>set</option>
+                  </select>
+                  <button type="button" aria-label="Remove item" class="remove-row-btn col-span-1 inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-secondary-container hover:text-light-on-surface">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. Pricing, Stock & Delivery Settings -->
+            <section id="delivery-section" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">3. Pricing &amp; delivery stock</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Price ($)</span>
+                  <input
+                    id="product-price-input"
+                    type="number"
+                    value="110"
+                    min="1"
+                    required
+                    class="w-full rounded-full bg-light-surface border border-light-outline-variant px-gutter-md py-3 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                  >
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Ready-today qty</span>
+                  <input
+                    id="product-stock-input"
+                    type="number"
+                    value="8"
+                    min="0"
+                    class="w-full rounded-full bg-light-surface border border-light-outline-variant px-gutter-md py-3 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                  >
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Catalog SKU</span>
+                  <input
+                    type="text"
+                    value="KF-CANDY-04"
+                    class="w-full rounded-full bg-light-surface border border-light-outline-variant px-gutter-md py-3 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                  >
+                </label>
+              </div>
+
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input id="ready-today-toggle" type="checkbox" checked class="h-5 w-5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Available for same-day local courier (cutoff 14:00)</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" checked class="h-5 w-5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Include complimentary handwritten cotton card option</span>
+                </label>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Right 4 Cols: Media Selector & Live Shop Card Preview -->
+          <div class="xl:col-span-4 flex flex-col gap-gutter-lg">
+
+            <!-- Studio Photo Picker -->
+            <section class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Studio photo</h2>
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">photo_camera</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-gutter-xs">
+                <button type="button" data-img="../../images/bouquet_candy_gift.jpg" class="photo-thumb rounded-DEFAULT overflow-hidden border-2 border-light-primary aspect-[3/4]">
+                  <img src="../../images/bouquet_candy_gift.jpg" alt="Candy &amp; rose bouquet" class="w-full h-full object-cover">
+                </button>
+                <button type="button" data-img="../../images/bouquet_blush_peony.jpg" class="photo-thumb rounded-DEFAULT overflow-hidden border border-light-outline-variant aspect-[3/4]">
+                  <img src="../../images/bouquet_blush_peony.jpg" alt="Blush peony bouquet" class="w-full h-full object-cover">
+                </button>
+                <button type="button" data-img="../../images/hero_floral_bouquet.jpg" class="photo-thumb rounded-DEFAULT overflow-hidden border border-light-outline-variant aspect-[3/4]">
+                  <img src="../../images/hero_floral_bouquet.jpg" alt="Rosewood ceramic arrangement" class="w-full h-full object-cover">
+                </button>
+                <button type="button" data-img="../../images/bouquet_dried_wreath.jpg" class="photo-thumb rounded-DEFAULT overflow-hidden border border-light-outline-variant aspect-[3/4]">
+                  <img src="../../images/bouquet_dried_wreath.jpg" alt="Dried bundle" class="w-full h-full object-cover">
+                </button>
+              </div>
+            </section>
+
+            <!-- Live Storefront Card Preview -->
+            <section class="rounded-md bg-light-surface-container border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Live shop preview</span>
+                <span id="preview-type-label" class="font-label text-label-sm text-light-primary uppercase" data-design-text-token="label-sm">Candy Bouquet</span>
+              </div>
+
+              <article class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+                <div class="relative overflow-hidden rounded-DEFAULT bg-light-secondary-container">
+                  <img
+                    id="preview-image"
+                    src="../../images/bouquet_candy_gift.jpg"
+                    alt="Live bouquet preview"
+                    class="w-full aspect-[3/4] object-cover"
+                  >
+                  <span id="preview-badge" class="absolute top-3 left-3 rounded-full bg-light-tertiary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-tertiary-container uppercase" data-design-text-token="label-sm">
+                    Ready today
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs px-gutter-xs">
+                  <div class="flex items-baseline justify-between gap-gutter-sm">
+                    <h3 id="preview-title" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Truffle &amp; Blush Rose Bouquet</h3>
+                    <span id="preview-price" class="font-title text-title-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="title-lg">$110</span>
+                  </div>
+                  <p id="preview-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Artisan hazelnut chocolate truffles, blush garden roses, and dried baby’s breath wrapped in unbleached linen.
+                  </p>
+                </div>
+              </article>
+            </section>
+
+          </div>
+
+        </form>
+      </main>
+
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var typePills = document.querySelectorAll('.type-pill');
+      var previewTypeLabel = document.getElementById('preview-type-label');
+      var titleInput = document.getElementById('product-title-input');
+      var descInput = document.getElementById('product-desc-input');
+      var priceInput = document.getElementById('product-price-input');
+      var readyToggle = document.getElementById('ready-today-toggle');
+      var previewTitle = document.getElementById('preview-title');
+      var previewDesc = document.getElementById('preview-desc');
+      var previewPrice = document.getElementById('preview-price');
+      var previewBadge = document.getElementById('preview-badge');
+      var previewImg = document.getElementById('preview-image');
+      var thumbs = document.querySelectorAll('.photo-thumb');
+      var addIngredientBtn = document.getElementById('add-ingredient-btn');
+      var ingredientsList = document.getElementById('ingredients-list');
+      var form = document.getElementById('create-product-form');
+      var publishBanner = document.getElementById('publish-banner');
+      var publishBannerText = document.getElementById('publish-banner-text');
+
+      typePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          typePills.forEach(function (p) {
+            var active = p === pill;
+            p.setAttribute('aria-checked', active ? 'true' : 'false');
+            p.classList.toggle('bg-light-primary', active);
+            p.classList.toggle('text-light-on-primary', active);
+            p.classList.toggle('bg-light-surface', !active);
+            p.classList.toggle('border', !active);
+            p.classList.toggle('border-light-outline-variant', !active);
+            p.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          if (previewTypeLabel) {
+            previewTypeLabel.textContent = pill.getAttribute('data-type');
+          }
+        });
+      });
+
+      if (titleInput && previewTitle) {
+        titleInput.addEventListener('input', function () {
+          previewTitle.textContent = titleInput.value.trim() || 'Untitled Bouquet';
+        });
+      }
+
+      if (descInput && previewDesc) {
+        descInput.addEventListener('input', function () {
+          previewDesc.textContent = descInput.value.trim() || 'Add a short stem or gift description.';
+        });
+      }
+
+      if (priceInput && previewPrice) {
+        priceInput.addEventListener('input', function () {
+          previewPrice.textContent = '$' + (priceInput.value || '0');
+        });
+      }
+
+      if (readyToggle && previewBadge) {
+        readyToggle.addEventListener('change', function () {
+          if (readyToggle.checked) {
+            previewBadge.removeAttribute('hidden');
+          } else {
+            previewBadge.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          thumbs.forEach(function (t) {
+            t.classList.remove('border-2', 'border-light-primary');
+            t.classList.add('border', 'border-light-outline-variant');
+          });
+          thumb.classList.remove('border', 'border-light-outline-variant');
+          thumb.classList.add('border-2', 'border-light-primary');
+          if (previewImg) {
+            previewImg.src = thumb.getAttribute('data-img');
+          }
+        });
+      });
+
+      function bindRemove(btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('.ingredient-row');
+          if (row && ingredientsList.children.length > 1) {
+            row.remove();
+          }
+        });
+      }
+
+      document.querySelectorAll('.remove-row-btn').forEach(bindRemove);
+
+      if (addIngredientBtn && ingredientsList) {
+        addIngredientBtn.addEventListener('click', function () {
+          var row = document.createElement('div');
+          row.className = 'ingredient-row grid grid-cols-12 gap-gutter-sm items-center';
+          row.innerHTML =
+            '<input type="text" placeholder="Stem, candy, or ribbon" aria-label="Item name" class="col-span-7 rounded-full bg-light-surface border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+            '<input type="number" value="1" min="1" aria-label="Quantity" class="col-span-2 rounded-full bg-light-surface border border-light-outline-variant px-gutter-sm py-2.5 font-body text-body-md text-light-on-surface tabular-nums text-center focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+            '<select aria-label="Unit" class="col-span-2 rounded-full bg-light-surface border border-light-outline-variant px-gutter-sm py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"><option>pcs</option><option>stems</option><option>set</option></select>' +
+            '<button type="button" aria-label="Remove item" class="remove-row-btn col-span-1 inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-secondary-container hover:text-light-on-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span></button>';
+          ingredientsList.appendChild(row);
+          bindRemove(row.querySelector('.remove-row-btn'));
+        });
+      }
+
+      if (form && publishBanner) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var title = titleInput && titleInput.value.trim() ? titleInput.value.trim() : 'New item';
+          if (publishBannerText) {
+            publishBannerText.textContent = '"' + title + '" published to Ready-for-Delivery Shop.';
+          }
+          publishBanner.removeAttribute('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

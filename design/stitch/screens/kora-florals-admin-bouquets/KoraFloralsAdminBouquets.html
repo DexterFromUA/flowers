@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kōra Florals Admin — Bouquets &amp; Gifts</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Admin Sidebar (Sibling Shell Parity) -->
+    <aside aria-label="Admin navigation" class="w-full lg:w-64 lg:min-h-screen bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between shrink-0">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="#top" class="flex items-center gap-gutter-sm">
+            <span class="w-3 h-3 rounded-full bg-light-secondary border border-light-primary inline-block" aria-hidden="true"></span>
+            <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">Kōra Florals</span>
+          </a>
+          <span class="rounded-full bg-light-secondary-container border border-light-outline-variant px-2.5 py-0.5 font-label text-label-sm text-light-on-secondary-container uppercase" data-design-text-token="label-sm">
+            Admin
+          </span>
+        </div>
+
+        <nav aria-label="Admin sections" class="flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a
+            href="#top"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Overview</span>
+            </span>
+          </a>
+
+          <a
+            href="#top"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg">Orders</span>
+            </span>
+            <span class="rounded-full bg-light-primary text-light-on-primary px-2 py-0.5 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14</span>
+          </a>
+
+          <a
+            href="#catalog-board"
+            aria-current="page"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-2.5 font-label text-label-lg shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_florist</span>
+              <span data-design-text-token="label-lg">Bouquets</span>
+            </span>
+          </a>
+
+          <a
+            href="#top"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+              <span data-design-text-token="label-lg">Stock &amp; Terms</span>
+            </span>
+          </a>
+
+          <a
+            href="#top"
+            class="inline-flex items-center justify-between gap-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+              <span data-design-text-token="label-lg">Deliveries</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-xs p-gutter-lg border-t border-light-outline-variant">
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">412 Mercer St</span>
+        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Open · Cutoff 14:00</span>
+      </div>
+    </aside>
+
+    <!-- Main Admin Catalog Workspace -->
+    <div id="top" class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant min-h-20 py-3 px-5 md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Bouquets &amp; gifts</h1>
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Catalog · Created arrangements</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a
+            href="#create-new"
+            id="create-bouquet-cta"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md md:px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container shrink-0"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Create bouquet</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-5 md:p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Action Feedback Banner (Hidden until triggered) -->
+        <div id="action-banner" class="rounded-md bg-light-tertiary-container border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md" hidden>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-on-tertiary-container" aria-hidden="true">check_circle</span>
+            <span id="action-banner-text" class="font-body text-body-md text-light-on-tertiary-container" data-design-text-token="body-md">
+              Catalog updated.
+            </span>
+          </div>
+          <button type="button" id="dismiss-banner-btn" aria-label="Dismiss notification" class="text-light-on-tertiary-container hover:opacity-75">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Created Bouquets & Gifts Table -->
+        <section id="catalog-board" class="rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+          <div class="p-gutter-lg border-b border-light-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <div class="relative w-full lg:max-w-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <label for="catalog-search" class="sr-only">Search created bouquets and gifts</label>
+              <input
+                id="catalog-search"
+                type="search"
+                placeholder="Search bouquets, candy gifts, or SKU…"
+                class="w-full rounded-full bg-light-surface border border-light-outline-variant pl-10 pr-gutter-md py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary"
+                data-design-text-token="body-md"
+              >
+            </div>
+
+            <div role="tablist" aria-label="Filter catalog by type" class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" role="tab" aria-selected="true" data-cat="all" class="catalog-filter-tab rounded-full bg-light-primary text-light-on-primary px-gutter-md py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">All (6)</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-cat="fresh" class="catalog-filter-tab rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Fresh Bouquets</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-cat="candy" class="catalog-filter-tab rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Candy &amp; Gifts</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-cat="dried" class="catalog-filter-tab rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Dried &amp; Wreaths</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container">
+                  <th scope="col" class="py-3.5 px-gutter-lg font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Arrangement</th>
+                  <th scope="col" class="py-3.5 px-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Category</th>
+                  <th scope="col" class="py-3.5 px-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Price</th>
+                  <th scope="col" class="py-3.5 px-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">In Cooler</th>
+                  <th scope="col" class="py-3.5 px-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Status</th>
+                  <th scope="col" class="py-3.5 px-gutter-lg font-label text-label-sm text-light-on-surface-variant uppercase text-right" data-design-text-token="label-sm">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+
+                <!-- Row 1 -->
+                <tr class="catalog-row hover:bg-light-surface-container/60 transition-colors duration-state-change ease-state-change" data-cat="fresh" data-search="peony garden rose kf-101 fresh bouquet">
+                  <td class="py-4 px-gutter-lg">
+                    <div class="flex items-center gap-gutter-md">
+                      <img src="../../images/bouquet_blush_peony.jpg" alt="Peony and Garden Rose bouquet" class="w-12 h-12 rounded-DEFAULT object-cover border border-light-outline-variant shrink-0">
+                      <div class="flex flex-col min-w-0">
+                        <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Peony &amp; Garden Rose</span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">SKU KF-101 · 18 stems</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fresh Bouquet</td>
+                  <td class="py-4 px-gutter-md font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$92</td>
+                  <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">12 ready</td>
+                  <td class="py-4 px-gutter-md">
+                    <button type="button" aria-pressed="true" class="status-toggle inline-flex rounded-full bg-light-tertiary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-tertiary-container uppercase" data-design-text-token="label-sm">Published</button>
+                  </td>
+                  <td class="py-4 px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" class="edit-item-btn inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-lg text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change" data-name="Peony &amp; Garden Rose">
+                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-lg">Edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr class="catalog-row hover:bg-light-surface-container/60 transition-colors duration-state-change ease-state-change" data-cat="candy" data-search="truffle blush rose bouquet kf-204 candy sweet gift">
+                  <td class="py-4 px-gutter-lg">
+                    <div class="flex items-center gap-gutter-md">
+                      <img src="../../images/bouquet_candy_gift.jpg" alt="Truffle and Blush Rose candy bouquet" class="w-12 h-12 rounded-DEFAULT object-cover border border-light-outline-variant shrink-0">
+                      <div class="flex flex-col min-w-0">
+                        <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Truffle &amp; Blush Rose</span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">SKU KF-204 · 12 truffles + 5 roses</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Candy &amp; Sweet</td>
+                  <td class="py-4 px-gutter-md font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$78</td>
+                  <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">8 ready</td>
+                  <td class="py-4 px-gutter-md">
+                    <button type="button" aria-pressed="true" class="status-toggle inline-flex rounded-full bg-light-tertiary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-tertiary-container uppercase" data-design-text-token="label-sm">Published</button>
+                  </td>
+                  <td class="py-4 px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" class="edit-item-btn inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-lg text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change" data-name="Truffle &amp; Blush Rose">
+                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-lg">Edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr class="catalog-row hover:bg-light-surface-container/60 transition-colors duration-state-change ease-state-change" data-cat="fresh" data-search="ivory ranunculus cloud kf-108 fresh bouquet">
+                  <td class="py-4 px-gutter-lg">
+                    <div class="flex items-center gap-gutter-md">
+                      <img src="../../images/bouquet_ivory_ranunculus.jpg" alt="Ivory Ranunculus Cloud bouquet" class="w-12 h-12 rounded-DEFAULT object-cover border border-light-outline-variant shrink-0">
+                      <div class="flex flex-col min-w-0">
+                        <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Ivory Ranunculus Cloud</span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">SKU KF-108 · 22 stems</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fresh Bouquet</td>
+                  <td class="py-4 px-gutter-md font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$110</td>
+                  <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">6 ready</td>
+                  <td class="py-4 px-gutter-md">
+                    <button type="button" aria-pressed="true" class="status-toggle inline-flex rounded-full bg-light-tertiary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-tertiary-container uppercase" data-design-text-token="label-sm">Published</button>
+                  </td>
+                  <td class="py-4 px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" class="edit-item-btn inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-lg text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change" data-name="Ivory Ranunculus Cloud">
+                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-lg">Edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr class="catalog-row hover:bg-light-surface-container/60 transition-colors duration-state-change ease-state-change" data-cat="fresh" data-search="sage meadow mist kf-112 fresh bouquet">
+                  <td class="py-4 px-gutter-lg">
+                    <div class="flex items-center gap-gutter-md">
+                      <img src="../../images/bouquet_sage_meadow.jpg" alt="Sage and Meadow Mist bouquet" class="w-12 h-12 rounded-DEFAULT object-cover border border-light-outline-variant shrink-0">
+                      <div class="flex flex-col min-w-0">
+                        <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sage &amp; Meadow Mist</span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">SKU KF-112 · 16 stems</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fresh Bouquet</td>
+                  <td class="py-4 px-gutter-md font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$84</td>
+                  <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">14 ready</td>
+                  <td class="py-4 px-gutter-md">
+                    <button type="button" aria-pressed="true" class="status-toggle inline-flex rounded-full bg-light-tertiary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-tertiary-container uppercase" data-design-text-token="label-sm">Published</button>
+                  </td>
+                  <td class="py-4 px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" class="edit-item-btn inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-lg text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change" data-name="Sage &amp; Meadow Mist">
+                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-lg">Edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr class="catalog-row hover:bg-light-surface-container/60 transition-colors duration-state-change ease-state-change" data-cat="fresh" data-search="terracotta dahlia harvest kf-115 fresh bouquet">
+                  <td class="py-4 px-gutter-lg">
+                    <div class="flex items-center gap-gutter-md">
+                      <img src="../../images/bouquet_terracotta_dahlia.jpg" alt="Terracotta Dahlia Harvest bouquet" class="w-12 h-12 rounded-DEFAULT object-cover border border-light-outline-variant shrink-0">
+                      <div class="flex flex-col min-w-0">
+                        <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Terracotta Dahlia Harvest</span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">SKU KF-115 · 20 stems</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fresh Bouquet</td>
+                  <td class="py-4 px-gutter-md font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$96</td>
+                  <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">2 ready</td>
+                  <td class="py-4 px-gutter-md">
+                    <button type="button" aria-pressed="true" class="status-toggle inline-flex rounded-full bg-light-secondary-container border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-secondary-container uppercase" data-design-text-token="label-sm">Low stock</button>
+                  </td>
+                  <td class="py-4 px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" class="edit-item-btn inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-lg text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change" data-name="Terracotta Dahlia Harvest">
+                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-lg">Edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 6 -->
+                <tr class="catalog-row hover:bg-light-surface-container/60 transition-colors duration-state-change ease-state-change" data-cat="dried" data-search="sun dried meadow wreath kf-302 dried botanical">
+                  <td class="py-4 px-gutter-lg">
+                    <div class="flex items-center gap-gutter-md">
+                      <img src="../../images/bouquet_dried_wreath.jpg" alt="Sun-Dried Meadow Wreath" class="w-12 h-12 rounded-DEFAULT object-cover border border-light-outline-variant shrink-0">
+                      <div class="flex flex-col min-w-0">
+                        <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sun-Dried Meadow Wreath</span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">SKU KF-302 · Preserved</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dried Botanical</td>
+                  <td class="py-4 px-gutter-md font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$68</td>
+                  <td class="py-4 px-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">0 ready</td>
+                  <td class="py-4 px-gutter-md">
+                    <button type="button" aria-pressed="false" class="status-toggle inline-flex rounded-full bg-light-surface-container-high border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Draft</button>
+                  </td>
+                  <td class="py-4 px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" class="edit-item-btn inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-lg text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change" data-name="Sun-Dried Meadow Wreath">
+                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-lg">Edit</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.catalog-filter-tab');
+      var rows = document.querySelectorAll('.catalog-row');
+      var searchInput = document.getElementById('catalog-search');
+      var currentCat = 'all';
+
+      function applyFilters() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        rows.forEach(function (row) {
+          var rowCat = row.getAttribute('data-cat');
+          var rowSearch = row.getAttribute('data-search') || '';
+          var matchesCat = currentCat === 'all' || rowCat === currentCat;
+          var matchesQuery = !query || rowSearch.indexOf(query) !== -1;
+          if (matchesCat && matchesQuery) {
+            row.removeAttribute('hidden');
+          } else {
+            row.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          currentCat = tab.getAttribute('data-cat');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('bg-light-surface', !active);
+            t.classList.toggle('border', !active);
+            t.classList.toggle('border-light-outline-variant', !active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      var banner = document.getElementById('action-banner');
+      var bannerText = document.getElementById('action-banner-text');
+      var dismissBtn = document.getElementById('dismiss-banner-btn');
+
+      function showBanner(msg) {
+        if (!banner || !bannerText) return;
+        bannerText.textContent = msg;
+        banner.removeAttribute('hidden');
+      }
+
+      if (dismissBtn && banner) {
+        dismissBtn.addEventListener('click', function () {
+          banner.setAttribute('hidden', '');
+        });
+      }
+
+      document.querySelectorAll('.status-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isPublished = btn.getAttribute('aria-pressed') === 'true';
+          var next = !isPublished;
+          btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+          btn.classList.remove(
+            'bg-light-tertiary-container',
+            'text-light-on-tertiary-container',
+            'bg-light-secondary-container',
+            'text-light-on-secondary-container',
+            'bg-light-surface-container-high',
+            'text-light-on-surface-variant'
+          );
+          if (next) {
+            btn.textContent = 'Published';
+            btn.classList.add('bg-light-tertiary-container', 'text-light-on-tertiary-container');
+            showBanner('Arrangement published to Ready-for-Delivery Shop.');
+          } else {
+            btn.textContent = 'Draft';
+            btn.classList.add('bg-light-surface-container-high', 'text-light-on-surface-variant');
+            showBanner('Arrangement moved to Drafts.');
+          }
+        });
+      });
+
+      document.querySelectorAll('.edit-item-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var name = btn.getAttribute('data-name') || 'arrangement';
+          showBanner('Opening editor for “' + name + '”.');
+        });
+      });
+
+      var createCta = document.getElementById('create-bouquet-cta');
+      if (createCta) {
+        createCta.addEventListener('click', function (e) {
+          e.preventDefault();
+          showBanner('Opening Create Bouquet & Gift editor.');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -4,8 +4,8 @@
   --color-surface-muted: var(--palette-neutral-100);
   --color-text-primary: var(--palette-tobago);
   --font-family-display: var(--font-family-body);
-  --radius-button: var(--radius-base);
-  --radius-control: var(--radius-base);
+  --radius-button: var(--radius-full);
+  --radius-control: var(--radius-full);
   --layout-gutter: var(--layout-crm-gutter);
   --layout-control-height: 2.75rem;
   --layout-control-height-sm: 2.25rem;

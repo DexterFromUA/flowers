@@ -12,19 +12,23 @@ export function CrmWorkspace({
   description,
   children,
   preview = true,
+  className,
 }: {
-  description: string;
+  description?: string;
+  className?: string;
   preview?: boolean;
   children: ReactNode;
 }) {
   const t = useTranslations('crm.workspace');
   return (
     <main>
-      <Container width="crm" className={styles.page}>
-        <div className={styles.intro}>
-          <p className={styles.muted}>{description}</p>
-          {preview && <Badge>{t('preview')}</Badge>}
-        </div>
+      <Container width="crm" className={[styles.page, className].filter(Boolean).join(' ')}>
+        {(description || preview) && (
+          <div className={styles.intro}>
+            <p className={styles.muted}>{description}</p>
+            {preview && <Badge>{t('preview')}</Badge>}
+          </div>
+        )}
         {children}
       </Container>
     </main>
@@ -35,16 +39,19 @@ export function CrmSearch({
   value,
   onChange,
   label,
+  hideLabel = false,
 }: {
   value: string;
   onChange: (value: string) => void;
   label: string;
+  hideLabel?: boolean;
 }) {
   const t = useTranslations('crm.workspace');
   return (
     <div className={styles.search}>
       <Input
-        label={t('search')}
+        label={hideLabel ? undefined : t('search')}
+        aria-label={hideLabel ? t('search') : undefined}
         placeholder={label}
         type="search"
         value={value}

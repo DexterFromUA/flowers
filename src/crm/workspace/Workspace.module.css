@@ -24,11 +24,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
 }
-.tableCard[data-variant] {
-  padding: 0;
-  gap: 0;
-  overflow: hidden;
-}
 .toolbar {
   align-items: flex-end;
   padding: var(--space-5);
@@ -47,17 +42,6 @@
   font-family: var(--font-family-mono);
   font-size: var(--font-size-xs);
   font-variant-numeric: tabular-nums;
-}
-.orderLink {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-text-primary);
-  font: inherit;
-  font-weight: var(--font-weight-semibold);
-  text-decoration: underline;
-  text-underline-offset: var(--space-1);
-  cursor: pointer;
 }
 .product {
   display: flex;

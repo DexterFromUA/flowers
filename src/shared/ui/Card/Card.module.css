@@ -15,6 +15,12 @@
 .card[data-variant='muted'] {
   background: var(--color-surface-muted);
 }
+
+.card[data-layout='flush'] {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
 .card[data-variant='highlight'] {
   background: var(--color-highlight-soft);
 }

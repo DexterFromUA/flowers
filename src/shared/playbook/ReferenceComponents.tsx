@@ -54,7 +54,7 @@ export function ReferenceComponents() {
           <BouquetCard
             key={id}
             href={previewBouquetHref(id)}
-            image={image}
+            image={id === 'blush' ? image.src : image}
             title={bouquets(`${id}.title`)}
             meta={bouquets(`${id}.meta`)}
             description={bouquets(`${id}.description`)}

@@ -7,7 +7,6 @@ import {
   ArrowDown,
   ArrowUp,
   CalendarHeart,
-  Check,
   Eye,
   EyeOff,
   Flower2,
@@ -25,6 +24,7 @@ import { Container } from '@/shared/ui/Container';
 import { DataTable, type DataColumn } from '@/shared/ui/DataTable';
 import { Dialog } from '@/shared/ui/Dialog';
 import { IconButton } from '@/shared/ui/IconButton';
+import { OptionCard } from '@/shared/ui/OptionCard';
 import { SplitLayout } from '@/shared/ui/SplitLayout';
 import { useToast } from '@/shared/ui/Toast';
 import { previewBouquets } from '@/shop/catalog/previewBouquets';
@@ -226,28 +226,22 @@ export function CategoriesPage({
   return (
     <main>
       <Container width="crm" className={styles.page} inert={saving} aria-busy={saving}>
-        <div className={styles.groups} role="group" aria-label={t('groups')}>
+        <div className={styles.groups} role="radiogroup" aria-label={t('groups')}>
           {sections.map((id) => {
             const Icon = groupIcons[id];
             return (
-              <Button
+              <OptionCard
                 key={id}
-                variant="outline"
-                className={styles.group}
-                aria-pressed={id === selected}
-                onClick={() => setSelected(id)}
-              >
-                <span className={styles.groupIcon}>
-                  <Icon strokeWidth={1.5} aria-hidden="true" />
-                </span>
-                <span className={styles.copy}>
-                  <span className={styles.title}>{nav(id)}</span>
-                  <span className={styles.muted}>
-                    {t('counts', { items: data[id].filter((entry) => entry.visible).length })}
-                  </span>
-                </span>
-                {id === selected && <Check className={styles.check} aria-hidden="true" />}
-              </Button>
+                name="crm-menu-section"
+                value={id}
+                checked={id === selected}
+                onChange={() => setSelected(id)}
+                label={nav(id)}
+                description={t('counts', {
+                  items: data[id].filter((entry) => entry.visible).length,
+                })}
+                leading={<Icon className={styles.icon} strokeWidth={1.5} aria-hidden="true" />}
+              />
             );
           })}
         </div>
@@ -255,7 +249,7 @@ export function CategoriesPage({
           ratio="primary-wide"
           className={styles.workspace}
           primary={
-            <Card className={styles.tableCard}>
+            <Card layout="flush">
               <div className={styles.toolbar}>
                 <h2 className={styles.title}>{t('menu')}</h2>
                 <Button size="sm" onClick={() => setEditor({ mode: 'edit' })}>

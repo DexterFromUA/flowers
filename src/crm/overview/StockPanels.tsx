@@ -14,7 +14,7 @@ export function ReadyStock() {
 
   return (
     <section id="ready-stock" className={styles.anchorSection} aria-labelledby="stock-title">
-      <Card className={styles.stockCard}>
+      <Card>
         <div className={styles.panelHeader}>
           <h2 id="stock-title" className={styles.panelTitle}>
             {t('title')}
@@ -47,7 +47,7 @@ export function StemAlerts() {
 
   return (
     <section id="stem-alerts" className={styles.anchorSection} aria-labelledby="alerts-title">
-      <Card variant="highlight" className={styles.alertCard}>
+      <Card variant="highlight">
         <div className={styles.panelHeader}>
           <h2 id="alerts-title" className={styles.alertTitle}>
             {t('title')}

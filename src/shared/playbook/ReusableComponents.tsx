@@ -9,6 +9,7 @@ import { previewBouquets } from '@/shop/catalog/previewBouquets';
 import { getPreviewDeliveryDates, previewDeliveryWindows } from '@/shop/checkout/previewSchedule';
 import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
+import { Card } from '@/shared/ui/Card';
 import { DataTable } from '@/shared/ui/DataTable';
 import { DeliveryDatePicker } from '@/shared/ui/DeliveryDatePicker';
 import { DeliveryTimePicker } from '@/shared/ui/DeliveryTimePicker';
@@ -77,41 +78,45 @@ export function ReusableComponents() {
         <p>{t('description')}</p>
       </div>
       <div className={styles.panel}>
-        <h3>DataTable · FilterGroup</h3>
-        <FilterGroup
-          label={orders('filterLabel')}
-          options={orderFilters.map((value) => ({ value, label: orders(`filters.${value}`) }))}
-          value={filter}
-          onChange={setFilter}
-        />
-        <DataTable
-          label={orders('title')}
-          rows={visibleRows}
-          onRowClick={({ id }) => toast({ variant: 'info', message: bouquets(`${id}.title`) })}
-          rowKey={({ id }) => id}
-          columns={[
-            {
-              id: 'bouquet',
-              label: orders('columns.bouquet'),
-              rowHeader: true,
-              render: ({ id }) => bouquets(`${id}.title`),
-            },
-            {
-              id: 'status',
-              label: orders('columns.status'),
-              render: ({ status }) => (
-                <StatusBadge status={status} compact>
-                  {orders(`statuses.${status}`)}
-                </StatusBadge>
-              ),
-            },
-            {
-              id: 'total',
-              label: orders('columns.total'),
-              render: ({ price }) => formatMoney(price, locale),
-            },
-          ]}
-        />
+        <h3>Card · DataTable · FilterGroup</h3>
+        <Card layout="flush">
+          <div className={styles.tableToolbar}>
+            <FilterGroup
+              label={orders('filterLabel')}
+              options={orderFilters.map((value) => ({ value, label: orders(`filters.${value}`) }))}
+              value={filter}
+              onChange={setFilter}
+            />
+          </div>
+          <DataTable
+            label={orders('title')}
+            rows={visibleRows}
+            onRowClick={({ id }) => toast({ variant: 'info', message: bouquets(`${id}.title`) })}
+            rowKey={({ id }) => id}
+            columns={[
+              {
+                id: 'bouquet',
+                label: orders('columns.bouquet'),
+                rowHeader: true,
+                render: ({ id }) => bouquets(`${id}.title`),
+              },
+              {
+                id: 'status',
+                label: orders('columns.status'),
+                render: ({ status }) => (
+                  <StatusBadge status={status} compact>
+                    {orders(`statuses.${status}`)}
+                  </StatusBadge>
+                ),
+              },
+              {
+                id: 'total',
+                label: orders('columns.total'),
+                render: ({ price }) => formatMoney(price, locale),
+              },
+            ]}
+          />
+        </Card>
       </div>
       <div className={styles.twoColumns}>
         <div className={styles.panel}>

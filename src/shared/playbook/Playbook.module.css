@@ -670,6 +670,11 @@
   list-style: none;
 }
 
+.tableToolbar {
+  padding: var(--space-5);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
 .controlSizeRow {
   display: flex;
   align-items: flex-end;

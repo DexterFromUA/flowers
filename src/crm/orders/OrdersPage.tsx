@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Card } from '@/shared/ui/Card';
+import { Button } from '@/shared/ui/Button';
 import { DataTable } from '@/shared/ui/DataTable';
 import { MetricCard } from '@/shared/ui/MetricCard';
 import { FilterGroup } from '@/shared/ui/FilterGroup';
@@ -52,7 +53,7 @@ export function OrdersPage() {
           compactValue
         />
       </div>
-      <Card className={styles.tableCard}>
+      <Card layout="flush">
         <div className={styles.toolbar}>
           <CrmSearch value={query} onChange={setQuery} label={t('search')} />
           <FilterGroup
@@ -77,9 +78,9 @@ export function OrdersPage() {
                 label: orders('columns.order'),
                 rowHeader: true,
                 render: (order) => (
-                  <button className={styles.orderLink} onClick={() => setSelected(order)}>
+                  <Button variant="ghost" size="sm" onClick={() => setSelected(order)}>
                     {'#' + order.id}
-                  </button>
+                  </Button>
                 ),
               },
               {

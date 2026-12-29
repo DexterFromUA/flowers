@@ -21,7 +21,7 @@ export function OrdersQueue() {
 
   return (
     <section id="orders-queue" className={styles.anchorSection} aria-labelledby="orders-title">
-      <Card className={styles.ordersCard}>
+      <Card layout="flush">
         <div className={styles.ordersHeader}>
           <div className={styles.panelCopy}>
             <h2 id="orders-title" className={styles.panelTitle}>
